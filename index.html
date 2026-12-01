@@ -7,7 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
+    <link rel="stylesheet" href="css/site-footer.css" />
+  <link rel="stylesheet" href="css/site-nav.css" />
+<style>
     * {
       box-sizing: border-box;
     }
@@ -58,7 +60,7 @@
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 6rem clamp(1rem, 4vw, 1.75rem) 4rem;
+      padding: 6rem clamp(1.25rem, 5vw, 2.25rem) 4rem;
       width: 100%;
       box-sizing: border-box;
     }
@@ -74,80 +76,6 @@
     main > section:nth-of-type(5) { animation-delay: 0.26s; }
 
     /* 顶部导航：宽度收短，白底胶囊 + 粗黑边 + 凸起阴影 */
-    .nav {
-      position: fixed;
-      top: 1rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 1000;
-      max-width: calc(100% - 1.5rem);
-      width: max-content;
-      background: #fff;
-      border: 2px solid #000;
-      border-radius: 999px;
-      padding: 0.5rem clamp(0.85rem, 3vw, 3rem);
-      margin-bottom: 0;
-      display: flex;
-      align-items: center;
-      gap: clamp(0.85rem, 4vw, 6rem);
-      flex-wrap: nowrap;
-      box-shadow: 5px 5px 0 0 #000;
-      overflow-x: auto;
-      overflow-y: hidden;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-
-    .nav::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav a {
-      color: #333;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
-      display: inline-flex;
-      align-items: center;
-      white-space: nowrap;
-    }
-
-    .nav a:hover {
-      text-decoration: underline;
-    }
-
-    .nav a.active {
-      color: #000;
-      padding: 0.4rem 0.85rem;
-      background: #fff;
-      border: 2px solid #000;
-      border-radius: 10px;
-      box-shadow: 4px 4px 0 0 #000;
-      text-decoration: none;
-    }
-
-    .nav a.active:hover {
-      text-decoration: none;
-    }
-
-    .nav .mail {
-      margin-left: auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.4rem;
-      color: #000;
-      border: 2px solid #000;
-      border-radius: 10px;
-      box-shadow: 4px 4px 0 0 #000;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-
-    .nav .mail:hover {
-      text-decoration: none;
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 0 #000;
-    }
 
     /* Hero：与参考站一致，左右分栏，不破出容器 */
     .hero {
@@ -353,13 +281,26 @@
 
     .card-mini-nav a:hover { text-decoration: underline; }
 
-    /* Creations 区块：标题与描述居中，标题中粉色倾斜框 */
+    /* Creations 区块：标题与描述居中，右侧「浏览全部」，标题中粉色倾斜框 */
     #creations {
       text-align: center;
     }
 
-    #creations .creations-header {
+    #creations .creations-section-head {
+      align-items: flex-end;
       margin-bottom: 2rem;
+      gap: 1rem;
+    }
+
+    #creations .creations-header {
+      flex: 1;
+      margin-bottom: 0;
+      min-width: min(100%, 280px);
+    }
+
+    #creations .creations-section-head .section-link {
+      flex-shrink: 0;
+      margin-left: auto;
     }
 
     #creations .creations-title {
@@ -428,7 +369,8 @@
       background: #fff;
       border: 2px solid #000;
       border-radius: 14px;
-      padding: 1.75rem;
+      padding: 0;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       min-height: 0;
@@ -442,27 +384,55 @@
       box-shadow: 2px 2px 0 0 #000;
     }
 
-    .creation-card .card-icon {
-      width: 56px;
-      height: 56px;
-      background: #4a90e2;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.15rem;
-      flex-shrink: 0;
+    a.creation-card {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
     }
 
-    .creation-card .card-icon span {
-      color: #fff;
-      font-size: 1.9rem;
-      font-weight: 700;
-      line-height: 1;
+    .creation-card .card-cover {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-bottom: 2px solid #000;
+      background: #f5f5f5;
+    }
+
+    .creation-card .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .creation-card .card-body {
+      padding: 1.25rem 1.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.55rem;
+    }
+
+    .creation-card .card-logo {
+      width: 52px;
+      height: 52px;
+      border: 2px solid #000;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 3px 3px 0 0 #000;
+      flex-shrink: 0;
+      background: #fff;
+    }
+
+    .creation-card .card-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .creation-card h3 {
-      margin: 0 0 0.5rem;
+      margin: 0;
       font-size: 1.6rem;
       font-weight: 700;
       color: #000;
@@ -489,6 +459,9 @@
       text-align: center;
       box-shadow: 4px 4px 0 0 #000;
       transition: transform 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
     }
 
     .coming-soon-card:hover {
@@ -685,6 +658,16 @@
       border-radius: 12px;
     }
 
+    .platform-bar .tech-label {
+      width: 100%;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 0.15rem;
+    }
+
+    .platform-bar span,
     .platform-bar a {
       display: inline-flex;
       align-items: center;
@@ -694,15 +677,17 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 1.1rem;
-      color: #fff;
+      color: #000;
+      border: 2px solid #000;
+      box-shadow: 3px 3px 0 0 #000;
     }
 
-    .platform-bar .pf-bilibili { background: #fb7299; }
-    .platform-bar .pf-newsletter { background: #52c41a; }
-    .platform-bar .pf-zhihu { background: #0066ff; }
-    .platform-bar .pf-jike { background: #ff6b35; }
-    .platform-bar .pf-xiaohongshu { background: #ff2442; }
-    .platform-bar .pf-linkedin { background: #0a66c2; }
+    .platform-bar .tech-html { background: #ffb5e8; }
+    .platform-bar .tech-css { background: #b5deff; }
+    .platform-bar .tech-js { background: #fff5b5; }
+    .platform-bar .tech-pages { background: #b5ffce; }
+    .platform-bar .tech-fonts { background: #d5b5ff; }
+    .platform-bar .tech-svg { background: #ffc9b5; }
 
     /* 右侧插画：与参考站一致，neo 边框+阴影 */
     .hero-figure {
@@ -904,80 +889,6 @@
       white-space: nowrap;
     }
 
-    .site-footer {
-      width: 100%;
-      margin-left: 0;
-      background: #000;
-      color: #fff;
-      padding: 3rem clamp(1rem, 4vw, 1.5rem);
-      margin-top: 3rem;
-      box-sizing: border-box;
-    }
-
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 2rem;
-      align-items: start;
-    }
-
-    @media (max-width: 768px) {
-      .footer-inner { grid-template-columns: 1fr; }
-    }
-
-    .footer-cta .big {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin: 0 0 0.35rem;
-    }
-
-    .footer-cta .small {
-      font-size: 1.1rem;
-      opacity: 0.9;
-      margin: 0;
-    }
-
-    .footer-col h4 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin: 0 0 0.75rem;
-    }
-
-    .footer-col ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .footer-col li { margin-bottom: 0.35rem; }
-
-    .footer-col a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 1.1rem;
-    }
-
-    .footer-col a:hover { text-decoration: underline; }
-
-    .footer-social {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .footer-social a {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      background: #333;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .footer-social a:hover { background: #555; }
 
     @media (max-width: 900px) {
       .hero {
@@ -1004,6 +915,14 @@
         align-items: flex-start;
         gap: 0.75rem;
       }
+
+      #creations .creations-section-head {
+        align-items: center;
+      }
+
+      #creations .creations-section-head .section-link {
+        margin-left: 0;
+      }
     }
 
     @media (max-width: 640px) {
@@ -1011,9 +930,6 @@
         max-width: min(320px, 100%);
       }
 
-      .nav a.active {
-        padding: 0.3rem 0.55rem;
-      }
 
       .articles-title-wrap .title-box {
         font-size: clamp(1.6rem, 7vw, 2.4rem);
@@ -1030,9 +946,9 @@
       <section class="hero">
         <div class="hero-text">
           <p class="hero-title">我是</p>
-          <p class="hero-name-line"><span class="hero-name-pink">岁岁爱吃饭</span>,</p>
-          <p class="hero-sub">A Super Family</p>
-          <p class="hero-title-lg">时长 <span class="hero-highlight-blue">三年半</span></p>
+          <p class="hero-name-line"><span class="hero-name-pink">比特萝卜</span>,</p>
+          <p class="hero-sub">A Super Programmer</p>
+          <p class="hero-title-lg">时长 <span class="hero-highlight-blue">五年半</span></p>
           <p class="hero-intro">
             Java Architect | Bug 制造机 | 咖啡因驱动生物<br />
             写需求 by day，写 Bug by night. [ ⌐■■ ]_<br />
@@ -1049,25 +965,51 @@
       </section>
 
       <section id="creations">
-        <div class="creations-header">
-          <h2 class="creations-title">Some of My <span class="pink-box">Vibe-coded Creations</span></h2>
-          <p class="creations-subtitle">Code byproducts generated during late-night vibe coding sessions.</p>
-          <p class="creations-desc">Imperfect, functional, and always interesting.</p>
+        <div class="section-head creations-section-head">
+          <div class="creations-header">
+            <h2 class="creations-title">Some of My <span class="pink-box">Vibe-coded Creations</span></h2>
+            <p class="creations-subtitle">Code byproducts generated during late-night vibe coding sessions.</p>
+            <p class="creations-desc">Imperfect, functional, and always interesting.</p>
+          </div>
+          <a href="products.html" class="section-link">浏览全部产品 →</a>
         </div>
         <div class="creations-grid">
-          <article class="creation-card">
-            <div class="card-icon" aria-hidden="true">
-              <span>饭</span>
+          <a class="creation-card" href="products/path-planner.html">
+            <div class="card-cover">
+              <img src="assets/products/path-planner-cover.jpg" alt="方块移动路径规划封面" />
             </div>
-            <a href="#" style="flex:1;display:block;text-decoration:none;color:inherit;">
-              <h3>等会儿吃啥？</h3>
-              <p class="card-desc">基于 LBS 地理位置自动获取周边餐厅并随机抽取一家「盲盒」餐厅。</p>
-            </a>
-          </article>
-          <div class="coming-soon-card">
-            <p class="soon-title">更多作品开发中…</p>
-            <p class="soon-sub">COMING SOON</p>
-          </div>
+            <div class="card-body">
+              <div class="card-logo">
+                <img src="assets/products/path-planner-cover.jpg" alt="方块移动路径规划 logo" />
+              </div>
+              <h3>方块移动路径规划</h3>
+              <p class="card-desc">点格子生成合法路线，导出路径数组，少手敲坐标。</p>
+            </div>
+          </a>
+          <a class="creation-card" href="products/recipe-by-ingredients.html">
+            <div class="card-cover">
+              <img src="assets/products/recipe-cover.jpg" alt="剩材菜谱封面" />
+            </div>
+            <div class="card-body">
+              <div class="card-logo">
+                <img src="assets/products/recipe-logo.jpg" alt="剩材菜谱 logo" />
+              </div>
+              <h3>剩材菜谱</h3>
+              <p class="card-desc">输入冰箱里的零散食材，匹配还能做的家常菜，给一波做饭灵感。</p>
+            </div>
+          </a>
+          <a class="creation-card" href="products/bookmarks.html">
+            <div class="card-cover">
+              <img src="assets/products/bookmarks-cover.jpg" alt="网址收藏封面" />
+            </div>
+            <div class="card-body">
+              <div class="card-logo">
+                <img src="assets/products/bookmarks-logo.jpg" alt="网址收藏 logo" />
+              </div>
+              <h3>网址收藏</h3>
+              <p class="card-desc">把常用站点整理成卡片墙，支持搜索与标签筛选。</p>
+            </div>
+          </a>
         </div>
       </section>
 
@@ -1077,108 +1019,141 @@
             <span class="title-accent" aria-hidden="true"></span>
             <h2 class="title-box">Articles</h2>
           </div>
-          <a href="#" class="section-link">Browse all articles →</a>
+          <a href="posts/index.html" class="section-link">浏览全部文章 →</a>
         </div>
         <div class="articles-grid">
           <article class="article-card">
-            <a href="#">
+            <a href="posts/lottiefiles-featured.html">
               <div class="card-img-wrap">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect fill='%23b5deff' width='400' height='250'/%3E%3Ccircle cx='200' cy='125' r='50' fill='%23999' opacity='0.5'/%3E%3C/svg%3E" alt="" />
+                <img src="assets/articles/lottiefiles-featured.jpg" alt="LottieFiles：精选免费动效素材库 封面" />
               </div>
               <div class="card-body">
                 <div class="card-meta-row">
-                  <span class="article-tag">随笔</span>
-                  <span class="article-date">2021-08-19</span>
+                  <span class="article-tag">动效</span>
+                  <span class="article-date">2026-05-31</span>
                 </div>
-                <h3 class="article-title">我可有可无的网友</h3>
-                <p class="article-desc">关于那些在生命中出现又消失的数字连接。</p>
+                <h3 class="article-title">LottieFiles：精选免费动效素材库</h3>
+                <p class="article-desc">Featured Free Lottie Animations，加载/成功/插画动效可直接嵌入网页。</p>
               </div>
             </a>
           </article>
           <article class="article-card">
-            <a href="#">
-              <div class="card-img-wrap" style="background:#b5deff;">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect fill='%23b5deff' width='400' height='250'/%3E%3C/svg%3E" alt="" />
+            <a href="posts/hq-icon.html">
+              <div class="card-img-wrap">
+                <img src="assets/articles/hq-icon.jpg" alt="HQ ICON：从 App Store 扒高清应用图标 封面" />
               </div>
               <div class="card-body">
                 <div class="card-meta-row">
-                  <span class="article-tag">日记</span>
-                  <span class="article-date">2021-05-03</span>
+                  <span class="article-tag">图标</span>
+                  <span class="article-date">2026-05-30</span>
                 </div>
-                <h3 class="article-title">#SJTU游离日记#0004</h3>
-                <p class="article-desc">在交大的日子里，那些琐碎而真实的瞬间。</p>
+                <h3 class="article-title">HQ ICON：从 App Store 扒高清应用图标</h3>
+                <p class="article-desc">按应用名搜索，导出 iOS / iPadOS / macOS 图标，最高 1024px。</p>
               </div>
             </a>
           </article>
           <article class="article-card">
-            <a href="#">
+            <a href="posts/emoji-to-image.html">
               <div class="card-img-wrap">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2388ccff'/%3E%3Cstop offset='100%25' style='stop-color:%23cceeff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='400' height='250'/%3E%3Ccircle cx='200' cy='80' r='30' fill='%23fff' opacity='0.8'/%3E%3C/svg%3E" alt="" />
+                <img src="assets/articles/emoji-to-image.jpg" alt="Emoji to image：把表情导出成图片 封面" />
               </div>
               <div class="card-body">
                 <div class="card-meta-row">
-                  <span class="article-tag">情感</span>
-                  <span class="article-date">2021-02-28</span>
+                  <span class="article-tag">工具</span>
+                  <span class="article-date">2026-05-29</span>
                 </div>
-                <h3 class="article-title">关于枸杞岛和我的恋爱</h3>
-                <p class="article-desc">海风、岛屿，还有那段关于夏天的记忆。</p>
-              </div>
-            </a>
-          </article>
-        </div>
-      </section>
-
-      <section id="videos">
-        <div class="section-head">
-          <div class="articles-title-wrap">
-            <span class="title-accent" aria-hidden="true"></span>
-            <h2 class="title-box">Videos</h2>
-          </div>
-          <a href="#" class="section-link">Watch all videos →</a>
-        </div>
-        <div class="videos-grid">
-          <article class="article-card">
-            <a href="#">
-              <div class="card-img-wrap">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect fill='%23e0e0e0' width='400' height='250'/%3E%3Ccircle cx='200' cy='120' r='50' fill='%23999'/%3E%3C/svg%3E" alt="" />
-              </div>
-              <div class="card-body">
-                <div class="card-meta-row">
-                  <span class="article-tag">视频</span>
-                  <span class="article-date">2022-03-12</span>
-                </div>
-                <h3 class="article-title">天啊这个世界真的越来越有趣了！</h3>
-                <p class="article-desc">从小龙虾到三体人 · 100K 播放 · 477 赞</p>
+                <h3 class="article-title">Emoji to image：把表情导出成图片</h3>
+                <p class="article-desc">一键把 emoji 变成 PNG，可做贴纸、封面点缀、空状态插画。</p>
               </div>
             </a>
           </article>
           <article class="article-card">
-            <a href="#">
+            <a href="posts/leafer-motion-path.html">
               <div class="card-img-wrap">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect fill='%23e8e8e8' width='400' height='250'/%3E%3Ccircle cx='200' cy='125' r='45' fill='%23aaa'/%3E%3C/svg%3E" alt="" />
+                <img src="assets/articles/leafer-motion-path.jpg" alt="LeaferJS 运动路径：让元素沿轨迹动起来 封面" />
               </div>
               <div class="card-body">
                 <div class="card-meta-row">
-                  <span class="article-tag">视频</span>
-                  <span class="article-date">2022-01-08</span>
+                  <span class="article-tag">画布</span>
+                  <span class="article-date">2026-05-28</span>
                 </div>
-                <h3 class="article-title">粉丝眼睁睁看着我在过去一年涨了20斤</h3>
-                <p class="article-desc">分手足我减肥的动力 · 1.0M 播放 · 1K 赞</p>
+                <h3 class="article-title">LeaferJS 运动路径：让元素沿轨迹动起来</h3>
+                <p class="article-desc">官方运动路径插件，把路径动画从手写坐标里解放出来。</p>
               </div>
             </a>
           </article>
           <article class="article-card">
-            <a href="#">
+            <a href="posts/animal-island-ui.html">
               <div class="card-img-wrap">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect fill='%23d0d0d0' width='400' height='250'/%3E%3Ccircle cx='200' cy='125' r='40' fill='%23888'/%3E%3C/svg%3E" alt="" />
+                <img src="assets/articles/animal-island-ui.jpg" alt="Animal Island UI：一套温暖的 React 组件岛 封面" />
               </div>
               <div class="card-body">
                 <div class="card-meta-row">
-                  <span class="article-tag">视频</span>
-                  <span class="article-date">2021-12-24</span>
+                  <span class="article-tag">组件库</span>
+                  <span class="article-date">2026-05-27</span>
                 </div>
-                <h3 class="article-title">过年比上班累，梦到哪句说哪句吧</h3>
-                <p class="article-desc">大年初一的迷思 · 10.0K 播放 · 100 赞</p>
+                <h3 class="article-title">Animal Island UI：一套温暖的 React 组件岛</h3>
+                <p class="article-desc">Kawaii 海岛风组件库，按钮、抽屉、图表都自带统一气质。</p>
+              </div>
+            </a>
+          </article>
+          <article class="article-card">
+            <a href="posts/tinyflow.html">
+              <div class="card-img-wrap">
+                <img src="assets/articles/tinyflow.jpg" alt="Tinyflow：可嵌入业务系统的 AI 工作流 封面" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta-row">
+                  <span class="article-tag">AI 编排</span>
+                  <span class="article-date">2026-05-26</span>
+                </div>
+                <h3 class="article-title">Tinyflow：可嵌入业务系统的 AI 工作流</h3>
+                <p class="article-desc">前端可视化编排导出 JSON，Java 运行时执行，不是托管式平台。</p>
+              </div>
+            </a>
+          </article>
+          <article class="article-card">
+            <a href="posts/myinstants.html">
+              <div class="card-img-wrap">
+                <img src="assets/articles/myinstants.jpg" alt="MyInstants：十万级即时音效板 封面" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta-row">
+                  <span class="article-tag">音效</span>
+                  <span class="article-date">2026-05-25</span>
+                </div>
+                <h3 class="article-title">MyInstants：十万级即时音效板</h3>
+                <p class="article-desc">表情包音效 / 按钮音灵感库，适合给小工具加点微反馈。</p>
+              </div>
+            </a>
+          </article>
+          <article class="article-card">
+            <a href="posts/aicss.html">
+              <div class="card-img-wrap">
+                <img src="assets/articles/aicss.jpg" alt="AICSS：给 AI Agent 对话界面的 UI 积木 封面" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta-row">
+                  <span class="article-tag">Agent UI</span>
+                  <span class="article-date">2026-05-24</span>
+                </div>
+                <h3 class="article-title">AICSS：给 AI Agent 对话界面的 UI 积木</h3>
+                <p class="article-desc">Thinking、流式文本、Diff、引用、Approval Card，React/Vue/Svelte 可抄。</p>
+              </div>
+            </a>
+          </article>
+          <article class="article-card">
+            <a href="posts/motionsites.html">
+              <div class="card-img-wrap">
+                <img src="assets/articles/motionsites.jpg" alt="MotionSites：带真动效的 AI 建站提示词库 封面" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta-row">
+                  <span class="article-tag">提示词</span>
+                  <span class="article-date">2026-05-23</span>
+                </div>
+                <h3 class="article-title">MotionSites：带真动效的 AI 建站提示词库</h3>
+                <p class="article-desc">先看动画预览，再复制 prompt 丢进 Lovable / Cursor / Bolt。</p>
               </div>
             </a>
           </article>
@@ -1186,22 +1161,18 @@
       </section>
     </main>
 
-    <div class="container">
-      <div class="platform-bar">
-        <a href="#" class="pf-bilibili">哔哩哔哩</a>
-        <a href="#" class="pf-newsletter">电子报</a>
-        <a href="#" class="pf-zhihu">知乎</a>
-        <a href="#" class="pf-jike">即刻</a>
-        <a href="#" class="pf-xiaohongshu">小红书</a>
-        <a href="#" class="pf-linkedin">领英</a>
-      </div>
+    <div class="platform-bar" aria-label="本站技术栈">
+      <div class="tech-label">本站技术栈</div>
+      <span class="tech-html">HTML</span>
+      <span class="tech-css">CSS</span>
+      <span class="tech-js">JavaScript</span>
+      <span class="tech-svg">SVG</span>
+      <span class="tech-fonts">Google Fonts</span>
+      <span class="tech-pages">GitHub Pages</span>
     </div>
 
     <div class="friends-outer">
       <div class="friend-marquee-track" aria-hidden="true">
-      <a href="#" class="friend-card friend-title-card">
-        <span class="friend-name">设计资源</span>
-      </a>
       <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
         <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
         <span class="friend-name">Uiverse</span>
@@ -1235,9 +1206,6 @@
         <span class="friend-name">Tabler Icons</span>
       </a>
       <!-- 第二组用于无缝滚动 -->
-      <a href="#" class="friend-card friend-title-card">
-        <span class="friend-name">设计资源</span>
-      </a>
       <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
         <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
         <span class="friend-name">Uiverse</span>
@@ -1275,32 +1243,8 @@
 
   </div>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-cta">
-        <p class="big">Let's build something extraordinary together.</p>
-        <p class="small">一起做个与众不同的大人</p>
-      </div>
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="#">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="#articles">Articles</a></li>
-          <li><a href="#videos">Videos</a></li>
-          <li><a href="#creations">Products</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Connect</h4>
-        <div class="footer-social">
-          <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
-          <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a>
-          <a href="#" aria-label="Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </footer>
+  <div id="site-footer"></div>
+  <script src="js/site-footer.js" defer></script>
 
   <script src="js/title-visibility.js"></script>
 </body>

@@ -4,12 +4,14 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>我们的世界 · lyssworld</title>
+    <title>我的世界 · lyssworld</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=ZCOOL+KuaiLe&display=swap"
         rel="stylesheet" />
-    <style>
+      <link rel="stylesheet" href="css/site-footer.css" />
+  <link rel="stylesheet" href="css/site-nav.css" />
+<style>
         * {
             box-sizing: border-box;
         }
@@ -127,8 +129,9 @@
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            /* padding: 1.75rem 1.75rem 4rem; */
-            padding-top: 6rem;
+            padding: 6rem clamp(1.25rem, 5vw, 2.25rem) 4rem;
+            width: 100%;
+            box-sizing: border-box;
         }
 
         main>section {
@@ -143,80 +146,13 @@
             animation-delay: 0.08s;
         }
 
-        .nav {
-            position: fixed;
-            top: 1rem;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1000;
-            max-width: calc(100vw - 2rem);
-            width: max-content;
-            background: #fff;
-            border: 2px solid #000;
-            border-radius: 999px;
-            padding: 0.5rem 3rem;
-            margin-bottom: 0;
-            display: flex;
-            align-items: center;
-            gap: 6rem;
-            flex-wrap: nowrap;
-            box-shadow: 5px 5px 0 0 #000;
-            overflow-x: auto;
-            overflow-y: hidden;
-        }
-
-        .nav a {
-            color: #333;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            display: inline-flex;
-            align-items: center;
-            white-space: nowrap;
-        }
-
-        .nav a:hover {
-            text-decoration: underline;
-        }
-
-        .nav a.active {
-            color: #000;
-            padding: 0.4rem 0.85rem;
-            background: #fff;
-            border: 2px solid #000;
-            border-radius: 10px;
-            box-shadow: 4px 4px 0 0 #000;
-            text-decoration: none;
-        }
-
-        .nav a.active:hover {
-            text-decoration: none;
-        }
-
-        .nav .mail {
-            margin-left: auto;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.4rem;
-            color: #000;
-            border: 2px solid #000;
-            border-radius: 10px;
-            box-shadow: 4px 4px 0 0 #000;
-            transition: transform 0.15s, box-shadow 0.15s;
-        }
-
-        .nav .mail:hover {
-            text-decoration: none;
-            transform: translate(2px, 2px);
-            box-shadow: 2px 2px 0 0 #000;
-        }
 
         .page-title {
             margin: 0 0 1.5rem;
+            font-family: 'ZCOOL KuaiLe', 'PingFang SC', cursive;
             font-size: 4rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
+            font-weight: 400;
+            letter-spacing: 0.06em;
             line-height: 1.1;
             margin-top: 4.5rem;
         }
@@ -235,9 +171,11 @@
 
         .welcome-kicker {
             margin: 0 0 0.75rem;
+            font-family: 'Instrument Serif', Georgia, serif;
             font-size: 3.9rem;
-            font-weight: 900;
-            letter-spacing: -0.02em;
+            font-weight: 400;
+            font-style: italic;
+            letter-spacing: -0.01em;
             line-height: 1.05;
             color: #000;
         }
@@ -1358,11 +1296,56 @@
             line-height: 1.75;
         }
 
+
+        .life-pager {
+            margin: 1.25rem 0 3rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .life-pager button,
+        .life-pager .page-num {
+            min-width: 42px;
+            height: 42px;
+            padding: 0 0.85rem;
+            border: 2px solid #000;
+            border-radius: 10px;
+            background: #fff;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 0 #000;
+        }
+        .life-pager button:hover:not(:disabled),
+        .life-pager .page-num:hover {
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0 0 #000;
+        }
+        .life-pager button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        .life-pager .page-num.active {
+            background: #000;
+            color: #fff;
+        }
+        .life-pager-info {
+            width: 100%;
+            text-align: center;
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 0.35rem;
+        }
+
         .photo-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             gap: 1.75rem;
-            margin-bottom: 3rem;
+            margin-bottom: 0;
         }
 
         .photo-card {
@@ -1426,20 +1409,6 @@
             transform: scale(1.05);
         }
 
-        .photo-tag {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            background: #ffb5e8;
-            color: #000;
-            font-size: 1rem;
-            font-weight: 700;
-            padding: 0.3rem 0.65rem;
-            border-radius: 6px;
-            border: 2px solid #000;
-            z-index: 1;
-        }
-
         .photo-body {
             padding: 1.4rem 1.4rem 1.6rem;
             background: #fff;
@@ -1448,11 +1417,38 @@
             flex-direction: column;
         }
 
+        .photo-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.55rem;
+        }
+
         .photo-date {
-            font-size: 1.1rem;
+            font-size: 1rem;
             color: #666;
-            margin-bottom: 0.5rem;
             font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .photo-tag {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            max-width: 55%;
+            background: transparent;
+            color: #444;
+            font-size: 0.85rem;
+            font-weight: 700;
+            line-height: 1.2;
+            padding: 0.15rem 0.45rem;
+            border-radius: 999px;
+            border: 1.5px solid #cfcfcf;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .photo-title {
@@ -1582,77 +1578,6 @@
             white-space: nowrap;
         }
 
-        .site-footer {
-            background: #000;
-            color: #fff;
-            padding: 3rem 1rem;
-            margin-top: 3rem;
-        }
-
-        .footer-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.75rem;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 2rem;
-        }
-
-        .footer-cta .big {
-            font-size: 2rem;
-            font-weight: 800;
-            margin: 0 0 0.25rem;
-        }
-
-        .footer-cta .small {
-            margin: 0;
-            opacity: 0.85;
-        }
-
-        .footer-col h4 {
-            margin: 0 0 0.75rem;
-            font-size: 1.25rem;
-            font-weight: 800;
-        }
-
-        .footer-col ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: grid;
-            gap: 0.55rem;
-        }
-
-        .footer-col a {
-            color: #fff;
-            text-decoration: none;
-            opacity: 0.9;
-        }
-
-        .footer-col a:hover {
-            opacity: 1;
-            text-decoration: underline;
-        }
-
-        .footer-social {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .footer-social a {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
-            background: #333;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .footer-social a:hover {
-            background: #555;
-        }
 
         @media (max-width: 900px) {
             .photo-grid {
@@ -1663,10 +1588,6 @@
                 grid-template-columns: 1fr;
             }
 
-            .nav {
-                gap: 2rem;
-                padding: 0.5rem 1.25rem;
-            }
 
             .section-head {
                 flex-direction: column;
@@ -1711,19 +1632,17 @@
         <script src="js/site-nav.js" defer></script>
 
         <main>
-            <h1 class="page-title">岁岁爱吃饭</h1>
+            <h1 class="page-title">比特萝卜</h1>
 
             <section>
                 <div class="welcome">
                     <div class="welcome-left">
                         <p class="welcome-kicker">Welcome to</p>
-                        <p class="welcome-title-blue"><span>我们的世界！</span></p>
+                        <p class="welcome-title-blue"><span>我的世界</span></p>
                         <div class="welcome-body">
-                            <p>我出生于 2000 年 5
-                                月，在浙江的一个小村镇长大。家庭环境比较自由，家人都不会对我的选择做过多干涉。这导致我在肆意生长的过程中，拥有了很多复杂的成分。Anyway，欢迎来到西门的世界！</p>
-                            <p>我是一只 <span class="tag-chip">高精力死宅</span> 对出去游山玩水无感，但精力异常旺盛，脑子里 idea
-                                疯狂溢出。现实中轻微社恐，但在网络上结交了一群素未谋面的电子好友！</p>
-                            <p>目前在一家 995 的 toB 软件公司做产品经理，同时也是一名 B 站小 up 主；还佛系经营了一家女生情趣用品小店（尽管我观念还是比较传统，咳咳）。</p>
+                            <p>我是比特萝卜，写代码五年半了。白天对需求，晚上和 Bug 搏斗；坚信重启能解决大半问题，剩下的交给咖啡因。</p>
+                            <p>我是一只 <span class="tag-chip">咖啡因驱动生物</span>：很少出门，脑子却停不下来。现实里轻微社恐，网上倒有一群聊得来的电子好友。</p>
+                            <p>目前在 toB 软件公司做开发，业余爱 vibe coding，顺手把半成品丢进这个站——不完美，但有用，也好玩。</p>
                         </div>
                     </div>
 
@@ -1737,7 +1656,7 @@
                 <div class="section-head">
                     <div class="articles-title-wrap">
                         <span class="title-accent" aria-hidden="true"></span>
-                        <h2 class="title-box">生活碎片</h2>
+                        <h2 class="title-box" id="life-title">生活碎片</h2>
                     </div>
 
                     <!-- 胶囊效果 -->
@@ -1759,132 +1678,13 @@
                     每一张照片都是一个故事，一段回忆。
                 </p>
 
-                <div class="photo-grid">
-                    <article class="photo-card">
-                        <div class="photo-img-wrap">
-                            <span class="photo-tag">📸 日常</span>
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23ffe9d6' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%23ffb5e8' opacity='0.6'/%3E%3C/svg%3E"
-                                alt="日常照片" />
-                        </div>
-                        <div class="photo-body">
-                            <div class="photo-date">2026-04-15</div>
-                            <h3 class="photo-title">午后的咖啡时光</h3>
-                            <p class="photo-desc">在街角的小咖啡馆，享受片刻宁静。</p>
-                        </div>
-                    </article>
-
-                    <article class="photo-card">
-                        <div class="photo-img-wrap">
-                            <span class="photo-tag">🌸 旅行</span>
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23b5deff' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%234a90e2' opacity='0.6'/%3E%3C/svg%3E"
-                                alt="旅行照片" />
-                        </div>
-                        <div class="photo-body">
-                            <div class="photo-date">2026-04-10</div>
-                            <h3 class="photo-title">周末郊游</h3>
-                            <p class="photo-desc">和朋友们一起去郊外踏青，呼吸新鲜空气。</p>
-                        </div>
-                    </article>
-
-                    <article class="photo-card">
-                        <div class="photo-img-wrap">
-                            <span class="photo-tag">🍜 美食</span>
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23fff5b5' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%23ffd93d' opacity='0.6'/%3E%3C/svg%3E"
-                                alt="美食照片" />
-                        </div>
-                        <div class="photo-body">
-                            <div class="photo-date">2026-04-05</div>
-                            <h3 class="photo-title">探店新发现</h3>
-                            <p class="photo-desc">发现了一家超棒的拉面店，汤头浓郁！</p>
-                        </div>
-                    </article>
-
-                    <article class="photo-card">
-                        <div class="photo-img-wrap">
-                            <span class="photo-tag">💻 工作</span>
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23dacbff' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%239b7dff' opacity='0.6'/%3E%3C/svg%3E"
-                                alt="工作照片" />
-                        </div>
-                        <div class="photo-body">
-                            <div class="photo-date">2026-03-28</div>
-                            <h3 class="photo-title">深夜 coding</h3>
-                            <p class="photo-desc">又是一个 vibe coding 的夜晚，灵感爆棚。</p>
-                        </div>
-                    </article>
-
-                    <article class="photo-card">
-                        <div class="photo-img-wrap">
-                            <span class="photo-tag">🎮 娱乐</span>
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23b5ffce' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%2343d37d' opacity='0.6'/%3E%3C/svg%3E"
-                                alt="娱乐照片" />
-                        </div>
-                        <div class="photo-body">
-                            <div class="photo-date">2026-03-20</div>
-                            <h3 class="photo-title">游戏之夜</h3>
-                            <p class="photo-desc">和电子好友们一起开黑，快乐加倍。</p>
-                        </div>
-                    </article>
-
-                    <article class="photo-card">
-                        <div class="photo-img-wrap">
-                            <span class="photo-tag">📚 阅读</span>
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23ffd9f0' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%23ff8bd6' opacity='0.6'/%3E%3C/svg%3E"
-                                alt="阅读照片" />
-                        </div>
-                        <div class="photo-body">
-                            <div class="photo-date">2026-03-15</div>
-                            <h3 class="photo-title">读书角</h3>
-                            <p class="photo-desc">最近在读《纳瓦尔宝典》，收获满满。</p>
-                        </div>
-                    </article>
-
-                    <article class="photo-card">
-                        <div class="photo-img-wrap">
-                            <span class="photo-tag">🌅 风景</span>
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffecd2'/%3E%3Cstop offset='100%25' style='stop-color:%23fcb69f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='400' height='300'/%3E%3C/svg%3E"
-                                alt="风景照片" />
-                        </div>
-                        <div class="photo-body">
-                            <div class="photo-date">2026-03-08</div>
-                            <h3 class="photo-title">日落时分</h3>
-                            <p class="photo-desc">下班路上偶遇绝美晚霞，随手拍下。</p>
-                        </div>
-                    </article>
-
-                    <article class="photo-card">
-                        <div class="photo-img-wrap">
-                            <span class="photo-tag">🐱 萌宠</span>
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23e8f5e9' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%2381c784' opacity='0.6'/%3E%3C/svg%3E"
-                                alt="萌宠照片" />
-                        </div>
-                        <div class="photo-body">
-                            <div class="photo-date">2026-03-01</div>
-                            <h3 class="photo-title">小区里的猫</h3>
-                            <p class="photo-desc">遇到一只超可爱的橘猫，主动求摸摸。</p>
-                        </div>
-                    </article>
-
-                    <article class="photo-card">
-                        <div class="photo-img-wrap">
-                            <span class="photo-tag">🎨 创作</span>
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23fce4ec' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%23f06292' opacity='0.6'/%3E%3C/svg%3E"
-                                alt="创作照片" />
-                        </div>
-                        <div class="photo-body">
-                            <div class="photo-date">2026-02-20</div>
-                            <h3 class="photo-title">个人网站上线</h3>
-                            <p class="photo-desc">用 AI 编程完成了我的第一个个人网站！</p>
-                        </div>
-                    </article>
-                </div>
+                <div class="photo-grid" id="life-grid" aria-live="polite"></div>
+                <div class="life-pager" id="life-pager" hidden></div>
             </section>
         </main>
 
         <div class="friends-outer" id="friends">
             <div class="friend-marquee-track" aria-hidden="true">
-            <a href="#friends" class="friend-card friend-title-card">
-              <span class="friend-name">设计资源</span>
-            </a>
             <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
               <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
               <span class="friend-name">Uiverse</span>
@@ -1918,9 +1718,6 @@
               <span class="friend-name">Tabler Icons</span>
             </a>
             <!-- 第二组用于无缝滚动 -->
-            <a href="#friends" class="friend-card friend-title-card">
-              <span class="friend-name">设计资源</span>
-            </a>
             <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
               <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
               <span class="friend-name">Uiverse</span>
@@ -1957,45 +1754,152 @@
         </div>
     </div>
 
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <div class="footer-cta">
-                <p class="big">Let's build something extraordinary together.</p>
-                <p class="small">一起做个与众不同的大人</p>
-            </div>
-            <div class="footer-col">
-                <h4>Explore</h4>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="articles.html">Articles</a></li>
-                    <li><a href="index.html#videos">Videos</a></li>
-                    <li><a href="index.html#creations">Products</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Connect</h4>
-                <div class="footer-social">
-                    <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="2" y="2" width="20" height="20" rx="5" />
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                        </svg></a>
-                    <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
-                            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
-                        </svg></a>
-                    <a href="#" aria-label="Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                        </svg></a>
-                </div>
-            </div>
-        </div>
-    </footer>
+    <div id="site-footer"></div>
+    <script src="js/site-footer.js" defer></script>
+    
+    <script src="js/life-fragments-data.js"></script>
+    <script src="js/life-sort-admin.js"></script>
+    <script>
+        (function () {
+            var PAGE_SIZE = 9;
+            function isShanRelated(item) {
+                if (item.pin) return true;
+                var blob = [item.title, item.desc, item.alt, item.tag].join(' ');
+                if (blob.indexOf('单女士') !== -1) return true;
+                return typeof item.desc === 'string' && item.desc.indexOf('一起') === 0;
+            }
+            function autoSort(list) {
+                return list.slice().sort(function (a, b) {
+                    var sa = isShanRelated(a) ? 1 : 0;
+                    var sb = isShanRelated(b) ? 1 : 0;
+                    if (sa !== sb) return sb - sa;
+                    return String(b.date).localeCompare(String(a.date));
+                });
+            }
+            var sortMode = (window.LIFE_FRAGMENTS_META && window.LIFE_FRAGMENTS_META.sortMode) || 'auto';
+            var items = sortMode === 'manual'
+                ? (window.LIFE_FRAGMENTS || []).slice()
+                : autoSort(window.LIFE_FRAGMENTS || []);
+            var grid = document.getElementById('life-grid');
+            var pager = document.getElementById('life-pager');
+            if (!grid || !pager) return;
+
+            function pageFromUrl() {
+                var m = /[?&]lifePage=(\d+)/.exec(location.search);
+                var p = m ? parseInt(m[1], 10) : 1;
+                return isNaN(p) || p < 1 ? 1 : p;
+            }
+
+            function setUrl(page) {
+                var url = new URL(location.href);
+                if (page <= 1) url.searchParams.delete('lifePage');
+                else url.searchParams.set('lifePage', String(page));
+                history.replaceState(null, '', url.pathname + url.search + url.hash);
+            }
+
+            function render(page) {
+                var total = items.length;
+                var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+                if (page > totalPages) page = totalPages;
+
+                grid.innerHTML = '';
+                if (!total) {
+                    grid.innerHTML = '<p class="photo-intro">暂时还没有生活碎片</p>';
+                    pager.hidden = true;
+                    return;
+                }
+
+                var start = (page - 1) * PAGE_SIZE;
+                items.slice(start, start + PAGE_SIZE).forEach(function (item) {
+                    var article = document.createElement('article');
+                    article.className = 'photo-card';
+                    article.innerHTML =
+                        '<div class="photo-img-wrap">' +
+                        '<img src="' + item.src + '" alt="' + (item.alt || item.title) + '" width="800" height="600" loading="lazy" />' +
+                        '</div>' +
+                        '<div class="photo-body">' +
+                        '<div class="photo-meta">' +
+                        '<div class="photo-date">' + item.date + '</div>' +
+                        '<span class="photo-tag">' + item.tag + '</span>' +
+                        '</div>' +
+                        '<h3 class="photo-title">' + item.title + '</h3>' +
+                        '<p class="photo-desc">' + item.desc + '</p>' +
+                        '</div>';
+                    grid.appendChild(article);
+                });
+
+                pager.hidden = totalPages <= 1;
+                pager.innerHTML = '';
+                if (totalPages <= 1) {
+                    setUrl(page);
+                    return;
+                }
+
+                var info = document.createElement('div');
+                info.className = 'life-pager-info';
+                info.textContent = '第 ' + page + ' / ' + totalPages + ' 页 · 共 ' + total + ' 条';
+                pager.appendChild(info);
+
+                var prev = document.createElement('button');
+                prev.type = 'button';
+                prev.textContent = '上一页';
+                prev.disabled = page <= 1;
+                prev.addEventListener('click', function () { go(page - 1); });
+                pager.appendChild(prev);
+
+                for (var i = 1; i <= totalPages; i++) {
+                    (function (n) {
+                        var btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'page-num' + (n === page ? ' active' : '');
+                        btn.textContent = String(n);
+                        btn.setAttribute('aria-current', n === page ? 'page' : 'false');
+                        btn.addEventListener('click', function () { go(n); });
+                        pager.appendChild(btn);
+                    })(i);
+                }
+
+                var next = document.createElement('button');
+                next.type = 'button';
+                next.textContent = '下一页';
+                next.disabled = page >= totalPages;
+                next.addEventListener('click', function () { go(page + 1); });
+                pager.appendChild(next);
+
+                setUrl(page);
+            }
+
+            function go(page) {
+                render(page);
+                var section = grid.closest('section');
+                if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            if (window.LifeSortAdmin) {
+                window.LifeSortAdmin.bindTripleClick(document.getElementById('life-title'), function () {
+                    window.LifeSortAdmin.open({
+                        getItems: function () { return items; },
+                        applyOrder: function (ordered) {
+                            items = ordered.slice();
+                            sortMode = 'manual';
+                            window.LIFE_FRAGMENTS = items.slice();
+                            window.LIFE_FRAGMENTS_META = { sortMode: 'manual' };
+                            render(1);
+                        },
+                        buildJsonPayload: function (ordered) {
+                            return {
+                                sortMode: 'manual',
+                                order: ordered.map(function (item) { return item.title; })
+                            };
+                        }
+                    });
+                });
+            }
+
+            render(pageFromUrl());
+        })();
+    </script>
+
     <script src="js/title-visibility.js"></script>
     <script>
         (function () {

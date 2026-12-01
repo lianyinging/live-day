@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全部文章 · 比特萝卜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/site-nav.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      background: #f0f0f0;
+      color: #000;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6.5rem clamp(1rem, 4vw, 1.5rem) 4rem;
+    }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+    .back {
+      color: #333;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .back:hover { text-decoration: underline; }
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+    }
+    .sub {
+      margin: 0;
+      color: #555;
+      font-size: 1.05rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #fff;
+      border: 2px solid #000;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 4px 4px 0 0 #5a6b7d;
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 0 #5a6b7d;
+    }
+    .card-cover {
+      aspect-ratio: 4 / 3;
+      border-bottom: 2px solid #000;
+      background: #eee;
+      overflow: hidden;
+    }
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body { padding: 1rem 1.1rem 1.2rem; }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 0.45rem;
+    }
+    .tag {
+      display: inline-block;
+      padding: 0.12rem 0.45rem;
+      background: #ffb5e8;
+      border: 2px solid #000;
+      border-radius: 6px;
+      color: #000;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .card h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.2rem;
+      line-height: 1.35;
+    }
+    .card p {
+      margin: 0;
+      color: #333;
+      font-size: 0.98rem;
+    }
+    .pager {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .pager button,
+    .pager .page-num {
+      min-width: 42px;
+      height: 42px;
+      padding: 0 0.85rem;
+      border: 2px solid #000;
+      border-radius: 10px;
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 0 #000;
+    }
+    .pager button:hover:not(:disabled),
+    .pager .page-num:hover {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 0 #000;
+    }
+    .pager button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .pager .page-num.active {
+      background: #000;
+      color: #fff;
+    }
+    .pager-info {
+      width: 100%;
+      text-align: center;
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+    .empty {
+      padding: 2rem;
+      text-align: center;
+      border: 2px dashed #000;
+      border-radius: 12px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div id="site-nav" data-active="posts" data-base="../"></div>
+  <script src="../js/site-nav.js" defer></script>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>全部文章</h1>
+        <p class="sub">Vibe Coding、设计规范与素材流水线</p>
+      </div>
+    </div>
+
+    <div id="posts-grid" class="grid" aria-live="polite"></div>
+    <div id="pager" class="pager" hidden></div>
+  </div>
+
+  <script src="posts-data.js"></script>
+  <script>
+    (function () {
+      var PAGE_SIZE = 9;
+      var posts = (window.POSTS || []).slice().sort(function (a, b) {
+        return String(b.date).localeCompare(String(a.date));
+      });
+      var grid = document.getElementById('posts-grid');
+      var pager = document.getElementById('pager');
+
+      function pageFromUrl() {
+        var m = /[?&]page=(\d+)/.exec(location.search);
+        var p = m ? parseInt(m[1], 10) : 1;
+        return isNaN(p) || p < 1 ? 1 : p;
+      }
+
+      function setUrl(page) {
+        var url = new URL(location.href);
+        if (page <= 1) url.searchParams.delete('page');
+        else url.searchParams.set('page', String(page));
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+
+      function render(page) {
+        var total = posts.length;
+        var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (page > totalPages) page = totalPages;
+
+        grid.innerHTML = '';
+        if (!total) {
+          grid.innerHTML = '<div class="empty">暂时还没有文章</div>';
+          pager.hidden = true;
+          return;
+        }
+
+        var start = (page - 1) * PAGE_SIZE;
+        var slice = posts.slice(start, start + PAGE_SIZE);
+        slice.forEach(function (post) {
+          var a = document.createElement('a');
+          a.className = 'card';
+          a.href = post.slug;
+          a.innerHTML =
+            '<div class="card-cover"><img src="' + post.cover + '" alt="" loading="lazy" /></div>' +
+            '<div class="card-body">' +
+            '<div class="meta"><span class="tag">' + post.tag + '</span><span>' + post.date + '</span></div>' +
+            '<h2>' + post.title + '</h2>' +
+            '<p>' + post.desc + '</p>' +
+            '</div>';
+          grid.appendChild(a);
+        });
+
+        pager.hidden = totalPages <= 1;
+        pager.innerHTML = '';
+        if (totalPages <= 1) {
+          setUrl(page);
+          return;
+        }
+
+        var info = document.createElement('div');
+        info.className = 'pager-info';
+        info.textContent = '第 ' + page + ' / ' + totalPages + ' 页 · 共 ' + total + ' 篇';
+        pager.appendChild(info);
+
+        var prev = document.createElement('button');
+        prev.type = 'button';
+        prev.textContent = '上一页';
+        prev.disabled = page <= 1;
+        prev.addEventListener('click', function () { go(page - 1); });
+        pager.appendChild(prev);
+
+        for (var i = 1; i <= totalPages; i++) {
+          (function (n) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'page-num' + (n === page ? ' active' : '');
+            btn.textContent = String(n);
+            btn.setAttribute('aria-current', n === page ? 'page' : 'false');
+            btn.addEventListener('click', function () { go(n); });
+            pager.appendChild(btn);
+          })(i);
+        }
+
+        var next = document.createElement('button');
+        next.type = 'button';
+        next.textContent = '下一页';
+        next.disabled = page >= totalPages;
+        next.addEventListener('click', function () { go(page + 1); });
+        pager.appendChild(next);
+
+        setUrl(page);
+      }
+
+      function go(page) {
+        render(page);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      render(pageFromUrl());
+    })();
+  </script>
+</body>
+</html>

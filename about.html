@@ -6,8 +6,10 @@
   <title>关于我 · 西门美月匈XD</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/site-footer.css" />
+  <link rel="stylesheet" href="css/site-nav.css" />
+<style>
     * { box-sizing: border-box; }
 
     html { scroll-behavior: smooth; overflow-x: hidden; }
@@ -65,8 +67,9 @@
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      /* padding: 1.75rem 1.75rem 4rem; */
-      padding-top: 6rem;
+      padding: 6rem clamp(1.25rem, 5vw, 2.25rem) 4rem;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     main > h1,
@@ -80,70 +83,6 @@
     main > section:nth-of-type(3) { animation-delay: 0.20s; }
     main > section:nth-of-type(4) { animation-delay: 0.26s; }
 
-    .nav {
-      position: fixed;
-      top: 1rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 1000;
-      max-width: calc(100vw - 2rem);
-      width: max-content;
-      background: #fff;
-      border: 2px solid #000;
-      border-radius: 999px;
-      padding: 0.5rem 3rem;
-      margin-bottom: 0;
-      display: flex;
-      align-items: center;
-      gap: 6rem;
-      flex-wrap: nowrap;
-      box-shadow: 5px 5px 0 0 #000;
-      overflow-x: auto;
-      overflow-y: hidden;
-    }
-
-    .nav a {
-      color: #333;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1.1rem;
-      display: inline-flex;
-      align-items: center;
-      white-space: nowrap;
-    }
-
-    .nav a:hover { text-decoration: underline; }
-
-    .nav a.active {
-      color: #000;
-      padding: 0.4rem 0.85rem;
-      background: #fff;
-      border: 2px solid #000;
-      border-radius: 10px;
-      box-shadow: 4px 4px 0 0 #000;
-      text-decoration: none;
-    }
-
-    .nav a.active:hover { text-decoration: none; }
-
-    .nav .mail {
-      margin-left: auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.4rem;
-      color: #000;
-      border: 2px solid #000;
-      border-radius: 10px;
-      box-shadow: 4px 4px 0 0 #000;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-
-    .nav .mail:hover {
-      text-decoration: none;
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 0 #000;
-    }
 
     section { margin-bottom: 2.5rem; }
 
@@ -207,9 +146,10 @@
 
     .page-title {
       margin: 0 0 1.5rem;
+      font-family: 'ZCOOL KuaiLe', 'PingFang SC', cursive;
       font-size: 4rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-weight: 400;
+      letter-spacing: 0.06em;
       line-height: 1.1;
       margin-top: 4.5rem;
     }
@@ -227,9 +167,11 @@
 
     .welcome-kicker {
       margin: 0 0 0.75rem;
+      font-family: 'Instrument Serif', Georgia, serif;
       font-size: 3.9rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: -0.01em;
       line-height: 1.05;
       color: #000;
     }
@@ -1118,14 +1060,14 @@
       grid-template-columns: 1fr 70px 1fr;
       gap: 0;
       align-items: center;
-      min-height: 105px;
+      min-height: 0;
     }
 
     .tl-main-cell,
     .tl-branch-cell {
       display: flex;
       align-items: center;
-      min-height: 105px;
+      min-height: 0;
     }
 
     .tl-main-cell {
@@ -1196,12 +1138,20 @@
     .tl-card {
       flex: 1;
       min-width: 0;
-      padding: 1.5rem 1.75rem;
+      padding: 1.15rem 1.35rem;
       background: #fff;
       border: 2px solid #000;
       border-radius: 16px;
       position: relative;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s, height 0.35s ease, padding 0.35s ease;
+      height: 7.25rem;
+      box-sizing: border-box;
+    }
+
+    .tl-card:hover,
+    .tl-card:focus-within {
+      height: clamp(11.5rem, 28vw, 14.5rem);
+      padding: 0;
     }
 
     .tl-card::before {
@@ -1225,7 +1175,7 @@
 
     .tl-card-inner {
       position: relative;
-      z-index: 1;
+      z-index: 3;
       display: flex;
       align-items: flex-start;
       gap: 1rem;
@@ -1235,14 +1185,14 @@
 
     .tl-card-icon {
       flex-shrink: 0;
-      width: 52px;
-      height: 52px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #fff;
-      font-size: 1.35rem;
+      font-size: 1.2rem;
     }
 
     .tl-card-icon.blue { background: #4a90e2; }
@@ -1255,18 +1205,112 @@
       min-width: 0;
     }
 
+
+    /* Timeline card: Venetian blinds hover reveal */
+    .tl-card {
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .tl-card-scene {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .tl-card:hover .tl-card-scene,
+    .tl-card:focus-within .tl-card-scene {
+      opacity: 1;
+      transition-delay: 0.05s;
+    }
+
+    .tl-card-scene img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      background: #f7f4ee;
+    }
+
+    .tl-card-blinds {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      pointer-events: none;
+    }
+
+    .tl-card-blinds span {
+      flex: 1 1 0;
+      min-height: 0;
+      background: #fff;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+      transform: scaleY(1);
+      transform-origin: center top;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      transition-delay: 0s;
+    }
+
+    .tl-card:hover .tl-card-blinds span,
+    .tl-card:focus-within .tl-card-blinds span {
+      transform: scaleY(0);
+      transition-delay: calc(var(--i, 0) * 0.045s);
+    }
+
+    .tl-card-inner {
+      z-index: 3;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .tl-card:hover .tl-card-inner,
+    .tl-card:focus-within .tl-card-inner {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .tl-card::before {
+      z-index: 4;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tl-card-blinds span,
+      .tl-card-scene,
+      .tl-card-inner {
+        transition: none !important;
+      }
+      .tl-card:hover .tl-card-blinds span,
+      .tl-card:focus-within .tl-card-blinds span {
+        transform: scaleY(0);
+      }
+    }
+
     .tl-card-top {
       font-weight: 700;
-      font-size: 1.3rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.15rem;
+      line-height: 1.3;
+      margin-bottom: 0.35rem;
       color: #000;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tl-card-desc {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1rem;
       color: #333;
-      line-height: 1.6;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-height: calc(1em * 1.45 * 2);
     }
 
     @media (max-width: 750px) {
@@ -1373,79 +1417,12 @@
       white-space: nowrap;
     }
 
-    .site-footer {
-      background: #000;
-      color: #fff;
-      padding: 3rem 1rem;
-      margin-top: 3rem;
-    }
-
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.75rem;
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 2rem;
-    }
-
-    .footer-cta .big {
-      font-size: 2rem;
-      font-weight: 800;
-      margin: 0 0 0.25rem;
-    }
-
-    .footer-cta .small {
-      margin: 0;
-      opacity: 0.85;
-    }
-
-    .footer-col h4 {
-      margin: 0 0 0.75rem;
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .footer-col ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      gap: 0.55rem;
-    }
-
-    .footer-col a {
-      color: #fff;
-      text-decoration: none;
-      opacity: 0.9;
-    }
-
-    .footer-col a:hover { opacity: 1; text-decoration: underline; }
-
-    .footer-social {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .footer-social a {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      background: #333;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .footer-social a:hover { background: #555; }
 
     @media (max-width: 900px) {
       .welcome { grid-template-columns: 1fr; }
       .two-col { grid-template-columns: 1fr; }
       .footer-inner { grid-template-columns: 1fr; }
       .idcard { margin-top: 0; }
-      .nav { gap: 2rem; padding: 0.5rem 1.25rem; }
     }
 
     /* === uiverse XMMR12/tall-dragon-35 按钮样式：描边+填充共用同一文本节点，保证水平对齐 === */
@@ -1517,24 +1494,23 @@
     <script src="js/site-nav.js" defer></script>
 
     <main>
-      <h1 class="page-title">岁岁爱吃饭</h1>
+      <h1 class="page-title">比特萝卜</h1>
 
       <section>
         <div class="welcome">
           <div class="welcome-left">
             <p class="welcome-kicker">Welcome to</p>
-            <p class="welcome-title-blue"><span>33 的世界！</span></p>
+            <p class="welcome-title-blue"><span>我的世界</span></p>
             <div class="welcome-body">
               <p>
-                我出生于 1998 年 12 月，在地球的一个小村镇长大。<br />
-                Anyway，欢迎来到我的世界！<br />
+                我出生于 1998 年 12 月，在地球上一个小村镇长大。<br />
+                Anyway，欢迎来到我的世界。<br />
                 <br />
-                我是一只 高精力死宅<br />
-                <!-- 专业是计算机，她是英语，她喜欢拍照，我喜欢玩航模<br /> -->
-                对出去游山玩水贼喜欢，现实中轻微社恐<br />
+                我是一只咖啡因驱动生物：<br />
+                爱出门浪、也爱窝着写代码；现实里轻微社恐，线上倒聊得很开。<br />
                 <br />
-                目前在一家 965 的 软件公司做开发<br />
-                同时也是一名 业余硬件开发
+                目前在一家 965 软件公司做开发，<br />
+                业余玩航模、做过四足机器人狗，去年还入手了大疆 Avata 2；偶尔 vibe coding 把半成品丢进这个站。
               </p>
             </div>
           </div>
@@ -1551,7 +1527,7 @@
             <div class="idcard-body">
               <div class="id-left">
                 <div class="avatar-box">
-                  <img class="avatar" src="assets/our/about-1.jpg" alt="岁岁爱吃饭" width="256" height="256" decoding="async" />
+                  <img class="avatar" src="assets/our/about-1.jpg" alt="比特萝卜" width="256" height="256" decoding="async" />
                 </div>
                 <div class="pill-row">
                   <span class="pill">1998.12.26</span>
@@ -1562,7 +1538,7 @@
               <div class="id-right">
                 <div class="field yellow">
                   <div class="k">NAME</div>
-                  <div class="v">岁岁爱吃饭</div>
+                  <div class="v">比特萝卜</div>
                 </div>
                 <div class="field blue">
                   <div class="k">MAJOR</div>
@@ -1651,7 +1627,7 @@
                     <span class="recent-mimic-heading">最近在做</span>
                   </div>
                   <div class="recent-mimic-highlight">
-                    <span class="recent-mimic-main">独立像素游戏开发</span>
+                    <span class="recent-mimic-main">重回90年代，成为世界首富，一个游戏</span>
                     <div class="recent-mimic-underline recent-mimic-underline--blue" aria-hidden="true"></div>
                   </div>
                 </div>
@@ -1678,7 +1654,7 @@
                     <span class="recent-mimic-heading">最近狂刷</span>
                   </div>
                   <div class="recent-mimic-highlight recent-mimic-highlight--inline">
-                    <span class="recent-mimic-main">《乔家的儿女》</span>
+                    <span class="recent-mimic-main">《现在就出发》</span>
                     <svg id="recent-mimic-svg-13" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;width:22px;height:22px;right:-25px;top:-10px;z-index:6;fill:none;stroke:#000;stroke-width:3.5;stroke-linecap:round;"><path d="M7 7l10 10M17 8v9H8"/></svg>
                     <div class="recent-mimic-underline recent-mimic-underline--pink" aria-hidden="true"></div>
                   </div>
@@ -1706,7 +1682,7 @@
                     <span class="recent-mimic-heading">最近感兴趣</span>
                   </div>
                   <div class="recent-mimic-highlight">
-                    <span class="recent-mimic-main">AI 编程</span>
+                    <span class="recent-mimic-main">vibecoding</span>
                     <div class="recent-mimic-underline recent-mimic-underline--green" aria-hidden="true"></div>
                   </div>
                 </div>
@@ -1748,28 +1724,32 @@
               <div class="tl-branch-cell">
                 <div class="tl-node">
                   <div class="tl-connector"></div>
-                  <div class="tl-card bc-green">
+                  <div class="tl-card bc-green" tabindex="0">
+                    <div class="tl-card-scene" aria-hidden="true"><img src="assets/timeline/tl-2026-01-site.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" /></div>
+                    <div class="tl-card-blinds" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span></div>
                     <div class="tl-card-inner">
                       <span class="tl-card-icon green" aria-hidden="true">&lt;&gt;</span>
                       <div class="tl-card-body">
                         <div class="tl-card-top">2026.01 【支线】</div>
-                        <p class="tl-card-desc">激动地开始 AI 编程，上线了我的个人网站</p>
+                        <p class="tl-card-desc">开始 AI 编程，把个人站「比特萝卜」正式上线</p>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-            <!-- 2025.09 -->
+            <!-- 2025.06 -->
             <div class="tl-row">
               <div class="tl-main-cell">
                 <div class="tl-node">
-                  <div class="tl-card bc-blue">
+                  <div class="tl-card bc-blue" tabindex="0">
+                    <div class="tl-card-scene" aria-hidden="true"><img src="assets/timeline/tl-2025-06-office.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" /></div>
+                    <div class="tl-card-blinds" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span></div>
                     <div class="tl-card-inner">
                       <span class="tl-card-icon blue" aria-hidden="true">🚀</span>
                       <div class="tl-card-body">
-                        <div class="tl-card-top">【主线】 2025.09</div>
-                        <p class="tl-card-desc">toB 软件产品经理，RPA + AI 方向</p>
+                        <div class="tl-card-top">【主线】 2025.06</div>
+                        <p class="tl-card-desc">在 965 软件公司继续打怪，咖啡因续命写代码</p>
                       </div>
                     </div>
                   </div>
@@ -1790,19 +1770,21 @@
               <div class="tl-branch-cell">
                 <div class="tl-node">
                   <div class="tl-connector"></div>
-                  <div class="tl-card bc-yellow">
+                  <div class="tl-card bc-yellow" tabindex="0">
+                    <div class="tl-card-scene" aria-hidden="true"><img src="assets/timeline/tl-2025-avata2.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" /></div>
+                    <div class="tl-card-blinds" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span></div>
                     <div class="tl-card-inner">
-                      <span class="tl-card-icon yellow" aria-hidden="true">📈</span>
+                      <span class="tl-card-icon yellow" aria-hidden="true">🛸</span>
                       <div class="tl-card-body">
                         <div class="tl-card-top">2025.04 【支线】</div>
-                        <p class="tl-card-desc">开通股票账户，一根绿油油的小韭菜诞生！</p>
+                        <p class="tl-card-desc">入手大疆 Avata 2，航模线升级到 FPV 第一人称</p>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-            <!-- 2024.11 -->
+            <!-- 2024.03 -->
             <div class="tl-row">
               <div class="tl-main-cell"></div>
               <div class="tl-axis-cell">
@@ -1811,33 +1793,14 @@
               <div class="tl-branch-cell">
                 <div class="tl-node">
                   <div class="tl-connector"></div>
-                  <div class="tl-card bc-pink">
+                  <div class="tl-card bc-yellow" tabindex="0">
+                    <div class="tl-card-scene" aria-hidden="true"><img src="assets/timeline/tl-2024-quadruped.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" /></div>
+                    <div class="tl-card-blinds" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span></div>
                     <div class="tl-card-inner">
-                      <span class="tl-card-icon pink" aria-hidden="true">▶</span>
+                      <span class="tl-card-icon yellow" aria-hidden="true">🤖</span>
                       <div class="tl-card-body">
-                        <div class="tl-card-top">2024.11 【支线】</div>
-                        <p class="tl-card-desc">发布第一条抽象视频，成为 B 站 up 主</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- 2024.02 -->
-            <div class="tl-row">
-              <div class="tl-main-cell"></div>
-              <div class="tl-axis-cell">
-                <span class="tl-axis-dot" aria-hidden="true"></span>
-              </div>
-              <div class="tl-branch-cell">
-                <div class="tl-node">
-                  <div class="tl-connector"></div>
-                  <div class="tl-card bc-blue">
-                    <div class="tl-card-inner">
-                      <span class="tl-card-icon blue" aria-hidden="true">🏪</span>
-                      <div class="tl-card-body">
-                        <div class="tl-card-top">2024.02 【支线】</div>
-                        <p class="tl-card-desc">开了一家女生情趣玩具店</p>
+                        <div class="tl-card-top">2024.03 【支线】</div>
+                        <p class="tl-card-desc">做出四足机器人「狗」，伺服腿第一次站起来</p>
                       </div>
                     </div>
                   </div>
@@ -1848,12 +1811,14 @@
             <div class="tl-row">
               <div class="tl-main-cell">
                 <div class="tl-node">
-                  <div class="tl-card bc-pink">
+                  <div class="tl-card bc-pink" tabindex="0">
+                    <div class="tl-card-scene" aria-hidden="true"><img src="assets/timeline/tl-2023-07-job.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" /></div>
+                    <div class="tl-card-blinds" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span></div>
                     <div class="tl-card-inner">
-                      <span class="tl-card-icon pink" aria-hidden="true">📊</span>
+                      <span class="tl-card-icon pink" aria-hidden="true">💼</span>
                       <div class="tl-card-body">
                         <div class="tl-card-top">【主线】 2023.07</div>
-                        <p class="tl-card-desc">toB 软件产品经理，BI 方向</p>
+                        <p class="tl-card-desc">正式入职软件公司，全职开启程序员副本</p>
                       </div>
                     </div>
                   </div>
@@ -1865,16 +1830,179 @@
               </div>
               <div class="tl-branch-cell"></div>
             </div>
-            <!-- 2023.06 -->
+            <!-- 2022.12 -->
             <div class="tl-row">
               <div class="tl-main-cell">
                 <div class="tl-node">
-                  <div class="tl-card bc-green">
+                  <div class="tl-card bc-pink" tabindex="0">
+                    <div class="tl-card-scene" aria-hidden="true"><img src="assets/timeline/tl-2022-12-couple.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" /></div>
+                    <div class="tl-card-blinds" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span></div>
                     <div class="tl-card-inner">
-                      <span class="tl-card-icon green" aria-hidden="true">🎓</span>
+                      <span class="tl-card-icon pink" aria-hidden="true">💕</span>
                       <div class="tl-card-body">
-                        <div class="tl-card-top">【主线】 2023.06</div>
-                        <p class="tl-card-desc">本科毕业于上海脚痛大学，电气工程，和老学长同一个专业</p>
+                        <div class="tl-card-top">【主线】 2022.12.26</div>
+                        <p class="tl-card-desc">和单女士在一起，人生存档点 +1</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tl-connector"></div>
+                </div>
+              </div>
+              <div class="tl-axis-cell">
+                <span class="tl-axis-dot" aria-hidden="true"></span>
+              </div>
+              <div class="tl-branch-cell"></div>
+            </div>
+            <!-- 2021.06 -->
+            <div class="tl-row">
+              <div class="tl-main-cell"></div>
+              <div class="tl-axis-cell">
+                <span class="tl-axis-dot" aria-hidden="true"></span>
+              </div>
+              <div class="tl-branch-cell">
+                <div class="tl-node">
+                  <div class="tl-connector"></div>
+                  <div class="tl-card bc-blue" tabindex="0">
+                    <div class="tl-card-scene" aria-hidden="true"><img src="assets/timeline/tl-2021-06-server.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" /></div>
+                    <div class="tl-card-blinds" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span></div>
+                    <div class="tl-card-inner">
+                      <span class="tl-card-icon blue" aria-hidden="true">🖥️</span>
+                      <div class="tl-card-body">
+                        <div class="tl-card-top">2021.06 【支线】</div>
+                        <p class="tl-card-desc">第一次把项目部署上线，服务器当晚集体摆烂</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 2019.09 -->
+            <div class="tl-row">
+              <div class="tl-main-cell">
+                <div class="tl-node">
+                  <div class="tl-card bc-green" tabindex="0">
+                    <div class="tl-card-scene" aria-hidden="true"><img src="assets/timeline/tl-2019-09-code.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" /></div>
+                    <div class="tl-card-blinds" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span></div>
+                    <div class="tl-card-inner">
+                      <span class="tl-card-icon green" aria-hidden="true">⌨️</span>
+                      <div class="tl-card-body">
+                        <div class="tl-card-top">【主线】 2019.09</div>
+                        <p class="tl-card-desc">把 Hello World 写成人生主线，开始认真卷代码</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tl-connector"></div>
+                </div>
+              </div>
+              <div class="tl-axis-cell">
+                <span class="tl-axis-dot" aria-hidden="true"></span>
+              </div>
+              <div class="tl-branch-cell"></div>
+            </div>
+            <!-- 2017.09 -->
+            <div class="tl-row">
+              <div class="tl-main-cell">
+                <div class="tl-node">
+                  <div class="tl-card bc-yellow" tabindex="0">
+                    <div class="tl-card-scene" aria-hidden="true"><img src="assets/timeline/tl-2017-09-university.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" /></div>
+                    <div class="tl-card-blinds" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span></div>
+                    <div class="tl-card-inner">
+                      <span class="tl-card-icon yellow" aria-hidden="true">🎓</span>
+                      <div class="tl-card-body">
+                        <div class="tl-card-top">【主线】 2017.09</div>
+                        <p class="tl-card-desc">大学开局，离开新手村，进入更大地图</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tl-connector"></div>
+                </div>
+              </div>
+              <div class="tl-axis-cell">
+                <span class="tl-axis-dot" aria-hidden="true"></span>
+              </div>
+              <div class="tl-branch-cell"></div>
+            </div>
+            <!-- 2014.06 -->
+            <div class="tl-row">
+              <div class="tl-main-cell"></div>
+              <div class="tl-axis-cell">
+                <span class="tl-axis-dot" aria-hidden="true"></span>
+              </div>
+              <div class="tl-branch-cell">
+                <div class="tl-node">
+                  <div class="tl-connector"></div>
+                  <div class="tl-card bc-pink" tabindex="0">
+                    <div class="tl-card-scene" aria-hidden="true"><img src="assets/timeline/tl-2014-06-computer.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" /></div>
+                    <div class="tl-card-blinds" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span></div>
+                    <div class="tl-card-inner">
+                      <span class="tl-card-icon pink" aria-hidden="true">💻</span>
+                      <div class="tl-card-body">
+                        <div class="tl-card-top">2014.06 【支线】</div>
+                        <p class="tl-card-desc">攒钱买下第一台属于自己的电脑</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 2012.09 -->
+            <div class="tl-row">
+              <div class="tl-main-cell"></div>
+              <div class="tl-axis-cell">
+                <span class="tl-axis-dot" aria-hidden="true"></span>
+              </div>
+              <div class="tl-branch-cell">
+                <div class="tl-node">
+                  <div class="tl-connector"></div>
+                  <div class="tl-card bc-blue" tabindex="0">
+                    <div class="tl-card-scene" aria-hidden="true"><img src="assets/timeline/tl-2012-model-plane.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" /></div>
+                    <div class="tl-card-blinds" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span></div>
+                    <div class="tl-card-inner">
+                      <span class="tl-card-icon blue" aria-hidden="true">✈️</span>
+                      <div class="tl-card-body">
+                        <div class="tl-card-top">2012.09 【支线】</div>
+                        <p class="tl-card-desc">初中入坑航模，从遥控飞机一路玩到现在</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 2006.09 -->
+            <div class="tl-row">
+              <div class="tl-main-cell"></div>
+              <div class="tl-axis-cell">
+                <span class="tl-axis-dot" aria-hidden="true"></span>
+              </div>
+              <div class="tl-branch-cell">
+                <div class="tl-node">
+                  <div class="tl-connector"></div>
+                  <div class="tl-card bc-green" tabindex="0">
+                    <div class="tl-card-scene" aria-hidden="true"><img src="assets/timeline/tl-2006-09-mud.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" /></div>
+                    <div class="tl-card-blinds" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span></div>
+                    <div class="tl-card-inner">
+                      <span class="tl-card-icon green" aria-hidden="true">🌿</span>
+                      <div class="tl-card-body">
+                        <div class="tl-card-top">2006.09 【支线】</div>
+                        <p class="tl-card-desc">乡下童年主线：玩泥巴、满村子跑，电子世界尚未解锁</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 1998.12 -->
+            <div class="tl-row">
+              <div class="tl-main-cell">
+                <div class="tl-node">
+                  <div class="tl-card bc-blue" tabindex="0">
+                    <div class="tl-card-scene" aria-hidden="true"><img src="assets/timeline/tl-1998-12-birth.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" /></div>
+                    <div class="tl-card-blinds" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span></div>
+                    <div class="tl-card-inner">
+                      <span class="tl-card-icon blue" aria-hidden="true">🌱</span>
+                      <div class="tl-card-body">
+                        <div class="tl-card-top">【主线】 1998.12</div>
+                        <p class="tl-card-desc">角色创建：比特萝卜降临地球 Online</p>
                       </div>
                     </div>
                   </div>
@@ -1894,9 +2022,6 @@
 
     <div class="friends-outer" id="friends">
       <div class="friend-marquee-track" aria-hidden="true">
-      <a href="#friends" class="friend-card friend-title-card">
-        <span class="friend-name">设计资源</span>
-      </a>
       <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
         <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
         <span class="friend-name">Uiverse</span>
@@ -1930,9 +2055,6 @@
         <span class="friend-name">Tabler Icons</span>
       </a>
       <!-- 第二组用于无缝滚动 -->
-      <a href="#friends" class="friend-card friend-title-card">
-        <span class="friend-name">设计资源</span>
-      </a>
       <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
         <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
         <span class="friend-name">Uiverse</span>
@@ -1969,32 +2091,8 @@
     </div>
   </div>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-cta">
-        <p class="big">Let's build something extraordinary together.</p>
-        <p class="small">一起做个与众不同的大人</p>
-      </div>
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="index.html#articles">Articles</a></li>
-          <li><a href="index.html#videos">Videos</a></li>
-          <li><a href="index.html#creations">Products</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Connect</h4>
-        <div class="footer-social">
-          <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
-          <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a>
-          <a href="#" aria-label="Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </footer>
+  <div id="site-footer"></div>
+  <script src="js/site-footer.js" defer></script>
   <script src="js/title-visibility.js"></script>
   <script>
     (function () {

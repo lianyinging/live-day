@@ -9,7 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
         rel="stylesheet" />
-    <style>
+      <link rel="stylesheet" href="css/site-footer.css" />
+  <link rel="stylesheet" href="css/site-nav.css" />
+<style>
         * {
             box-sizing: border-box;
         }
@@ -127,8 +129,9 @@
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            /* padding: 1.75rem 1.75rem 4rem; */
-            padding-top: 6rem;
+            padding: 6rem clamp(1.25rem, 5vw, 2.25rem) 4rem;
+            width: 100%;
+            box-sizing: border-box;
         }
 
         main>section {
@@ -143,74 +146,6 @@
             animation-delay: 0.08s;
         }
 
-        .nav {
-            position: fixed;
-            top: 1rem;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1000;
-            max-width: calc(100vw - 2rem);
-            width: max-content;
-            background: #fff;
-            border: 2px solid #000;
-            border-radius: 999px;
-            padding: 0.5rem 3rem;
-            margin-bottom: 0;
-            display: flex;
-            align-items: center;
-            gap: 6rem;
-            flex-wrap: nowrap;
-            box-shadow: 5px 5px 0 0 #000;
-            overflow-x: auto;
-            overflow-y: hidden;
-        }
-
-        .nav a {
-            color: #333;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            display: inline-flex;
-            align-items: center;
-            white-space: nowrap;
-        }
-
-        .nav a:hover {
-            text-decoration: underline;
-        }
-
-        .nav a.active {
-            color: #000;
-            padding: 0.4rem 0.85rem;
-            background: #fff;
-            border: 2px solid #000;
-            border-radius: 10px;
-            box-shadow: 4px 4px 0 0 #000;
-            text-decoration: none;
-        }
-
-        .nav a.active:hover {
-            text-decoration: none;
-        }
-
-        .nav .mail {
-            margin-left: auto;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.4rem;
-            color: #000;
-            border: 2px solid #000;
-            border-radius: 10px;
-            box-shadow: 4px 4px 0 0 #000;
-            transition: transform 0.15s, box-shadow 0.15s;
-        }
-
-        .nav .mail:hover {
-            text-decoration: none;
-            transform: translate(2px, 2px);
-            box-shadow: 2px 2px 0 0 #000;
-        }
 
         .page-title {
             margin: 0 0 1.5rem;
@@ -1582,77 +1517,6 @@
             white-space: nowrap;
         }
 
-        .site-footer {
-            background: #000;
-            color: #fff;
-            padding: 3rem 1rem;
-            margin-top: 3rem;
-        }
-
-        .footer-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.75rem;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 2rem;
-        }
-
-        .footer-cta .big {
-            font-size: 2rem;
-            font-weight: 800;
-            margin: 0 0 0.25rem;
-        }
-
-        .footer-cta .small {
-            margin: 0;
-            opacity: 0.85;
-        }
-
-        .footer-col h4 {
-            margin: 0 0 0.75rem;
-            font-size: 1.25rem;
-            font-weight: 800;
-        }
-
-        .footer-col ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: grid;
-            gap: 0.55rem;
-        }
-
-        .footer-col a {
-            color: #fff;
-            text-decoration: none;
-            opacity: 0.9;
-        }
-
-        .footer-col a:hover {
-            opacity: 1;
-            text-decoration: underline;
-        }
-
-        .footer-social {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .footer-social a {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
-            background: #333;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .footer-social a:hover {
-            background: #555;
-        }
 
         @media (max-width: 900px) {
             .photo-grid {
@@ -1663,10 +1527,6 @@
                 grid-template-columns: 1fr;
             }
 
-            .nav {
-                gap: 2rem;
-                padding: 0.5rem 1.25rem;
-            }
 
             .section-head {
                 flex-direction: column;
@@ -1811,9 +1671,10 @@
 
         .workshop-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.75rem;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+            gap: 1.5rem;
             margin-bottom: 2rem;
+            align-items: start;
         }
 
         .workshop-card {
@@ -1824,6 +1685,32 @@
             overflow: hidden;
             transition: transform 0.22s ease, box-shadow 0.22s ease;
             background: #f0f0eb;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .workshop-card-cover {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            aspect-ratio: 2.2 / 1;
+            max-height: 132px;
+            border-bottom: 2px solid #000;
+            overflow: hidden;
+            background: #e8e8e2;
+            flex-shrink: 0;
+        }
+
+        .workshop-card-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.28s ease;
+        }
+
+        .workshop-card:hover .workshop-card-cover img {
+            transform: scale(1.04);
         }
 
         .workshop-card::before {
@@ -1894,21 +1781,21 @@
         .workshop-card-inner {
             position: relative;
             z-index: 1;
-            padding: 1.35rem 1.35rem 1.15rem;
+            padding: 1rem 1.1rem 0.95rem;
             display: flex;
             flex-direction: column;
-            min-height: 100%;
+            min-height: 0;
         }
 
         .workshop-card-inner--dual {
-            padding: clamp(1.75rem, 4vw, 2.5rem);
+            padding: 1.05rem 1.15rem 0.95rem;
         }
 
         .workshop-card-states {
             position: relative;
             display: grid;
-            flex: 1;
-            min-height: 12rem;
+            flex: 0 1 auto;
+            min-height: 0;
         }
 
         .workshop-face {
@@ -1940,30 +1827,38 @@
         }
 
         .workshop-card-title--rest {
-            font-size: 1.75rem;
+            font-size: 1.4rem;
             font-weight: 800;
             letter-spacing: -0.02em;
             line-height: 1.2;
             color: #000;
-            margin: 0 0 1rem;
+            margin: 0 0 0.55rem;
         }
 
         .workshop-card-desc {
-            margin: 0 0 1.35rem;
+            margin: 0 0 0.85rem;
             display: flex;
-            gap: 0.75rem;
+            gap: 0.65rem;
             align-items: flex-start;
-            font-size: 1.02rem;
+            font-size: 0.92rem;
             font-weight: 600;
             color: #111;
-            line-height: 1.65;
-            flex: 1;
+            line-height: 1.45;
+            flex: 0 1 auto;
+        }
+
+        .workshop-card-desc > span:last-child,
+        .workshop-card-desc > *:not(.workshop-desc-bar) {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .workshop-desc-bar {
             flex-shrink: 0;
             width: 4px;
-            min-height: 2.6em;
+            min-height: 1.6em;
             margin-top: 0.15em;
             background: #000;
             border-radius: 2px;
@@ -1971,11 +1866,11 @@
 
         .workshop-badge {
             align-self: flex-start;
-            margin-bottom: 1rem;
-            padding: 0.28rem 0.55rem;
+            margin-bottom: 0.55rem;
+            padding: 0.2rem 0.45rem;
             background: #000;
             color: #fff;
-            font-size: 0.8rem;
+            font-size: 0.72rem;
             font-weight: 800;
             letter-spacing: 0.04em;
             border-radius: 6px;
@@ -1983,39 +1878,43 @@
 
         .workshop-title-row {
             display: flex;
-            gap: 0.75rem;
+            gap: 0.65rem;
             align-items: stretch;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.45rem;
         }
 
         .workshop-title-accent {
             flex-shrink: 0;
-            width: 6px;
+            width: 5px;
             border-radius: 3px;
             background: #ffeb3b;
             border: 2px solid #000;
             box-shadow: 2px 2px 0 0 #000;
-            min-height: 3.2em;
+            min-height: 2em;
             align-self: stretch;
         }
 
         .workshop-card-title {
             margin: 0;
-            font-size: 1.45rem;
+            font-size: 1.2rem;
             font-weight: 800;
             letter-spacing: -0.02em;
-            line-height: 1.35;
+            line-height: 1.3;
             color: #1a1a1a;
             flex: 1;
         }
 
         .workshop-card-lede {
-            margin: 0 0 1.35rem;
-            font-size: 0.98rem;
+            margin: 0 0 0.85rem;
+            font-size: 0.88rem;
             font-weight: 500;
             color: #5c5c5c;
-            line-height: 1.65;
-            flex: 1;
+            line-height: 1.45;
+            flex: 0 1 auto;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .workshop-btn {
@@ -2146,9 +2045,6 @@
 
         <div class="friends-outer" id="friends">
             <div class="friend-marquee-track" aria-hidden="true">
-            <a href="#friends" class="friend-card friend-title-card">
-              <span class="friend-name">设计资源</span>
-            </a>
             <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
               <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
               <span class="friend-name">Uiverse</span>
@@ -2182,9 +2078,6 @@
               <span class="friend-name">Tabler Icons</span>
             </a>
             <!-- 第二组用于无缝滚动 -->
-            <a href="#friends" class="friend-card friend-title-card">
-              <span class="friend-name">设计资源</span>
-            </a>
             <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
               <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
               <span class="friend-name">Uiverse</span>
@@ -2221,45 +2114,8 @@
         </div>
     </div>
 
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <div class="footer-cta">
-                <p class="big">Let's build something extraordinary together.</p>
-                <p class="small">一起做个与众不同的大人</p>
-            </div>
-            <div class="footer-col">
-                <h4>Explore</h4>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="articles.html">Articles</a></li>
-                    <li><a href="index.html#videos">Videos</a></li>
-                    <li><a href="index.html#creations">Products</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Connect</h4>
-                <div class="footer-social">
-                    <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="2" y="2" width="20" height="20" rx="5" />
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                        </svg></a>
-                    <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
-                            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
-                        </svg></a>
-                    <a href="#" aria-label="Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                        </svg></a>
-                </div>
-            </div>
-        </div>
-    </footer>
+    <div id="site-footer"></div>
+    <script src="js/site-footer.js" defer></script>
     <script src="js/title-visibility.js"></script>
     <script>
         (function () {
@@ -2289,6 +2145,7 @@
                     searchText: '001 路径 轨迹 动画路径 移动 移动轨迹 移动路径',
                     released: '2026.01.17',
                     href: 'products/path-planner.html',
+                    cover: 'assets/products/path-planner-cover.jpg',
                     rest: {
                         title: '方块移动路径规划',
                         description: '配合「地球online」里方格走动的动画：在代码里手写坐标路径又慢又容易错，用这个工具把格子点成一条合法路线。',
@@ -2314,6 +2171,7 @@
                     searchText: '002 剩菜 剩材 食材 菜谱 做饭 料理 冰箱 吃什么',
                     released: '2026.04.19',
                     href: 'products/recipe-by-ingredients.html',
+                    cover: 'assets/products/recipe-cover.jpg',
                     rest: {
                         title: '剩材菜谱',
                         description: '冰箱里有零散食材却不知道能做什么？输入现有材料，看看还能凑出哪些家常菜。',
@@ -2339,6 +2197,7 @@
                     searchText: '003 书签 收藏 网址 网站 链接 资源 tools docs design',
                     released: '2026.04.20',
                     href: 'products/bookmarks.html',
+                    cover: 'assets/products/bookmarks-cover.jpg',
                     rest: {
                         title: '网址收藏',
                         description: '把常用/喜欢的站点整理成卡片：图标、链接、一句话介绍，支持搜索与标签筛选。',
@@ -2364,6 +2223,7 @@
                     searchText: '004 AI 星球 工具 推荐 搜索 全球 产品 选型 agent',
                     released: '2026.05.03',
                     href: 'products/ai-planet.html',
+                    cover: 'assets/products/ai-planet-cover.jpg',
                     rest: {
                         title: 'AI 星球',
                         description: '用自然语言找全球 AI 工具：左侧旋转星球作视觉锚点，右侧搜索与结果列表；当前为 Mock 匹配，预留 Agent 接入。',
@@ -2551,6 +2411,17 @@
                 const article = document.createElement('article');
                 article.className = 'workshop-card' + (item.dual ? ' workshop-card--dual' : '');
                 article.dataset.search = item.searchText || '';
+
+                if (item.cover) {
+                    const cover = document.createElement('div');
+                    cover.className = 'workshop-card-cover';
+                    const img = document.createElement('img');
+                    img.src = item.cover;
+                    img.alt = ((item.rest && item.rest.title) || item.title || '') + ' 封面';
+                    img.loading = 'lazy';
+                    cover.appendChild(img);
+                    article.appendChild(cover);
+                }
 
                 const inner = document.createElement('div');
                 inner.className = 'workshop-card-inner' + (item.dual ? ' workshop-card-inner--dual' : '');
