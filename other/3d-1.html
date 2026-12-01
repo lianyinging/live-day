@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>3D星球 - SoloApp风格</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', sans-serif;
+        }
+
+        /* 提示信息 */
+        .info {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            pointer-events: none;
+            z-index: 10;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 16px;
+            width: fit-content;
+            margin: 0 auto;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* 加载提示 */
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 16px;
+            background: rgba(0,0,0,0.7);
+            padding: 12px 24px;
+            border-radius: 30px;
+            z-index: 20;
+            pointer-events: none;
+            font-family: monospace;
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading" id="loading">✨ 加载星球中... ✨</div>
+    <div class="info">✨ 3D 星球 | 拖拽旋转视角 | 滚轮缩放 ✨</div>
+
+    <!-- 引入 Three.js 核心库及扩展 -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+        
+        // --- 初始化场景、相机、渲染器 ---
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x050b1a); // 深邃星空蓝黑
+        scene.fog = new THREE.FogExp2(0x050b1a, 0.0008); // 雾效增强景深
+
+        // 透视相机: 视野, 宽高比, 近平面, 远平面
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 1, 4.5);
+        camera.lookAt(0, 0, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.toneMapping = THREE.ReinhardToneMapping;
+        renderer.toneMappingExposure = 1.2;
+        document.body.appendChild(renderer.domElement);
+
+        // --- 后期特效: 泛光 Bloom (增强星球光感) ---
+        const renderScene = new RenderPass(scene, camera);
+        const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.2, 0.3, 0.85);
+        bloomPass.threshold = 0.1;  // 亮度阈值
+        bloomPass.strength = 0.65;
+        bloomPass.radius = 0.5;
+        const effectComposer = new EffectComposer(renderer);
+        effectComposer.addPass(renderScene);
+        effectComposer.addPass(bloomPass);
+
+        // --- 轨道控制 (允许用户互动) ---
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;          // 惯性效果
+        controls.dampingFactor = 0.05;
+        controls.rotateSpeed = 1.0;
+        controls.zoomSpeed = 1.2;
+        controls.enableZoom = true;
+        controls.enablePan = false;
+        controls.autoRotate = false;
+        controls.target.set(0, 0, 0);
+        
+        // --- 辅助元素: 星空粒子系统 ---
+        const starGeometry = new THREE.BufferGeometry();
+        const starCount = 1800;
+        const starPositions = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+            // 分布在较大半径的球体内，偏向于远处
+            const radius = 80 + Math.random() * 50;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            starPositions[i*3] = radius * Math.sin(phi) * Math.cos(theta);
+            starPositions[i*3+1] = radius * Math.sin(phi) * Math.sin(theta);
+            starPositions[i*3+2] = radius * Math.cos(phi);
+        }
+        starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+        const starMaterial = new THREE.PointsMaterial({
+            color: 0xffffff,
+            size: 0.2,
+            transparent: true,
+            opacity: 0.7,
+            blending: THREE.AdditiveBlending
+        });
+        const stars = new THREE.Points(starGeometry, starMaterial);
+        scene.add(stars);
+        
+        // 第二层闪烁星星 (小范围近景)
+        const nearStarGeo = new THREE.BufferGeometry();
+        const nearStarCount = 800;
+        const nearStarPos = new Float32Array(nearStarCount * 3);
+        for (let i = 0; i < nearStarCount; i++) {
+            nearStarPos[i*3] = (Math.random() - 0.5) * 200;
+            nearStarPos[i*3+1] = (Math.random() - 0.5) * 100;
+            nearStarPos[i*3+2] = (Math.random() - 0.5) * 80 - 40;
+        }
+        nearStarGeo.setAttribute('position', new THREE.BufferAttribute(nearStarPos, 3));
+        const nearStarMat = new THREE.PointsMaterial({ color: 0xaaccff, size: 0.08, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending });
+        const nearStars = new THREE.Points(nearStarGeo, nearStarMat);
+        scene.add(nearStars);
+        
+        // --- 核心: 创建星球纹理 (Canvas 生成彩色纹理，模拟 Solo 风格) ---
+        const createPlanetTexture = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1024;
+            canvas.height = 1024;
+            const ctx = canvas.getContext('2d');
+            
+            // 底色: 粉色/紫色/橙色的渐变 (梦幻星球感)
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#ff6b9d');
+            grad.addColorStop(0.3, '#c44569');
+            grad.addColorStop(0.6, '#f39c12');
+            grad.addColorStop(1, '#e84393');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制斑驳的大气纹理 (随机光晕)
+            for (let i = 0; i < 600; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const radius = Math.random() * 30 + 5;
+                const alpha = Math.random() * 0.25;
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 200, 180, ${alpha})`;
+                ctx.fill();
+            }
+            
+            // 绘制明亮的高光区域
+            for (let i = 0; i < 200; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const radius = Math.random() * 50 + 10;
+                const alpha = Math.random() * 0.35;
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 245, 210, ${alpha})`;
+                ctx.fill();
+            }
+            
+            // 绘制条纹/漩涡 (增加细节)
+            ctx.strokeStyle = 'rgba(255, 220, 160, 0.5)';
+            ctx.lineWidth = 12;
+            for (let i = 0; i < 35; i++) {
+                ctx.beginPath();
+                const startX = Math.random() * canvas.width;
+                const startY = Math.random() * canvas.height;
+                ctx.moveTo(startX, startY);
+                ctx.quadraticCurveTo(
+                    startX + (Math.random() - 0.5) * 200,
+                    startY + (Math.random() - 0.5) * 200,
+                    startX + (Math.random() - 0.5) * 300,
+                    startY + (Math.random() - 0.5) * 300
+                );
+                ctx.stroke();
+            }
+            
+            // 增加一些亮星白点
+            for (let i = 0; i < 800; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                ctx.fillStyle = `rgba(255, 255, 220, ${Math.random() * 0.6})`;
+                ctx.fillRect(x, y, Math.random() * 2 + 1, Math.random() * 2 + 1);
+            }
+            
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.wrapS = THREE.RepeatWrapping;
+            texture.wrapT = THREE.RepeatWrapping;
+            texture.repeat.set(2, 2);
+            return texture;
+        };
+        
+        const planetTexture = createPlanetTexture();
+        
+        // 星球材质: 标准网格材质 + 高光 + 凹凸感 (通过粗糙度调节)
+        const material = new THREE.MeshStandardMaterial({
+            map: planetTexture,
+            roughness: 0.35,
+            metalness: 0.2,
+            emissive: new THREE.Color(0x442244),
+            emissiveIntensity: 0.25,
+            color: 0xffffff,
+            flatShading: false
+        });
+        
+        const planetGeometry = new THREE.SphereGeometry(1.2, 128, 128);
+        const planet = new THREE.Mesh(planetGeometry, material);
+        scene.add(planet);
+        
+        // --- 大气层外光晕 (半透明外壳，增加梦幻感) ---
+        const atmosphereMaterial = new THREE.MeshPhongMaterial({
+            color: 0xff88aa,
+            emissive: 0x442233,
+            transparent: true,
+            opacity: 0.12,
+            side: THREE.BackSide
+        });
+        const atmosphereGeo = new THREE.SphereGeometry(1.27, 96, 96);
+        const atmosphere = new THREE.Mesh(atmosphereGeo, atmosphereMaterial);
+        scene.add(atmosphere);
+        
+        // --- 光环/粒子环 (类似SoloApp星球的环绕粒子) ---
+        const ringParticleCount = 1800;
+        const ringGeometry = new THREE.BufferGeometry();
+        const ringPositions = new Float32Array(ringParticleCount * 3);
+        for (let i = 0; i < ringParticleCount; i++) {
+            const angle = (i / ringParticleCount) * Math.PI * 2;
+            const radius = 1.75 + Math.sin(angle * 8) * 0.05;
+            const x = Math.cos(angle) * radius;
+            const z = Math.sin(angle) * radius;
+            const y = Math.sin(angle * 3) * 0.1; // 轻微起伏
+            ringPositions[i*3] = x;
+            ringPositions[i*3+1] = y;
+            ringPositions[i*3+2] = z;
+        }
+        ringGeometry.setAttribute('position', new THREE.BufferAttribute(ringPositions, 3));
+        const ringMaterial = new THREE.PointsMaterial({
+            color: 0xffaa88,
+            size: 0.018,
+            transparent: true,
+            blending: THREE.AdditiveBlending,
+            opacity: 0.7
+        });
+        const ringParticles = new THREE.Points(ringGeometry, ringMaterial);
+        scene.add(ringParticles);
+        
+        // 额外一个倾斜粒子环 (更丰富)
+        const ring2Count = 800;
+        const ring2Geo = new THREE.BufferGeometry();
+        const ring2Pos = new Float32Array(ring2Count * 3);
+        for (let i = 0; i < ring2Count; i++) {
+            const angle = (i / ring2Count) * Math.PI * 2;
+            const radius = 2.05;
+            const x = Math.cos(angle) * radius;
+            const z = Math.sin(angle) * radius;
+            const y = Math.cos(angle * 2) * 0.08;
+            ring2Pos[i*3] = x;
+            ring2Pos[i*3+1] = y + 0.1;
+            ring2Pos[i*3+2] = z;
+        }
+        ring2Geo.setAttribute('position', new THREE.BufferAttribute(ring2Pos, 3));
+        const ring2Mat = new THREE.PointsMaterial({ color: 0xffccaa, size: 0.012, transparent: true, blending: THREE.AdditiveBlending });
+        const ringParticles2 = new THREE.Points(ring2Geo, ring2Mat);
+        scene.add(ringParticles2);
+        
+        // --- 飘浮的闪光粒子 (围绕星球的小光点) ---
+        const glowCount = 800;
+        const glowGeo = new THREE.BufferGeometry();
+        const glowPositions = new Float32Array(glowCount * 3);
+        for (let i = 0; i < glowCount; i++) {
+            // 分布在星球外围
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            const r = 1.4 + Math.random() * 0.5;
+            glowPositions[i*3] = r * Math.sin(phi) * Math.cos(theta);
+            glowPositions[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+            glowPositions[i*3+2] = r * Math.cos(phi);
+        }
+        glowGeo.setAttribute('position', new THREE.BufferAttribute(glowPositions, 3));
+        const glowMat = new THREE.PointsMaterial({ color: 0xffaa88, size: 0.012, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending });
+        const glowParticles = new THREE.Points(glowGeo, glowMat);
+        scene.add(glowParticles);
+        
+        // --- 动态光晕精灵 (面向相机的小光点) 可选，增加动感---
+        // 创建几个精灵 Canvas
+        const createSpriteTexture = (color) => {
+            const canvas = document.createElement('canvas');
+            canvas.width = 32;
+            canvas.height = 32;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(16, 16, 14, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(16, 16, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            return new THREE.CanvasTexture(canvas);
+        };
+        
+        const spriteMaterial = new THREE.SpriteMaterial({ map: createSpriteTexture('#ffaa88'), blending: THREE.AdditiveBlending, opacity: 0.4, transparent: true });
+        const extraGlowSprite = new THREE.Sprite(spriteMaterial);
+        extraGlowSprite.scale.set(0.35, 0.35, 1);
+        extraGlowSprite.position.set(0.8, 0.9, 0.7);
+        scene.add(extraGlowSprite);
+        
+        const spriteMaterial2 = new THREE.SpriteMaterial({ map: createSpriteTexture('#ff88aa'), blending: THREE.AdditiveBlending, opacity: 0.35, transparent: true });
+        const extraGlowSprite2 = new THREE.Sprite(spriteMaterial2);
+        extraGlowSprite2.scale.set(0.28, 0.28, 1);
+        extraGlowSprite2.position.set(-0.6, -0.8, 1.1);
+        scene.add(extraGlowSprite2);
+        
+        // --- 灯光系统 (营造立体感和氛围) ---
+        // 环境光
+        const ambientLight = new THREE.AmbientLight(0x222222);
+        scene.add(ambientLight);
+        
+        // 主光源方向光
+        const mainLight = new THREE.DirectionalLight(0xffccaa, 1.2);
+        mainLight.position.set(3, 5, 2);
+        scene.add(mainLight);
+        
+        // 辅光，背面暖色
+        const backLight = new THREE.PointLight(0xff66aa, 0.5);
+        backLight.position.set(-2, -1, -3);
+        scene.add(backLight);
+        
+        // 冷色填充光
+        const fillLight = new THREE.PointLight(0x6688ff, 0.45);
+        fillLight.position.set(2, 1, -2);
+        scene.add(fillLight);
+        
+        // 增加一个闪烁的彩色光源 (动态)
+        const colorLight = new THREE.PointLight(0xff66cc, 0.6);
+        colorLight.position.set(1, 1.5, 1.8);
+        scene.add(colorLight);
+        
+        // 添加一个半球光，柔和全局
+        const hemiLight = new THREE.HemisphereLight(0x443366, 0x222222, 0.5);
+        scene.add(hemiLight);
+        
+        // --- 简单动画 & 旋转逻辑 ---
+        let time = 0;
+        
+        // 让星星粒子缓慢自转
+        function animateStars() {
+            stars.rotation.y += 0.0005;
+            stars.rotation.x += 0.0003;
+            nearStars.rotation.y -= 0.0002;
+        }
+        
+        // 光晕精灵浮动
+        let floatOffset = 0;
+        
+        // --- 渲染循环 ---
+        function animate() {
+            requestAnimationFrame(animate);
+            time += 0.008;
+            floatOffset += 0.02;
+            
+            // 星球自转 (纹理偏移加上旋转)
+            if (planet.material.map) {
+                planet.material.map.offset.x += 0.002;
+            }
+            planet.rotation.y += 0.003;
+            planet.rotation.x = Math.sin(time * 0.2) * 0.05;
+            planet.rotation.z = Math.cos(time * 0.18) * 0.03;
+            
+            // 大气层同步旋转
+            atmosphere.rotation.y = planet.rotation.y;
+            atmosphere.rotation.x = planet.rotation.x;
+            
+            // 粒子环整体旋转
+            ringParticles.rotation.y += 0.008;
+            ringParticles.rotation.x = Math.sin(time * 0.3) * 0.1;
+            ringParticles2.rotation.y -= 0.005;
+            ringParticles2.rotation.z = Math.sin(time * 0.25) * 0.05;
+            
+            // 漂浮光晕粒子缓慢旋转
+            glowParticles.rotation.y += 0.002;
+            glowParticles.rotation.x = Math.sin(time * 0.4) * 0.1;
+            
+            // 动态光源颜色变化
+            const hue = (time * 0.2) % (Math.PI * 2);
+            colorLight.color.setHSL(0.55 + Math.sin(hue) * 0.1, 0.8, 0.6);
+            
+            // 精灵浮动
+            extraGlowSprite.position.x = 0.85 + Math.sin(floatOffset) * 0.08;
+            extraGlowSprite.position.y = 0.95 + Math.cos(floatOffset * 1.3) * 0.08;
+            extraGlowSprite2.position.x = -0.7 + Math.sin(floatOffset * 0.7) * 0.1;
+            extraGlowSprite2.position.z = 1.15 + Math.cos(floatOffset * 1.1) * 0.1;
+            
+            // 星星自转
+            animateStars();
+            
+            // 更新轨道控制
+            controls.update(); // 如果启用 autoRotate 可以设置，但我们让用户控制更有交互感
+            
+            // 使用后期合成器渲染
+            effectComposer.render();
+        }
+        
+        // 启动动画前隐藏loading
+        setTimeout(() => {
+            const loadingDiv = document.getElementById('loading');
+            if (loadingDiv) {
+                loadingDiv.style.animation = 'fadeOut 0.8s forwards';
+                setTimeout(() => {
+                    if (loadingDiv) loadingDiv.style.display = 'none';
+                }, 900);
+            }
+        }, 800);
+        
+        animate();
+        
+        // 窗口适配
+        window.addEventListener('resize', onWindowResize, false);
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            effectComposer.setSize(window.innerWidth, window.innerHeight);
+        }
+        
+        // 小彩蛋: 控制台输出
+        console.log('%c✨ 3D星球已加载 | 设计风格: 梦幻SoloApp ✨', 'color: #ff88aa; font-size: 16px; font-weight: bold;');
+    </script>
+</body>
+</html>

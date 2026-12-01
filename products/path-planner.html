@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>路径规划工具</title>
+    <style>
+        :root {
+            --cell-size: 56px;
+            --gap: 8px;
+            --bg: #f2f2ed;
+            --panel: #ffffff;
+            --line: #000000;
+            --text: #111111;
+            --muted: #666666;
+            --active: #ffeb3b;
+            --active-text: #111111;
+            --shadow: 5px 5px 0 0 #000;
+            --shadow-soft: 3px 3px 0 0 #000;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 24px;
+            /* 与 index.html .container 的 padding-top: 6rem 对齐，避免被固定导航遮挡 */
+            padding-top: 6rem;
+        }
+
+        /* 与 index.html 顶部导航尺寸、间距一致 */
+        .nav {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            max-width: calc(100vw - 2rem);
+            width: max-content;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 999px;
+            padding: 0.5rem 3rem;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 6rem;
+            flex-wrap: nowrap;
+            box-shadow: 5px 5px 0 0 #000;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        .nav a.active {
+            color: #000;
+            padding: 0.4rem 0.85rem;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 10px;
+            box-shadow: 4px 4px 0 0 #000;
+            text-decoration: none;
+        }
+
+        .nav a.active:hover {
+            text-decoration: none;
+        }
+
+        .nav .mail {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.4rem;
+            color: #000;
+            border: 2px solid #000;
+            border-radius: 10px;
+            box-shadow: 4px 4px 0 0 #000;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .nav .mail:hover {
+            text-decoration: none;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 0 #000;
+        }
+
+        @media (max-width: 900px) {
+            .nav {
+                gap: 2rem;
+                padding: 0.5rem 1.25rem;
+            }
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 20px;
+        }
+
+        .panel, .board-panel {
+            background: var(--panel);
+            border: 2px solid var(--line);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            margin: 0 0 14px;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .desc {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.65;
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        input[type="number"] {
+            flex: 1;
+            background: #fff;
+            color: var(--text);
+            border: 2px solid var(--line);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 14px;
+            box-shadow: var(--shadow-soft);
+            font-weight: 600;
+        }
+
+        input[type="number"]:focus {
+            outline: 2px solid var(--line);
+            outline-offset: 1px;
+        }
+
+        button {
+            border: 2px solid var(--line);
+            background: #fff;
+            color: #000;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+        }
+
+        button:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 0 #000;
+            filter: brightness(1.02);
+        }
+
+        button:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0 0 0 0 #000;
+        }
+
+        #buildBtn, #copyBtn {
+            background: #ffeb3b;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .status {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        #grid {
+            display: grid;
+            gap: var(--gap);
+            align-content: start;
+            justify-content: start;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        .cell {
+            width: var(--cell-size);
+            height: var(--cell-size);
+            border-radius: 10px;
+            border: 2px solid var(--line);
+            background: #fff;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            user-select: none;
+            position: relative;
+            box-shadow: 2px 2px 0 0 #000;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+        }
+
+        .cell:hover {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 0 #000;
+        }
+
+        .cell.active {
+            background: var(--active);
+            color: var(--active-text);
+            border-color: #000;
+            font-weight: 700;
+            box-shadow: 3px 3px 0 0 #000;
+        }
+
+        .cell .order {
+            position: absolute;
+            top: 4px;
+            right: 6px;
+            font-size: 10px;
+            opacity: 0.9;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 180px;
+            resize: vertical;
+            background: #fff;
+            color: #222;
+            border: 2px solid var(--line);
+            border-radius: 10px;
+            padding: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hint {
+            margin-top: 10px;
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .mode-selector {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .mode-selector label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .mode-selector select {
+            padding: 6px 12px;
+            border: 2px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+            color: var(--text);
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .mode-selector select:focus {
+            border-color: var(--accent);
+        }
+
+        @media (max-width: 900px) {
+            .wrap {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="site-nav" data-active="planner"></div>
+    <script src="site-nav.js" defer></script>
+
+    <div class="wrap">
+        <section class="panel">
+            <h1>路径规划工具</h1>
+            <p class="desc">
+                <strong>蛇型模式</strong>：按顺序点击格子生成一条连续路径（仅相邻格子）。<br>
+                <strong>多环形模式</strong>：可画多个独立闭合环。<strong>同一环上</strong>只能走相邻格，<strong>不能跨格</strong>；首尾再点起点闭合。<strong>环与环之间</strong>不必相邻，可在任意未占用格开新环；不同环不共享格子。
+            </p>
+
+            <div class="row">
+                <input id="countInput" type="number" min="1" max="400" value="25" />
+                <button id="buildBtn" type="button">生成网格</button>
+            </div>
+
+            <div class="toolbar">
+                <div class="mode-selector">
+                    <label>模式：</label>
+                    <select id="modeSelect">
+                        <option value="snake">蛇型模式（单路径）</option>
+                        <option value="loops">多环形模式（独立闭合环）</option>
+                    </select>
+                </div>
+                <button id="undoBtn" type="button">撤销一步</button>
+                <button id="resetPathBtn" type="button">清空路径</button>
+                <button id="copyBtn" type="button">复制数组</button>
+            </div>
+
+            <div id="status" class="status"></div>
+            <textarea id="output" readonly></textarea>
+            <div class="hint" id="hintText">
+                提示：可单击或<strong>按住左键在格子上滑动</strong>连线；滑回路径的倒数第二格可撤销一步；再次点击最后一个已选格也可回退。
+            </div>
+        </section>
+
+        <section class="board-panel">
+            <div id="grid"></div>
+        </section>
+    </div>
+
+    <script>
+        (function () {
+            const countInput = document.getElementById("countInput");
+            const buildBtn = document.getElementById("buildBtn");
+            const undoBtn = document.getElementById("undoBtn");
+            const resetPathBtn = document.getElementById("resetPathBtn");
+            const copyBtn = document.getElementById("copyBtn");
+            const statusEl = document.getElementById("status");
+            const outputEl = document.getElementById("output");
+            const gridEl = document.getElementById("grid");
+
+            let totalCount = 25;
+            let cols = 5;
+            let rows = 5;
+            let mode = "snake"; // "snake" 或 "loops"
+            let path = []; // 当前正在编辑的路径
+            let loops = []; // 多路径模式下存储所有已完成路径
+            let picked = new Set(); // 当前路径已选中的格子
+            let allPicked = new Set(); // 所有已使用格子（跨环路）
+            let cells = [];
+
+            function keyOf(col, row) {
+                return `${col},${row}`;
+            }
+
+            function isAdjacent(a, b) {
+                return Math.abs(a.col - b.col) + Math.abs(a.row - b.row) === 1;
+            }
+
+            function formatPathArray() {
+                if (mode === "snake") {
+                    if (path.length === 0) return "const myLikePath = [];";
+                    const lines = path.map((p) => `    { col: ${p.col}, row: ${p.row} }`);
+                    return `const myLikePath = [\n${lines.join(",\n")}\n];`;
+                } else {
+                    // 多环形模式：已闭合的环 + 当前正在画的环
+                    const allLoops = [...loops];
+                    if (path.length > 0) {
+                        allLoops.push(path);
+                    }
+                    if (allLoops.length === 0) return "const myLikePath = [];";
+                    const loopStrs = allLoops.map((loop) => {
+                        const lines = loop.map((p) => `    { col: ${p.col}, row: ${p.row} }`);
+                        return `  [\n${lines.join(",\n")}\n  ]`;
+                    });
+                    return `const myLikePath = [\n${loopStrs.join(",\n")}\n];`;
+                }
+            }
+
+            function getAllLoopPaths() {
+                const all = [...loops];
+                if (path.length > 0) all.push(path);
+                return all;
+            }
+
+            /** 每个环：点不重复、逐步相邻（不跨格）、首尾相邻闭合；环与环之间点不重复（不要求环与环相邻）。 */
+            function validateMultiPathsForCopy(paths) {
+                const used = new Set();
+                for (let i = 0; i < paths.length; i += 1) {
+                    const seg = paths[i];
+                    if (seg.length < 4) {
+                        return { ok: false, message: `第 ${i + 1} 个环至少需要 4 个点才能闭合（正交网格最小环）。` };
+                    }
+                    for (let j = 0; j < seg.length; j += 1) {
+                        const p = seg[j];
+                        const key = keyOf(p.col, p.row);
+                        if (used.has(key)) {
+                            return { ok: false, message: `点（${p.col}, ${p.row}）出现在多个环中或环内重复。` };
+                        }
+                        used.add(key);
+                        if (j > 0 && !isAdjacent(seg[j - 1], p)) {
+                            return {
+                                ok: false,
+                                message: `第 ${i + 1} 个环内不能跨格：(${seg[j - 1].col}, ${seg[j - 1].row}) → (${p.col}, ${p.row})。`
+                            };
+                        }
+                    }
+                    if (!isAdjacent(seg[0], seg[seg.length - 1])) {
+                        return {
+                            ok: false,
+                            message: `第 ${i + 1} 个环未闭合：起点 (${seg[0].col}, ${seg[0].row}) 与终点 (${seg[seg.length - 1].col}, ${seg[seg.length - 1].row}) 不相邻。`
+                        };
+                    }
+                }
+                return { ok: true, message: "" };
+            }
+
+            function refreshOutput() {
+                outputEl.value = formatPathArray();
+            }
+
+            function refreshStatus(msg) {
+                if (mode === "snake") {
+                    const remain = totalCount - path.length;
+                    statusEl.textContent = `${msg} 已选 ${path.length}/${totalCount}，剩余 ${remain}。网格 ${cols} x ${rows}`;
+                } else {
+                    const used = allPicked.size;
+                    const remain = totalCount - used;
+                    const loopCount = loops.length + (path.length > 0 ? 1 : 0);
+                    statusEl.textContent = `${msg} 环数：${loopCount}，已用格子：${used}/${totalCount}，剩余 ${remain}。网格 ${cols} x ${rows}`;
+                }
+            }
+
+            function refreshCells() {
+                cells.forEach((cell) => {
+                    const col = Number(cell.dataset.col);
+                    const row = Number(cell.dataset.row);
+                    const key = keyOf(col, row);
+                    const orderEl = cell.querySelector(".order");
+
+                    // 清除所有状态类
+                    cell.classList.remove("active", "center");
+
+                    if (mode === "snake") {
+                        const idx = path.findIndex((p) => p.col === col && p.row === row);
+                        if (idx >= 0) {
+                            cell.classList.add("active");
+                            orderEl.textContent = String(idx + 1);
+                        } else {
+                            orderEl.textContent = "";
+                        }
+                    } else {
+                        // 多环形模式
+                        if (allPicked.has(key)) {
+                            cell.classList.add("active");
+                            // 显示所在的路径编号
+                            let loopIdx = -1;
+                            let posInLoop = -1;
+                            for (let i = 0; i < loops.length; i++) {
+                                const pos = loops[i].findIndex((p) => p.col === col && p.row === row);
+                                if (pos >= 0) {
+                                    loopIdx = i;
+                                    posInLoop = pos;
+                                    break;
+                                }
+                            }
+                            if (loopIdx >= 0) {
+                                orderEl.textContent = `${loopIdx + 1}-${posInLoop + 1}`;
+                            } else {
+                                // 当前正在编辑的路径
+                                const pos = path.findIndex((p) => p.col === col && p.row === row);
+                                if (pos >= 0) {
+                                    orderEl.textContent = `${loops.length + 1}-${pos + 1}`;
+                                } else {
+                                    orderEl.textContent = "";
+                                }
+                            }
+                        } else {
+                            orderEl.textContent = "";
+                        }
+                    }
+                });
+            }
+
+            function clearPath(msg) {
+                if (mode === "snake") {
+                    path = [];
+                    picked = new Set();
+                } else {
+                    path = [];
+                    picked = new Set();
+                    loops = [];
+                    allPicked = new Set();
+                }
+                refreshCells();
+                refreshOutput();
+                refreshStatus(msg || "路径已清空。");
+            }
+
+            function attemptCell(col, row) {
+                const point = { col, row };
+                const key = keyOf(col, row);
+
+                if (mode === "snake") {
+                    attemptSnakeCell(col, row, point, key);
+                } else {
+                    attemptLoopsCell(col, row, point, key);
+                }
+            }
+
+            function attemptSnakeCell(col, row, point, key) {
+                const last = path[path.length - 1];
+                const secondLast = path.length >= 2 ? path[path.length - 2] : null;
+
+                if (picked.has(key)) {
+                    if (last && last.col === col && last.row === row) {
+                        path.pop();
+                        picked.delete(key);
+                        refreshCells();
+                        refreshOutput();
+                        refreshStatus("已回退一步。");
+                        return;
+                    }
+                    if (
+                        secondLast &&
+                        secondLast.col === col &&
+                        secondLast.row === row &&
+                        last &&
+                        isAdjacent(last, point)
+                    ) {
+                        const popped = path.pop();
+                        picked.delete(keyOf(popped.col, popped.row));
+                        refreshCells();
+                        refreshOutput();
+                        refreshStatus("已沿路径退回一格。");
+                        return;
+                    }
+                    refreshStatus("该格子已在路径中，不能重复选择。");
+                    return;
+                }
+
+                if (path.length > 0 && !isAdjacent(last, point)) {
+                    refreshStatus("只能走到与上一个点相邻的格子（上下左右）。");
+                    return;
+                }
+
+                path.push(point);
+                picked.add(key);
+                refreshCells();
+                refreshOutput();
+                if (path.length === totalCount) {
+                    refreshStatus("路径已完成。");
+                } else {
+                    refreshStatus("已添加一个点。");
+                }
+            }
+
+            function attemptLoopsCell(col, row, point, key) {
+                if (allPicked.has(key) && !picked.has(key)) {
+                    refreshStatus("该格子已被其他环使用。");
+                    return;
+                }
+
+                if (picked.has(key)) {
+                    const last = path[path.length - 1];
+                    const isStart = path.length > 0 && path[0].col === col && path[0].row === row;
+
+                    // 必须先处理「点起点闭合」：尾格与起点相邻时，用尾去「选」起点闭合，不能与回退逻辑抢优先级
+                    if (isStart && path.length >= 4 && last && isAdjacent(last, path[0])) {
+                        loops.push([...path]);
+                        path = [];
+                        picked = new Set();
+                        refreshCells();
+                        refreshOutput();
+                        refreshStatus(`环 ${loops.length} 已闭合（首尾相连）。可在任意未使用格开始新环（与上一环不必相邻）。`);
+                        return;
+                    }
+
+                    if (last && last.col === col && last.row === row && path.length > 1) {
+                        const popped = path.pop();
+                        picked.delete(key);
+                        allPicked.delete(key);
+                        refreshCells();
+                        refreshOutput();
+                        refreshStatus("已回退一步。");
+                        return;
+                    }
+
+                    if (path.length >= 2) {
+                        const secondLast = path[path.length - 2];
+                        if (secondLast.col === col && secondLast.row === row && isAdjacent(last, point)) {
+                            const popped = path.pop();
+                            picked.delete(keyOf(popped.col, popped.row));
+                            allPicked.delete(keyOf(popped.col, popped.row));
+                            refreshCells();
+                            refreshOutput();
+                            refreshStatus("已沿环退回一格。");
+                            return;
+                        }
+                    }
+
+                    if (isStart && path.length > 0 && path.length < 4) {
+                        refreshStatus("正交网格上闭合环至少需要 4 个点，请继续延伸后再点起点闭合。");
+                        return;
+                    }
+                    if (isStart && path.length >= 4 && last && !isAdjacent(last, path[0])) {
+                        refreshStatus("当前末端与起点不相邻，无法闭合为环（请先让尾格走到起点旁边，再点起点）。");
+                        return;
+                    }
+
+                    refreshStatus("该格子已在当前环中。");
+                    return;
+                }
+
+                if (path.length === 0) {
+                    path.push(point);
+                    picked.add(key);
+                    allPicked.add(key);
+                    refreshCells();
+                    refreshOutput();
+                    refreshStatus(`已开始环 ${loops.length + 1}，沿相邻格画线（不可跨格），最后再次点击起点闭合。`);
+                    return;
+                }
+
+                const last = path[path.length - 1];
+                if (!isAdjacent(last, point)) {
+                    refreshStatus("同一环内不能跨格，只能走向相邻格子；要开新环请先点起点闭合当前环。");
+                    return;
+                }
+
+                path.push(point);
+                picked.add(key);
+                allPicked.add(key);
+                refreshCells();
+                refreshOutput();
+                refreshStatus(`环 ${loops.length + 1} 已 ${path.length} 个点（点起点闭合）。`);
+            }
+
+            function buildGrid() {
+                const inputVal = Number(countInput.value);
+                if (!Number.isInteger(inputVal) || inputVal < 1) {
+                    refreshStatus("请输入大于 0 的整数。");
+                    return;
+                }
+                totalCount = Math.min(inputVal, 400);
+                countInput.value = String(totalCount);
+
+                cols = Math.ceil(Math.sqrt(totalCount));
+                rows = Math.ceil(totalCount / cols);
+                gridEl.style.gridTemplateColumns = `repeat(${cols}, var(--cell-size))`;
+                gridEl.innerHTML = "";
+                cells = [];
+
+                for (let i = 0; i < totalCount; i += 1) {
+                    const col = i % cols;
+                    const row = Math.floor(i / cols);
+                    const cell = document.createElement("button");
+                    cell.type = "button";
+                    cell.className = "cell";
+                    cell.dataset.col = String(col);
+                    cell.dataset.row = String(row);
+                    cell.innerHTML = `<span>(${col}, ${row})</span><span class="order"></span>`;
+
+                    cell.addEventListener("mousedown", (e) => {
+                        if (e.button !== 0) return;
+                        e.preventDefault();
+                        attemptCell(col, row);
+                    });
+
+                    cell.addEventListener("mouseenter", (e) => {
+                        if (e.buttons !== 1) return;
+                        attemptCell(col, row);
+                    });
+
+                    cell.addEventListener("click", (e) => {
+                        if (e.detail !== 0) return;
+                        attemptCell(col, row);
+                    });
+
+                    gridEl.appendChild(cell);
+                    cells.push(cell);
+                }
+
+                clearPath("网格已生成。");
+            }
+
+            const modeSelect = document.getElementById("modeSelect");
+            const hintText = document.getElementById("hintText");
+
+            buildBtn.addEventListener("click", buildGrid);
+
+            modeSelect.addEventListener("change", (e) => {
+                mode = e.target.value;
+                updateHint();
+                resetPathBtn.click(); // 切换模式时清空
+            });
+
+            function updateHint() {
+                if (mode === "snake") {
+                    hintText.innerHTML = '提示：可单击或<strong>按住左键在格子上滑动</strong>连线；滑回路径的倒数第二格可撤销一步；再次点击最后一个已选格也可回退。';
+                } else {
+                    hintText.innerHTML = '提示：同一环上<strong>只能相邻移动、不能跨格</strong>；至少 4 个点后<strong>再点起点</strong>闭合。闭合后可在<strong>任意未使用格</strong>开新环（与上一环<strong>不必相邻</strong>）。不同环不共享格子。';
+                }
+            }
+
+            undoBtn.addEventListener("click", () => {
+                if (mode === "snake") {
+                    undoSnake();
+                } else {
+                    undoLoops();
+                }
+            });
+
+            function undoSnake() {
+                const last = path.pop();
+                if (!last) {
+                    refreshStatus("没有可撤销的点。");
+                    return;
+                }
+                picked.delete(keyOf(last.col, last.row));
+                refreshCells();
+                refreshOutput();
+                refreshStatus("已撤销一步。");
+            }
+
+            function undoLoops() {
+                // 如果正在编辑当前路径，先撤销当前路径
+                if (path.length > 0) {
+                    const last = path.pop();
+                    picked.delete(keyOf(last.col, last.row));
+                    allPicked.delete(keyOf(last.col, last.row)); // 也要从allPicked删除
+                    refreshCells();
+                    refreshOutput();
+                    refreshStatus("已撤销当前环的一步。");
+                    return;
+                }
+                if (loops.length > 0) {
+                    const poppedLoop = loops.pop();
+                    poppedLoop.forEach((p) => {
+                        allPicked.delete(keyOf(p.col, p.row));
+                    });
+                    refreshCells();
+                    refreshOutput();
+                    refreshStatus(`已撤销最后一个闭合环，现在可以重新编辑。`);
+                    return;
+                }
+                refreshStatus("没有可撤销的内容。");
+            }
+
+            resetPathBtn.addEventListener("click", () => {
+                clearPath("路径已清空。");
+            });
+
+            copyBtn.addEventListener("click", async () => {
+                if (mode === "loops") {
+                    const check = validateMultiPathsForCopy(getAllLoopPaths());
+                    if (!check.ok) {
+                        refreshStatus(`复制失败：${check.message}`);
+                        return;
+                    }
+                }
+                const text = outputEl.value;
+                if (!text) {
+                    refreshStatus("当前没有可复制内容。");
+                    return;
+                }
+                try {
+                    await navigator.clipboard.writeText(text);
+                    refreshStatus("路径数组已复制到剪贴板。");
+                } catch (err) {
+                    outputEl.focus();
+                    outputEl.select();
+                    refreshStatus("自动复制失败，已帮你选中文本，请手动复制。");
+                }
+            });
+
+            buildGrid();
+
+            // 初始化提示
+            updateHint();
+        })();
+    </script>
+    <script src="../js/title-visibility.js"></script>
+</body>
+</html>

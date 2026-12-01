@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>日常照片 · 西门美月匈XD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            background-color: #f0f0f0;
+            color: #000;
+            line-height: 1.6;
+            font-size: 1.3125rem;
+        }
+
+        @keyframes reveal-up {
+            0% {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pop-in {
+            0% {
+                opacity: 0;
+                transform: translateY(10px) scale(0.98);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes stamp-breathe {
+            0%, 100% { transform: rotate(8deg) scale(1); }
+            50% { transform: rotate(6deg) scale(1.03); }
+        }
+
+        @keyframes shine-sweep {
+            0% { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
+            20% { opacity: 0.7; }
+            55% { opacity: 0; }
+            100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+        }
+
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+        @keyframes micro-wiggle {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            35% {
+                transform: rotate(-1.2deg);
+            }
+
+            70% {
+                transform: rotate(0.8deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.75rem 1.75rem 4rem;
+            padding-top: 6rem;
+        }
+
+        main>section {
+            animation: reveal-up 0.55s ease both;
+        }
+
+        main>section:nth-of-type(1) {
+            animation-delay: 0.02s;
+        }
+
+        main>section:nth-of-type(2) {
+            animation-delay: 0.08s;
+        }
+
+        .nav {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            max-width: calc(100vw - 2rem);
+            width: max-content;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 999px;
+            padding: 0.5rem 3rem;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 6rem;
+            flex-wrap: nowrap;
+            box-shadow: 5px 5px 0 0 #000;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        .nav a.active {
+            color: #000;
+            padding: 0.4rem 0.85rem;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 10px;
+            box-shadow: 4px 4px 0 0 #000;
+            text-decoration: none;
+        }
+
+        .nav a.active:hover {
+            text-decoration: none;
+        }
+
+        .nav .mail {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.4rem;
+            color: #000;
+            border: 2px solid #000;
+            border-radius: 10px;
+            box-shadow: 4px 4px 0 0 #000;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .nav .mail:hover {
+            text-decoration: none;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 0 #000;
+        }
+
+        .page-title {
+            margin: 0 0 1.5rem;
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-top: 4.5rem;
+        }
+
+        .welcome {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 1.5rem;
+            align-items: start;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-left {
+            padding: 0.5rem 0.25rem;
+        }
+
+        .welcome-kicker {
+            margin: 0 0 0.75rem;
+            font-size: 3.9rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+            color: #000;
+        }
+
+        .welcome-title-blue {
+            display: inline-block;
+            margin: 0 0 1.1rem;
+            padding: 0.28rem 1.05rem 0.32rem;
+            background: #2f6dff;
+            color: #fff;
+            border: 3px solid #000;
+            box-shadow: 6px 6px 0 0 #000;
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: -0.01em;
+            line-height: 1.1;
+            transform: rotate(-3deg);
+            transform-origin: left center;
+            will-change: transform;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            animation: pop-in 0.6s ease both, floaty 2.8s ease-in-out infinite;
+            animation-delay: 0.12s;
+        }
+
+        .welcome-title-blue:hover {
+            transform: rotate(-2deg) scale(1.03);
+            box-shadow: 8px 8px 0 0 #000;
+        }
+
+        .welcome-title-blue::after {
+            content: "";
+            position: absolute;
+            inset: -20% -30%;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.65) 35%, transparent 70%);
+            mix-blend-mode: screen;
+            z-index: 0;
+            transform: translateX(-120%) skewX(-20deg);
+            animation: shine-sweep 2.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .welcome-title-blue span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-body p {
+            margin: 0 0 1rem;
+            font-size: 1.22rem;
+            color: #111;
+            line-height: 1.75;
+        }
+
+        .welcome-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .tag-chip {
+            display: inline-block;
+            padding: 0.08em 0.55em;
+            border-radius: 999px;
+            border: 2px solid #000;
+            background: #b5deff;
+            font-weight: 900;
+            font-size: 1.05rem;
+            vertical-align: baseline;
+            transform: rotate(-2deg);
+            transition: transform 0.25s ease;
+        }
+
+        .tag-chip:hover {
+            transform: scale(1.06) rotate(-1deg);
+        }
+
+        .idcard {
+            position: relative;
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 18px;
+            box-shadow: 8px 8px 0 0 #000;
+            overflow: hidden;
+            min-height: 440px;
+        }
+
+        .idcard-top {
+            padding: 1.1rem 1.15rem 1rem;
+            background: #43d37d;
+            border-bottom: 3px solid #000;
+            color: #000;
+        }
+
+        .idcard-top .label {
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            font-size: 1.1rem;
+            line-height: 1.1;
+        }
+
+        .idcard-top .school {
+            margin-top: 0.3rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+        }
+
+        .idcard-stamp {
+            position: absolute;
+            right: 14px;
+            top: 10px;
+            width: 86px;
+            height: 86px;
+            border-radius: 999px;
+            background: #ff8bd6;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0 0 #000;
+            display: grid;
+            place-items: center;
+            transform: rotate(8deg);
+            will-change: transform;
+            animation: stamp-breathe 2.6s ease-in-out infinite;
+        }
+
+        .idcard-stamp .inner {
+            width: 54px;
+            height: 54px;
+            border-radius: 999px;
+            background: #ffd9f0;
+            border: 3px solid #000;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 0.8rem;
+            line-height: 1.05;
+            text-align: center;
+        }
+
+        .idcard-body {
+            padding: 1rem 1.15rem 1.15rem;
+            display: grid;
+            grid-template-columns: 0.95fr 1.25fr;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        .id-left {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .avatar-box {
+            border: 3px solid #000;
+            border-radius: 14px;
+            background: #ffe9d6;
+            aspect-ratio: 1 / 1;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            box-shadow: 4px 4px 0 0 #000;
+        }
+
+        .avatar {
+            width: 78%;
+            height: 78%;
+            border-radius: 999px;
+            background: radial-gradient(circle at 35% 30%, #fff 0 30%, #ffd1dc 31% 100%);
+            border: 3px solid #000;
+            position: relative;
+        }
+
+        .avatar:before {
+            content: "";
+            position: absolute;
+            inset: 18% 18% 46% 18%;
+            border-radius: 999px;
+            background: #000;
+            opacity: 0.08;
+        }
+
+        .pill-row {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.25rem 0.6rem;
+            border: 3px solid #000;
+            border-radius: 999px;
+            background: #b5deff;
+            font-weight: 900;
+            font-size: 0.95rem;
+            line-height: 1;
+        }
+
+        .pill.pink {
+            background: #ffb5e8;
+        }
+
+        .id-right {
+            display: grid;
+            gap: 0.7rem;
+            padding-top: 0.15rem;
+        }
+
+        .field {
+            border: 3px solid #000;
+            border-radius: 14px;
+            padding: 0.65rem 0.75rem;
+            box-shadow: 4px 4px 0 0 #000;
+            background: #f7f7f7;
+        }
+
+        .field.yellow { background: #fff2a8; }
+        .field.blue { background: #cfe2ff; }
+        .field.purple { background: #dacbff; }
+
+        .field .k {
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .field .v {
+            margin-top: 0.25rem;
+            font-size: 1.1rem;
+            font-weight: 900;
+            line-height: 1.15;
+        }
+
+        .id-bottom {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0.9rem;
+            align-items: end;
+            margin-top: 0.15rem;
+        }
+
+        .idno {
+            font-weight: 900;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+            margin: 0;
+            color: #000;
+        }
+
+        .barcode {
+            margin-top: 0.45rem;
+            height: 70px;
+            border: 3px solid #000;
+            border-radius: 14px;
+            background:
+                repeating-linear-gradient(90deg,
+                    #000 0 3px,
+                    transparent 3px 8px,
+                    #000 8px 9px,
+                    transparent 9px 14px);
+            box-shadow: 4px 4px 0 0 #000;
+        }
+
+        .official {
+            width: 100px;
+            height: 100px;
+            border-radius: 999px;
+            border: 3px solid #000;
+            background: #43d37d;
+            box-shadow: 4px 4px 0 0 #000;
+            display: grid;
+            place-items: center;
+            transform: rotate(-10deg);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: background 300ms, transform 200ms, box-shadow 200ms;
+            will-change: transform;
+            animation: micro-wiggle 1.6s ease both;
+            animation-delay: 0.35s;
+        }
+
+        .official:hover {
+            background: #000;
+            transform: rotate(-10deg) scale(1.05);
+            box-shadow: 6px 6px 0 0 #43d37d;
+        }
+
+        .official:hover .official__text span { color: #43d37d; }
+        .official:hover .official__icon { color: #fff; }
+
+        .official:active {
+            transform: rotate(-10deg) scale(0.95);
+        }
+
+        .official__text {
+            position: absolute;
+            inset: 0;
+            animation: official-text-rotation 8s linear infinite;
+        }
+
+        .official__text span {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 1em;
+            margin-left: -0.5em;
+            margin-top: -0.5em;
+            transform: rotate(calc(30deg * var(--index))) translateY(-36px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.65rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        @keyframes official-text-rotation {
+            to { rotate: 360deg; }
+        }
+
+        .official__inner {
+            position: relative;
+            z-index: 1;
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            background: #212121;
+            border: 2px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .official__icon {
+            font-weight: 900;
+            font-size: 0.65rem;
+            line-height: 1;
+            color: #43d37d;
+            transition: color 300ms;
+        }
+
+        /* Wallet 模块（替换原 IDCard：来自 test2.html 的钱包效果） */
+        .welcome-wallet {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .welcome-wallet .wallet-scale {
+            transform: scale(0.95);
+            transform-origin: bottom center;
+            width: 280px; /* 保证缩放后仍有合适的布局宽度 */
+            height: 230px;
+        }
+
+        .welcome-wallet .wallet {
+            position: relative;
+            width: 280px;
+            height: 230px;
+            cursor: pointer;
+            perspective: 1000px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            transition: transform 0.4s ease;
+        }
+
+        .welcome-wallet .wallet::after {
+            content: "Hover to see Balance";
+            position: absolute;
+            bottom: -30px;
+            font-style: italic;
+            color: #003087;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        @keyframes slideIntoPocket {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .welcome-wallet .wallet-back {
+            position: absolute;
+            bottom: 0;
+            width: 280px;
+            height: 200px;
+            background: #1e341e;
+            border-radius: 22px 22px 60px 60px;
+            z-index: 5;
+            box-shadow:
+                inset 0 25px 35px rgba(0, 0, 0, 0.4),
+                inset 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .welcome-wallet .card {
+            position: absolute;
+            width: 260px;
+            height: 140px;
+            left: 10px;
+            border-radius: 16px;
+            padding: 18px;
+            color: white;
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.3),
+                0 -4px 15px rgba(0, 0, 0, 0.1);
+            transition:
+                transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                z-index 0s;
+            animation: slideIntoPocket 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+        }
+
+        .welcome-wallet .card-inner {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .welcome-wallet .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .welcome-wallet .chip {
+            width: 32px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .welcome-wallet .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .welcome-wallet .label {
+            font-size: 8px;
+            opacity: 0.7;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        .welcome-wallet .value {
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .welcome-wallet .card-number-wrapper {
+            text-align: right;
+        }
+
+        .welcome-wallet .hidden-stars {
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .welcome-wallet .card-number {
+            display: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            font-family: monospace;
+        }
+
+        /* 动态卡片（JS 生成）：用 CSS 变量控制位置/颜色/层级/hover 弹出 */
+        .welcome-wallet .card.dynamic {
+            background: var(--bg, #635bff);
+            bottom: var(--bottom, 55px);
+            z-index: var(--z, 15);
+            animation-delay: var(--delay, 0.15s);
+        }
+
+        .welcome-wallet .wallet:hover .card.dynamic {
+            transform: translateY(var(--lift, -55px)) rotate(var(--rotate, 0deg));
+        }
+
+        /* card variants */
+        .welcome-wallet .stripe {
+            background: #635bff;
+            bottom: 90px;
+            z-index: 10;
+            animation-delay: 0.1s;
+        }
+
+        .welcome-wallet .wise {
+            background: #9bd86a;
+            bottom: 65px;
+            z-index: 20;
+            animation-delay: 0.2s;
+        }
+
+        .welcome-wallet .paypal {
+            background: #ffffff;
+            color: #003087;
+            bottom: 40px;
+            z-index: 30;
+            animation-delay: 0.3s;
+        }
+
+        .welcome-wallet .paypal .chip {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .welcome-wallet .paypal .label {
+            color: #8c979d;
+        }
+
+        /* Pocket */
+        .welcome-wallet .pocket {
+            position: absolute;
+            bottom: 0;
+            width: 280px;
+            height: 160px;
+            z-index: 40;
+            filter: drop-shadow(0 15px 25px rgba(20, 40, 20, 0.4));
+        }
+
+        .welcome-wallet .pocket-content {
+            position: absolute;
+            top: 45px;
+            width: 100%;
+            text-align: center;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .welcome-wallet .balance-stars {
+            color: #839e7b;
+            font-size: 24px;
+            letter-spacing: 4px;
+            transition: 0.3s;
+        }
+
+        .welcome-wallet .balance-real {
+            color: #a7c59e;
+            font-size: 22px;
+            font-weight: 600;
+            opacity: 0;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, 10px);
+            transition: 0.3s;
+        }
+
+        /* eye Logic */
+        .welcome-wallet .eye-icon-wrapper {
+            margin-top: 8px;
+            height: 20px;
+            width: 20px;
+            position: relative;
+            opacity: 0.3;
+            transition: 0.3s;
+        }
+
+        .welcome-wallet .eye-icon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            stroke: #3be60b;
+            transition: 0.3s;
+        }
+
+        /* hover effects on wallet/cards */
+        .welcome-wallet .wallet:hover {
+            transform: translateY(-5px);
+        }
+
+        .welcome-wallet .wallet:hover .eye-icon-wrapper {
+            opacity: 1;
+        }
+
+        .welcome-wallet .wallet:hover .card {
+            z-index: 60;
+        }
+
+        .welcome-wallet .wallet:hover .stripe {
+            transform: translateY(-105px) rotate(-3deg);
+        }
+
+        .welcome-wallet .wallet:hover .wise {
+            transform: translateY(-78px) rotate(2deg);
+        }
+
+        .welcome-wallet .wallet:hover .paypal {
+            transform: translateY(-48px);
+        }
+
+        .welcome-wallet .card:hover {
+            z-index: 100 !important;
+            transition-delay: 0s !important;
+        }
+
+        .welcome-wallet .wallet:hover .stripe:hover {
+            transform: translateY(-118px) scale(1.05) rotate(0);
+        }
+
+        .welcome-wallet .wallet:hover .wise:hover {
+            transform: translateY(-96px) scale(1.05) rotate(0);
+        }
+
+        .welcome-wallet .wallet:hover .paypal:hover {
+            transform: translateY(-78px) scale(1.05) rotate(0);
+        }
+
+        .welcome-wallet .card:hover .hidden-stars {
+            display: none;
+        }
+
+        .welcome-wallet .card:hover .card-number {
+            display: block;
+        }
+
+        .welcome-wallet .wallet:hover .balance-stars {
+            opacity: 0;
+        }
+
+        .welcome-wallet .wallet:hover .balance-real {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .welcome-wallet .wallet:hover .eye-slash {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        .welcome-wallet .wallet:hover .eye-open {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 900px) {
+            .welcome-wallet .wallet-scale {
+                transform: scale(0.88);
+            }
+
+            .welcome-wallet .wallet::after {
+                display: none;
+            }
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 3rem;
+            margin-top: 6rem;
+        }
+
+        .section-head .section-link {
+            margin-bottom: 0;
+            font-size: 1rem;
+            color: #666;
+            text-decoration: none;
+        }
+
+        .section-head .section-link:hover {
+            text-decoration: underline;
+        }
+
+        .articles-title-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .articles-title-wrap {
+            will-change: transform;
+            transition: transform 0.15s ease;
+        }
+
+        .articles-title-wrap:hover {
+            transform: translateY(-1px);
+        }
+
+        .articles-title-wrap .title-box {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            background: #fff;
+            border: 2px solid #000;
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+            font-size: 3rem;
+            font-weight: 900;
+            color: #000;
+            margin: 0;
+        }
+
+        .articles-title-wrap .title-accent {
+            position: absolute;
+            left: 6px;
+            top: 6px;
+            right: -6px;
+            bottom: -6px;
+            background: #ffb5e8;
+            border-radius: 8px;
+            z-index: 0;
+        }
+
+        /* 胶囊效果 */
+        .capsule-container {
+            position: relative;
+            width: clamp(320px, 42vw, 460px);
+            height: 96px;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-left: auto;
+            overflow: visible;
+        }
+
+        .capsule {
+            position: absolute;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #000;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: center center;
+            user-select: none;
+            white-space: nowrap;
+            border: 2px solid #000;
+        }
+
+        .capsule-container:not(:hover) .capsule {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .capsule-container:not(:hover) .capsule:nth-child(1) {
+            z-index: 5;
+            background: #ffffff;
+        }
+
+        .capsule-container:not(:hover) .capsule:nth-child(2) {
+            z-index: 4;
+            background: #ffe066;
+            transform: translate(-50%, -50%) rotate(-5deg) scale(0.95);
+        }
+
+        .capsule-container:not(:hover) .capsule:nth-child(3) {
+            z-index: 3;
+            background: #c8b8ff;
+            transform: translate(-50%, -50%) rotate(5deg) scale(0.9);
+        }
+
+        .capsule-container:not(:hover) .capsule:nth-child(4) {
+            z-index: 2;
+            background: #a8e6cf;
+            transform: translate(-50%, -50%) rotate(-3deg) scale(0.85);
+        }
+
+        .capsule-container:hover .capsule:nth-child(1) {
+            top: 50%;
+            left: 14%;
+            transform: translate(-50%, -50%) rotate(-5deg);
+            z-index: 5;
+            background: #ffffff;
+        }
+
+        .capsule-container:hover .capsule:nth-child(2) {
+            top: 50%;
+            left: 38%;
+            transform: translate(-50%, -50%) rotate(-3deg);
+            z-index: 4;
+            background: #ffe066;
+        }
+
+        .capsule-container:hover .capsule:nth-child(3) {
+            top: 50%;
+            left: 62%;
+            transform: translate(-50%, -50%) rotate(3deg);
+            z-index: 3;
+            background: #c8b8ff;
+        }
+
+        .capsule-container:hover .capsule:nth-child(4) {
+            top: 50%;
+            left: 86%;
+            transform: translate(-50%, -50%) rotate(-2deg);
+            z-index: 2;
+            background: #a8e6cf;
+        }
+
+        .decoration {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transition-delay: 0.2s;
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .capsule-container:hover .decoration {
+            opacity: 1;
+        }
+
+        .decoration-party {
+            top: 5%;
+            left: 14%;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        .capsule-container:hover .decoration-party {
+            transform: translate(-50%, -50%) scale(1);
+            animation: bounce-party 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce-party {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -80%) scale(1.1); }
+        }
+
+        .decoration-plane {
+            top: 95%;
+            left: 38%;
+            transform: translate(-50%, -50%) rotate(-45deg) scale(0);
+        }
+
+        .capsule-container:hover .decoration-plane {
+            transform: translate(-50%, -50%) rotate(-45deg) scale(1);
+            animation: fly-plane 3s ease-in-out infinite;
+        }
+
+        @keyframes fly-plane {
+            0%, 100% { transform: translate(-50%, -50%) rotate(-45deg) scale(1); }
+            50% { transform: translate(-50%, -20%) rotate(-40deg) scale(1.1); }
+        }
+
+        .decoration-ticket {
+            top: 5%;
+            left: 62%;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        .capsule-container:hover .decoration-ticket {
+            transform: translate(-50%, -50%) scale(1);
+            animation: float-ticket 2.5s ease-in-out infinite;
+        }
+
+        @keyframes float-ticket {
+            0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(-15deg); }
+            50% { transform: translate(-50%, -80%) scale(1.05) rotate(-10deg); }
+        }
+
+        .decoration-bento {
+            top: 95%;
+            left: 86%;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        .capsule-container:hover .decoration-bento {
+            transform: translate(-50%, -50%) scale(1);
+            animation: float-bento 2.5s ease-in-out infinite;
+        }
+
+        @keyframes float-bento {
+            0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(-10deg); }
+            50% { transform: translate(-50%, -20%) scale(1.05) rotate(-5deg); }
+        }
+
+        .hint {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            color: #666;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+        }
+
+        .capsule-container:hover .hint {
+            opacity: 0;
+        }
+
+        .photo-intro {
+            margin: 0 0 2.5rem;
+            font-size: 1.35rem;
+            color: #000;
+            line-height: 1.75;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.75rem;
+            margin-bottom: 3rem;
+        }
+
+        .photo-card {
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 6px 6px 0 0 #000;
+            transition: transform 0.15s, box-shadow 0.15s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .photo-card:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0 0 #000;
+        }
+
+        .photo-card:nth-child(3n+1) {
+            border-color: #4a90e2;
+            box-shadow: 6px 6px 0 0 #4a90e2;
+        }
+
+        .photo-card:nth-child(3n+2) {
+            border-color: #ff69b4;
+            box-shadow: 6px 6px 0 0 #ff69b4;
+        }
+
+        .photo-card:nth-child(3n+3) {
+            border-color: #43d37d;
+            box-shadow: 6px 6px 0 0 #43d37d;
+        }
+
+        .photo-card:nth-child(3n+1):hover {
+            box-shadow: 4px 4px 0 0 #4a90e2;
+        }
+
+        .photo-card:nth-child(3n+2):hover {
+            box-shadow: 4px 4px 0 0 #ff69b4;
+        }
+
+        .photo-card:nth-child(3n+3):hover {
+            box-shadow: 4px 4px 0 0 #43d37d;
+        }
+
+        .photo-img-wrap {
+            aspect-ratio: 4/3;
+            background: #e8e8e8;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover .photo-img-wrap img {
+            transform: scale(1.05);
+        }
+
+        .photo-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #ffb5e8;
+            color: #000;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 0.3rem 0.65rem;
+            border-radius: 6px;
+            border: 2px solid #000;
+            z-index: 1;
+        }
+
+        .photo-body {
+            padding: 1.4rem 1.4rem 1.6rem;
+            background: #fff;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .photo-date {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .photo-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 0 0.5rem;
+            color: #000;
+            line-height: 1.4;
+        }
+
+        .photo-desc {
+            font-size: 1.2rem;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            flex: 1;
+        }
+
+        .friends-outer {
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+            margin-top: 3rem;
+            background-color: #f5f5f5;
+            background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+            background-size: 20px 20px;
+            border-top: 2px solid #000;
+            border-bottom: 2px solid #000;
+            padding: 24px 0;
+            overflow: hidden;
+        }
+
+        .friend-marquee-track {
+            display: flex;
+            gap: 32px;
+            width: max-content;
+            animation: marquee-scroll 40s linear infinite;
+            padding-left: 32px;
+        }
+
+        .friends-outer:hover .friend-marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee-scroll {
+            0% {
+                transform: translate(0);
+            }
+
+            100% {
+                transform: translate(-50%);
+            }
+        }
+
+        .friend-card {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            border: 2px solid #000;
+            box-shadow: 3px 3px 0 0 #000;
+            border-radius: 4px;
+            text-decoration: none;
+            background-color: #fff;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            flex-shrink: 0;
+            min-width: 140px;
+            cursor: pointer;
+            color: #000;
+        }
+
+        .friend-card.bg-color-1 {
+            background-color: #ffb5e8;
+        }
+
+        .friend-card.bg-color-2 {
+            background-color: #b5deff;
+        }
+
+        .friend-card.bg-color-3 {
+            background-color: #fff5b5;
+        }
+
+        .friend-card.bg-color-4 {
+            background-color: #b5ffce;
+        }
+
+        .friend-card:hover {
+            box-shadow: 0 0 0 #000;
+            transform: translate(3px, 3px);
+        }
+
+        .friend-card.friend-title-card {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 8px 20px;
+            min-width: auto;
+        }
+
+        .friend-title-card .friend-name {
+            color: #000;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+            text-underline-offset: 4px;
+        }
+
+        .friend-title-card:hover {
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: none;
+        }
+
+        .friend-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid #000;
+            margin-right: 12px;
+            object-fit: cover;
+            background-color: #eee;
+            flex-shrink: 0;
+        }
+
+        .friend-name {
+            font-weight: 700;
+            font-size: 1.15rem;
+            white-space: nowrap;
+        }
+
+        .site-footer {
+            background: #000;
+            color: #fff;
+            padding: 3rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.75rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .footer-cta .big {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0 0 0.25rem;
+        }
+
+        .footer-cta .small {
+            margin: 0;
+            opacity: 0.85;
+        }
+
+        .footer-col h4 {
+            margin: 0 0 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 0.55rem;
+        }
+
+        .footer-col a {
+            color: #fff;
+            text-decoration: none;
+            opacity: 0.9;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #333;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-social a:hover {
+            background: #555;
+        }
+
+        @media (max-width: 900px) {
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                gap: 2rem;
+                padding: 0.5rem 1.25rem;
+            }
+
+            .section-head {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .welcome {
+                grid-template-columns: 1fr;
+            }
+
+            .capsule-container {
+                width: min(100%, 420px);
+                height: 90px;
+                margin-left: 0;
+            }
+
+            .capsule {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 3rem;
+            }
+
+            .articles-title-wrap .title-box {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <nav class="nav">
+            <a href="index.html">首页</a>
+            <a href="about.html">关于我</a>
+            <a href="articles.html" class="active">文章</a>
+            <a href="test.html">视频</a>
+            <!-- <a href="index.html#creations">产品</a> -->
+            <a href="mailto:your@email.com" class="mail" aria-label="邮件">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                </svg>
+            </a>
+        </nav>
+
+        <main>
+            <h1 class="page-title">西门美月匀XD</h1>
+
+            <section>
+                <div class="welcome">
+                    <div class="welcome-left">
+                        <p class="welcome-kicker">Welcome to</p>
+                        <p class="welcome-title-blue"><span>西门的世界！</span></p>
+                        <div class="welcome-body">
+                            <p>我出生于 2000 年 5 月，在浙江的一个小村镇长大。家庭环境比较自由，家人都不会对我的选择做过多干涉。这导致我在肆意生长的过程中，拥有了很多复杂的成分。Anyway，欢迎来到西门的世界！</p>
+                            <p>我是一只 <span class="tag-chip">高精力死宅</span> 对出去游山玩水无感，但精力异常旺盛，脑子里 idea 疯狂溢出。现实中轻微社恐，但在网络上结交了一群素未谋面的电子好友！</p>
+                            <p>目前在一家 995 的 toB 软件公司做产品经理，同时也是一名 B 站小 up 主；还佛系经营了一家女生情趣用品小店（尽管我观念还是比较传统，咳咳）。</p>
+                        </div>
+                    </div>
+
+                    <aside class="welcome-wallet" aria-label="WALLET">
+                        <div class="wallet-scale">
+                            <div class="wallet">
+                                <div class="wallet-back"></div>
+
+                                <div class="card stripe">
+                                    <div class="card-inner">
+                                        <div class="card-top">
+                                            <span>Stripe</span>
+                                            <div class="chip"></div>
+                                        </div>
+                                        <div class="card-bottom">
+                                            <div class="card-info">
+                                                <span class="label">Holder</span><span class="value">ALEX SMITH</span>
+                                            </div>
+                                            <div class="card-number-wrapper">
+                                                <span class="hidden-stars">**** 4242</span>
+                                                <span class="card-number">5524 9910 4242</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card wise">
+                                    <div class="card-inner">
+                                        <div class="card-top">
+                                            <span>Wise</span>
+                                            <div class="chip"></div>
+                                        </div>
+                                        <div class="card-bottom">
+                                            <div class="card-info">
+                                                <span class="label">Business</span><span class="value">STUDIO LLC</span>
+                                            </div>
+                                            <div class="card-number-wrapper">
+                                                <span class="hidden-stars">**** 8810</span>
+                                                <span class="card-number">9012 4432 8810</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card paypal">
+                                    <div class="card-inner">
+                                        <div class="card-top">
+                                            <span>Pay<b style="color:#0079C1">Pal</b></span>
+                                            <div class="chip"></div>
+                                        </div>
+                                        <div class="card-bottom">
+                                            <div class="card-info">
+                                                <span class="label">Email</span><span class="value">hello@work.com</span>
+                                            </div>
+                                            <div class="card-number-wrapper">
+                                                <span class="hidden-stars">**** 0094</span>
+                                                <span class="card-number">3312 0045 0094</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pocket">
+                                    <svg class="pocket-svg" viewBox="0 0 280 160" fill="none">
+                                        <path
+                                            d="M 0 20 C 0 10, 5 10, 10 10 C 20 10, 25 25, 40 25 L 240 25 C 255 25, 260 10, 270 10 C 275 10, 280 10, 280 20 L 280 120 C 280 155, 260 160, 240 160 L 40 160 C 20 160, 0 155, 0 120 Z"
+                                            fill="#1e341e"></path>
+                                        <path
+                                            d="M 8 22 C 8 16, 12 16, 15 16 C 23 16, 27 29, 40 29 L 240 29 C 253 29, 257 16, 265 16 C 268 16, 272 16, 272 22 L 272 120 C 272 150, 255 152, 240 152 L 40 152 C 25 152, 8 152, 8 120 Z"
+                                            stroke="#3d5635" stroke-width="1.5" stroke-dasharray="6 4"></path>
+                                    </svg>
+
+                                    <div class="pocket-content">
+                                        <div style="position: relative; height: 24px; width: 100%;">
+                                            <div class="balance-stars">******</div>
+                                            <div class="balance-real">$12,450.00</div>
+                                        </div>
+                                        <div style="color: #698263; font-size: 12px; font-weight: 500;">
+                                            Total Balance
+                                        </div>
+                                        <div class="eye-icon-wrapper">
+                                            <svg class="eye-icon eye-slash" width="20" height="20"
+                                                viewBox="0 0 24 24" fill="none" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                <circle cx="12" cy="12" r="3"></circle>
+                                                <line x1="3" y1="3" x2="21" y2="21"></line>
+                                            </svg>
+                                            <svg class="eye-icon eye-open" style="opacity: 0;" width="20"
+                                                height="20" viewBox="0 0 24 24" fill="none" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                <circle cx="12" cy="12" r="3"></circle>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-head">
+                    <div class="articles-title-wrap">
+                        <span class="title-accent" aria-hidden="true"></span>
+                        <h2 class="title-box">生活碎片</h2>
+                    </div>
+                    
+                    <!-- 胶囊效果 -->
+                    <div class="capsule-container">
+                        <div class="capsule">Hey.</div>
+                        <div class="capsule">Let's</div>
+                        <div class="capsule">get</div>
+                        <div class="capsule">started!</div>
+                        
+                        <div class="decoration decoration-party">🥳</div>
+                        <div class="decoration decoration-plane">✈️</div>
+                        <div class="decoration decoration-ticket">📸</div>
+                        <div class="decoration decoration-bento">🍱</div>
+                    </div>
+                </div>
+
+                <p class="photo-intro">
+                    这里记录着我生活中的点点滴滴，从日常琐事到特别时刻。<br />
+                    每一张照片都是一个故事，一段回忆。
+                </p>
+
+                <div class="photo-grid">
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">📸 日常</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23ffe9d6' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%23ffb5e8' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="日常照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-04-15</div>
+                            <h3 class="photo-title">午后的咖啡时光</h3>
+                            <p class="photo-desc">在街角的小咖啡馆，享受片刻宁静。</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">🌸 旅行</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23b5deff' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%234a90e2' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="旅行照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-04-10</div>
+                            <h3 class="photo-title">周末郊游</h3>
+                            <p class="photo-desc">和朋友们一起去郊外踏青，呼吸新鲜空气。</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">🍜 美食</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23fff5b5' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%23ffd93d' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="美食照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-04-05</div>
+                            <h3 class="photo-title">探店新发现</h3>
+                            <p class="photo-desc">发现了一家超棒的拉面店，汤头浓郁！</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">💻 工作</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23dacbff' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%239b7dff' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="工作照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-03-28</div>
+                            <h3 class="photo-title">深夜 coding</h3>
+                            <p class="photo-desc">又是一个 vibe coding 的夜晚，灵感爆棚。</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">🎮 娱乐</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23b5ffce' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%2343d37d' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="娱乐照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-03-20</div>
+                            <h3 class="photo-title">游戏之夜</h3>
+                            <p class="photo-desc">和电子好友们一起开黑，快乐加倍。</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">📚 阅读</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23ffd9f0' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%23ff8bd6' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="阅读照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-03-15</div>
+                            <h3 class="photo-title">读书角</h3>
+                            <p class="photo-desc">最近在读《纳瓦尔宝典》，收获满满。</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">🌅 风景</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffecd2'/%3E%3Cstop offset='100%25' style='stop-color:%23fcb69f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='400' height='300'/%3E%3C/svg%3E"
+                                alt="风景照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-03-08</div>
+                            <h3 class="photo-title">日落时分</h3>
+                            <p class="photo-desc">下班路上偶遇绝美晚霞，随手拍下。</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">🐱 萌宠</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23e8f5e9' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%2381c784' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="萌宠照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-03-01</div>
+                            <h3 class="photo-title">小区里的猫</h3>
+                            <p class="photo-desc">遇到一只超可爱的橘猫，主动求摸摸。</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">🎨 创作</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23fce4ec' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%23f06292' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="创作照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-02-20</div>
+                            <h3 class="photo-title">个人网站上线</h3>
+                            <p class="photo-desc">用 AI 编程完成了我的第一个个人网站！</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <div class="friends-outer" id="friends">
+            <div class="friend-marquee-track" aria-hidden="true">
+            <a href="#friends" class="friend-card friend-title-card">
+              <span class="friend-name">设计资源</span>
+            </a>
+            <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+              <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Uiverse</span>
+            </a>
+            <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+              <img src="https://www.google.com/s2/favicons?domain=lucide.dev&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Lucide</span>
+            </a>
+            <a href="https://heroicons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+              <img src="https://www.google.com/s2/favicons?domain=heroicons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Heroicons</span>
+            </a>
+            <a href="https://phosphoricons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+              <img src="https://www.google.com/s2/favicons?domain=phosphoricons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Phosphor</span>
+            </a>
+            <a href="https://iconoir.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+              <img src="https://www.google.com/s2/favicons?domain=iconoir.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Iconoir</span>
+            </a>
+            <a href="https://www.svgrepo.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+              <img src="https://www.google.com/s2/favicons?domain=www.svgrepo.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">SVG Repo</span>
+            </a>
+            <a href="https://undraw.co/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+              <img src="https://www.google.com/s2/favicons?domain=undraw.co&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">unDraw</span>
+            </a>
+            <a href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+              <img src="https://www.google.com/s2/favicons?domain=tabler.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Tabler Icons</span>
+            </a>
+            <!-- 第二组用于无缝滚动 -->
+            <a href="#friends" class="friend-card friend-title-card">
+              <span class="friend-name">设计资源</span>
+            </a>
+            <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+              <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Uiverse</span>
+            </a>
+            <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+              <img src="https://www.google.com/s2/favicons?domain=lucide.dev&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Lucide</span>
+            </a>
+            <a href="https://heroicons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+              <img src="https://www.google.com/s2/favicons?domain=heroicons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Heroicons</span>
+            </a>
+            <a href="https://phosphoricons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+              <img src="https://www.google.com/s2/favicons?domain=phosphoricons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Phosphor</span>
+            </a>
+            <a href="https://iconoir.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+              <img src="https://www.google.com/s2/favicons?domain=iconoir.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Iconoir</span>
+            </a>
+            <a href="https://www.svgrepo.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+              <img src="https://www.google.com/s2/favicons?domain=www.svgrepo.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">SVG Repo</span>
+            </a>
+            <a href="https://undraw.co/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+              <img src="https://www.google.com/s2/favicons?domain=undraw.co&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">unDraw</span>
+            </a>
+            <a href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+              <img src="https://www.google.com/s2/favicons?domain=tabler.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Tabler Icons</span>
+            </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-cta">
+                <p class="big">Let's build something extraordinary together.</p>
+                <p class="small">一起做个与众不同的大人</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="articles.html">Articles</a></li>
+                    <li><a href="index.html#videos">Videos</a></li>
+                    <li><a href="index.html#creations">Products</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                        </svg></a>
+                    <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+                            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+                        </svg></a>
+                    <a href="#" aria-label="Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                        </svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/title-visibility.js"></script>
+    
+    <script>
+        (function () {
+            const wallet = document.querySelector('.welcome-wallet .wallet');
+            if (!wallet) return;
+
+            const pocket = wallet.querySelector('.pocket');
+
+            function addWalletCard(cfg) {
+                const card = document.createElement('div');
+                card.className = 'card dynamic';
+
+                const existingCards = [...wallet.querySelectorAll('.card')];
+                const maxBottom = existingCards.reduce((max, el) => {
+                    const bottom = parseFloat(getComputedStyle(el).bottom) || 0;
+                    return Math.max(max, bottom);
+                }, 0);
+                const maxZ = existingCards.reduce((max, el) => {
+                    const z = parseInt(getComputedStyle(el).zIndex, 10) || 0;
+                    return Math.max(max, z);
+                }, 0);
+
+                const autoBottom = Math.max(40, maxBottom + 18);
+                const autoZ = Math.max(12, maxZ + 1);
+
+                card.style.setProperty('--bg', cfg.bg || '#635bff');
+                card.style.setProperty('--bottom', (cfg.bottom ?? autoBottom) + 'px');
+                card.style.setProperty('--z', (cfg.z ?? autoZ));
+                card.style.setProperty('--delay', (cfg.delay ?? 0.15) + 's');
+                card.style.setProperty('--lift', (cfg.lift ?? -55) + 'px');
+                card.style.setProperty('--rotate', cfg.rotate ?? 0 + 'deg');
+
+                card.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-top">
+                            <span>${cfg.platform || 'Extra'}</span>
+                            <div class="chip"></div>
+                        </div>
+                        <div class="card-bottom">
+                            <div class="card-info">
+                                <span class="label">${cfg.leftLabel || 'LABEL'}</span><span class="value">${cfg.leftValue || ''}</span>
+                            </div>
+                            <div class="card-number-wrapper">
+                                <span class="hidden-stars">${cfg.hiddenStars || '****'}</span>
+                                <span class="card-number">${cfg.fullNumber || ''}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                if (pocket) wallet.insertBefore(card, pocket);
+                else wallet.appendChild(card);
+                return card;
+            }
+
+            // 这里是示例：你可以按需继续往数组里加配置，实时生成更多卡片
+            const extraCards = [
+                {
+                    platform: 'Extra',
+                    bg: '#ffcc66',
+                    bottom: 108,
+                    z: 31,
+                    delay: 0.35,
+                    lift: -82,
+                    rotate: 1,
+                    leftLabel: 'HOLDER',
+                    leftValue: 'XMMR',
+                    hiddenStars: '**** 1234',
+                    fullNumber: '1234 5678 9012 3456'
+                },
+                {
+                    platform: 'BANK',
+                    bg: '#ff8bd6',
+                    bottom: 128,
+                    z: 32,
+                    delay: 0.55,
+                    lift: -88,
+                    rotate: -2,
+                    leftLabel: 'LIMIT',
+                    leftValue: '$50,000',
+                    hiddenStars: '**** 6677',
+                    fullNumber: '6677 8899 1122 3344'
+                },
+                {
+                    platform: 'SHOP',
+                    bg: '#43d37d',
+                    bottom: 146,
+                    z: 33,
+                    delay: 0.75,
+                    lift: -68,
+                    rotate: 2,
+                    leftLabel: 'MERCHANT',
+                    leftValue: 'XMMR',
+                    hiddenStars: '**** 9090',
+                    fullNumber: '9090 7070 5050 3030'
+                }
+            ];
+
+            extraCards.forEach(addWalletCard);
+
+            // 也把方法挂到全局，方便你在控制台手动再加一张
+            window.addWalletCard = addWalletCard;
+        })();
+    </script>
+</body>
+
+</html>

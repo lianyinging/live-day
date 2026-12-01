@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibe Workshop · lyssworld</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            background-color: #f2f2ed;
+            color: #000;
+            line-height: 1.6;
+            font-size: 1.3125rem;
+        }
+
+        @keyframes reveal-up {
+            0% {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pop-in {
+            0% {
+                opacity: 0;
+                transform: translateY(10px) scale(0.98);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes stamp-breathe {
+
+            0%,
+            100% {
+                transform: rotate(8deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(6deg) scale(1.03);
+            }
+        }
+
+        @keyframes shine-sweep {
+            0% {
+                transform: translateX(-120%) skewX(-20deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.7;
+            }
+
+            55% {
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(220%) skewX(-20deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floaty {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-2px);
+            }
+        }
+
+        @keyframes micro-wiggle {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            35% {
+                transform: rotate(-1.2deg);
+            }
+
+            70% {
+                transform: rotate(0.8deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            /* padding: 1.75rem 1.75rem 4rem; */
+            padding-top: 6rem;
+        }
+
+        main>section {
+            animation: reveal-up 0.55s ease both;
+        }
+
+        main>section:nth-of-type(1) {
+            animation-delay: 0.02s;
+        }
+
+        main>section:nth-of-type(2) {
+            animation-delay: 0.08s;
+        }
+
+        .nav {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            max-width: calc(100vw - 2rem);
+            width: max-content;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 999px;
+            padding: 0.5rem 3rem;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 6rem;
+            flex-wrap: nowrap;
+            box-shadow: 5px 5px 0 0 #000;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        .nav a.active {
+            color: #000;
+            padding: 0.4rem 0.85rem;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 10px;
+            box-shadow: 4px 4px 0 0 #000;
+            text-decoration: none;
+        }
+
+        .nav a.active:hover {
+            text-decoration: none;
+        }
+
+        .nav .mail {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.4rem;
+            color: #000;
+            border: 2px solid #000;
+            border-radius: 10px;
+            box-shadow: 4px 4px 0 0 #000;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .nav .mail:hover {
+            text-decoration: none;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 0 #000;
+        }
+
+        .page-title {
+            margin: 0 0 1.5rem;
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-top: 4.5rem;
+        }
+
+        .welcome {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 1.5rem;
+            align-items: start;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-left {
+            padding: 0.5rem 0.25rem;
+        }
+
+        .welcome-kicker {
+            margin: 0 0 0.75rem;
+            font-size: 3.9rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+            color: #000;
+        }
+
+        .welcome-title-blue {
+            display: inline-block;
+            margin: 0 0 1.1rem;
+            padding: 0.28rem 1.05rem 0.32rem;
+            background: #2f6dff;
+            color: #fff;
+            border: 3px solid #000;
+            box-shadow: 6px 6px 0 0 #000;
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: -0.01em;
+            line-height: 1.1;
+            transform: rotate(-3deg);
+            transform-origin: left center;
+            will-change: transform;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            animation: pop-in 0.6s ease both, floaty 2.8s ease-in-out infinite;
+            animation-delay: 0.12s;
+        }
+
+        .welcome-title-blue:hover {
+            transform: rotate(-2deg) scale(1.03);
+            box-shadow: 8px 8px 0 0 #000;
+        }
+
+        .welcome-title-blue::after {
+            content: "";
+            position: absolute;
+            inset: -20% -30%;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.65) 35%, transparent 70%);
+            mix-blend-mode: screen;
+            z-index: 0;
+            transform: translateX(-120%) skewX(-20deg);
+            animation: shine-sweep 2.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .welcome-title-blue span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-body p {
+            margin: 0 0 1rem;
+            font-size: 1.22rem;
+            color: #111;
+            line-height: 1.75;
+        }
+
+        .welcome-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .tag-chip {
+            display: inline-block;
+            padding: 0.08em 0.55em;
+            border-radius: 999px;
+            border: 2px solid #000;
+            background: #b5deff;
+            font-weight: 900;
+            font-size: 1.05rem;
+            vertical-align: baseline;
+            transform: rotate(-2deg);
+            transition: transform 0.25s ease;
+        }
+
+        .tag-chip:hover {
+            transform: scale(1.06) rotate(-1deg);
+        }
+
+        .idcard {
+            position: relative;
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 18px;
+            box-shadow: 8px 8px 0 0 #000;
+            overflow: hidden;
+            min-height: 440px;
+        }
+
+        .idcard-top {
+            padding: 1.1rem 1.15rem 1rem;
+            background: #43d37d;
+            border-bottom: 3px solid #000;
+            color: #000;
+        }
+
+        .idcard-top .label {
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            font-size: 1.1rem;
+            line-height: 1.1;
+        }
+
+        .idcard-top .school {
+            margin-top: 0.3rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+        }
+
+        .idcard-stamp {
+            position: absolute;
+            right: 14px;
+            top: 10px;
+            width: 86px;
+            height: 86px;
+            border-radius: 999px;
+            background: #ff8bd6;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0 0 #000;
+            display: grid;
+            place-items: center;
+            transform: rotate(8deg);
+            will-change: transform;
+            animation: stamp-breathe 2.6s ease-in-out infinite;
+        }
+
+        .idcard-stamp .inner {
+            width: 54px;
+            height: 54px;
+            border-radius: 999px;
+            background: #ffd9f0;
+            border: 3px solid #000;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 0.8rem;
+            line-height: 1.05;
+            text-align: center;
+        }
+
+        .idcard-body {
+            padding: 1rem 1.15rem 1.15rem;
+            display: grid;
+            grid-template-columns: 0.95fr 1.25fr;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        .id-left {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .avatar-box {
+            border: 3px solid #000;
+            border-radius: 14px;
+            background: #ffe9d6;
+            aspect-ratio: 1 / 1;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            box-shadow: 4px 4px 0 0 #000;
+        }
+
+        .avatar {
+            width: 78%;
+            height: 78%;
+            border-radius: 999px;
+            background: radial-gradient(circle at 35% 30%, #fff 0 30%, #ffd1dc 31% 100%);
+            border: 3px solid #000;
+            position: relative;
+        }
+
+        .avatar:before {
+            content: "";
+            position: absolute;
+            inset: 18% 18% 46% 18%;
+            border-radius: 999px;
+            background: #000;
+            opacity: 0.08;
+        }
+
+        .pill-row {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.25rem 0.6rem;
+            border: 3px solid #000;
+            border-radius: 999px;
+            background: #b5deff;
+            font-weight: 900;
+            font-size: 0.95rem;
+            line-height: 1;
+        }
+
+        .pill.pink {
+            background: #ffb5e8;
+        }
+
+        .id-right {
+            display: grid;
+            gap: 0.7rem;
+            padding-top: 0.15rem;
+        }
+
+        .field {
+            border: 3px solid #000;
+            border-radius: 14px;
+            padding: 0.65rem 0.75rem;
+            box-shadow: 4px 4px 0 0 #000;
+            background: #f7f7f7;
+        }
+
+        .field.yellow {
+            background: #fff2a8;
+        }
+
+        .field.blue {
+            background: #cfe2ff;
+        }
+
+        .field.purple {
+            background: #dacbff;
+        }
+
+        .field .k {
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .field .v {
+            margin-top: 0.25rem;
+            font-size: 1.1rem;
+            font-weight: 900;
+            line-height: 1.15;
+        }
+
+        .id-bottom {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0.9rem;
+            align-items: end;
+            margin-top: 0.15rem;
+        }
+
+        .idno {
+            font-weight: 900;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+            margin: 0;
+            color: #000;
+        }
+
+        .barcode {
+            margin-top: 0.45rem;
+            height: 70px;
+            border: 3px solid #000;
+            border-radius: 14px;
+            background:
+                repeating-linear-gradient(90deg,
+                    #000 0 3px,
+                    transparent 3px 8px,
+                    #000 8px 9px,
+                    transparent 9px 14px);
+            box-shadow: 4px 4px 0 0 #000;
+        }
+
+        .official {
+            width: 100px;
+            height: 100px;
+            border-radius: 999px;
+            border: 3px solid #000;
+            background: #43d37d;
+            box-shadow: 4px 4px 0 0 #000;
+            display: grid;
+            place-items: center;
+            transform: rotate(-10deg);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: background 300ms, transform 200ms, box-shadow 200ms;
+            will-change: transform;
+            animation: micro-wiggle 1.6s ease both;
+            animation-delay: 0.35s;
+        }
+
+        .official:hover {
+            background: #000;
+            transform: rotate(-10deg) scale(1.05);
+            box-shadow: 6px 6px 0 0 #43d37d;
+        }
+
+        .official:hover .official__text span {
+            color: #43d37d;
+        }
+
+        .official:hover .official__icon {
+            color: #fff;
+        }
+
+        .official:active {
+            transform: rotate(-10deg) scale(0.95);
+        }
+
+        .official__text {
+            position: absolute;
+            inset: 0;
+            animation: official-text-rotation 8s linear infinite;
+        }
+
+        .official__text span {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 1em;
+            margin-left: -0.5em;
+            margin-top: -0.5em;
+            transform: rotate(calc(30deg * var(--index))) translateY(-36px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.65rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        @keyframes official-text-rotation {
+            to {
+                rotate: 360deg;
+            }
+        }
+
+        .official__inner {
+            position: relative;
+            z-index: 1;
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            background: #212121;
+            border: 2px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .official__icon {
+            font-weight: 900;
+            font-size: 0.65rem;
+            line-height: 1;
+            color: #43d37d;
+            transition: color 300ms;
+        }
+
+        /* Wallet 模块（替换原 IDCard：来自 test2.html 的钱包效果） */
+        .welcome-wallet {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .welcome-wallet .wallet-scale {
+            transform: scale(0.95);
+            transform-origin: bottom center;
+            width: 280px;
+            /* 保证缩放后仍有合适的布局宽度 */
+            height: 230px;
+        }
+
+        .welcome-wallet .wallet {
+            position: relative;
+            width: 280px;
+            height: 230px;
+            cursor: pointer;
+            perspective: 1000px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            transition: transform 0.4s ease;
+        }
+
+        .welcome-wallet .wallet::after {
+            content: "Hover to see Balance";
+            position: absolute;
+            bottom: -30px;
+            font-style: italic;
+            color: #003087;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        @keyframes slideIntoPocket {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .welcome-wallet .wallet-back {
+            position: absolute;
+            bottom: 0;
+            width: 280px;
+            height: 200px;
+            background: #1e341e;
+            border-radius: 22px 22px 60px 60px;
+            z-index: 5;
+            box-shadow:
+                inset 0 25px 35px rgba(0, 0, 0, 0.4),
+                inset 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .welcome-wallet .card {
+            position: absolute;
+            width: 260px;
+            height: 140px;
+            left: 10px;
+            border-radius: 16px;
+            padding: 18px;
+            color: white;
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.3),
+                0 -4px 15px rgba(0, 0, 0, 0.1);
+            transition:
+                transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                z-index 0s;
+            animation: slideIntoPocket 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+        }
+
+        .welcome-wallet .card-inner {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .welcome-wallet .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .welcome-wallet .chip {
+            width: 32px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .welcome-wallet .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .welcome-wallet .label {
+            font-size: 8px;
+            opacity: 0.7;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        .welcome-wallet .value {
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .welcome-wallet .card-number-wrapper {
+            text-align: right;
+        }
+
+        .welcome-wallet .hidden-stars {
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .welcome-wallet .card-number {
+            display: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            font-family: monospace;
+        }
+
+        /* 动态卡片（JS 生成）：用 CSS 变量控制位置/颜色/层级/hover 弹出 */
+        .welcome-wallet .card.dynamic {
+            background: var(--bg, #635bff);
+            bottom: var(--bottom, 55px);
+            z-index: var(--z, 15);
+            animation-delay: var(--delay, 0.15s);
+        }
+
+        .welcome-wallet .wallet:hover .card.dynamic {
+            transform: translateY(var(--lift, -55px)) rotate(var(--rotate, 0deg));
+        }
+
+        /* card variants */
+        .welcome-wallet .stripe {
+            background: #635bff;
+            bottom: 90px;
+            z-index: 10;
+            animation-delay: 0.1s;
+        }
+
+        .welcome-wallet .wise {
+            background: #9bd86a;
+            bottom: 65px;
+            z-index: 20;
+            animation-delay: 0.2s;
+        }
+
+        .welcome-wallet .paypal {
+            background: #ffffff;
+            color: #003087;
+            bottom: 40px;
+            z-index: 30;
+            animation-delay: 0.3s;
+        }
+
+        .welcome-wallet .paypal .chip {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .welcome-wallet .paypal .label {
+            color: #8c979d;
+        }
+
+        /* Pocket */
+        .welcome-wallet .pocket {
+            position: absolute;
+            bottom: 0;
+            width: 280px;
+            height: 160px;
+            z-index: 40;
+            filter: drop-shadow(0 15px 25px rgba(20, 40, 20, 0.4));
+        }
+
+        .welcome-wallet .pocket-content {
+            position: absolute;
+            top: 45px;
+            width: 100%;
+            text-align: center;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .welcome-wallet .balance-stars {
+            color: #839e7b;
+            font-size: 24px;
+            letter-spacing: 4px;
+            transition: 0.3s;
+        }
+
+        .welcome-wallet .balance-real {
+            color: #a7c59e;
+            font-size: 22px;
+            font-weight: 600;
+            opacity: 0;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, 10px);
+            transition: 0.3s;
+        }
+
+        /* eye Logic */
+        .welcome-wallet .eye-icon-wrapper {
+            margin-top: 8px;
+            height: 20px;
+            width: 20px;
+            position: relative;
+            opacity: 0.3;
+            transition: 0.3s;
+        }
+
+        .welcome-wallet .eye-icon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            stroke: #3be60b;
+            transition: 0.3s;
+        }
+
+        /* hover effects on wallet/cards */
+        .welcome-wallet .wallet:hover {
+            transform: translateY(-5px);
+        }
+
+        .welcome-wallet .wallet:hover .eye-icon-wrapper {
+            opacity: 1;
+        }
+
+        .welcome-wallet .wallet:hover .card {
+            z-index: 60;
+        }
+
+        .welcome-wallet .wallet:hover .stripe {
+            transform: translateY(-105px) rotate(-3deg);
+        }
+
+        .welcome-wallet .wallet:hover .wise {
+            transform: translateY(-78px) rotate(2deg);
+        }
+
+        .welcome-wallet .wallet:hover .paypal {
+            transform: translateY(-48px);
+        }
+
+        .welcome-wallet .card:hover {
+            z-index: 100 !important;
+            transition-delay: 0s !important;
+        }
+
+        .welcome-wallet .wallet:hover .stripe:hover {
+            transform: translateY(-118px) scale(1.05) rotate(0);
+        }
+
+        .welcome-wallet .wallet:hover .wise:hover {
+            transform: translateY(-96px) scale(1.05) rotate(0);
+        }
+
+        .welcome-wallet .wallet:hover .paypal:hover {
+            transform: translateY(-78px) scale(1.05) rotate(0);
+        }
+
+        .welcome-wallet .card:hover .hidden-stars {
+            display: none;
+        }
+
+        .welcome-wallet .card:hover .card-number {
+            display: block;
+        }
+
+        .welcome-wallet .wallet:hover .balance-stars {
+            opacity: 0;
+        }
+
+        .welcome-wallet .wallet:hover .balance-real {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .welcome-wallet .wallet:hover .eye-slash {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        .welcome-wallet .wallet:hover .eye-open {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 900px) {
+            .welcome-wallet .wallet-scale {
+                transform: scale(0.88);
+            }
+
+            .welcome-wallet .wallet::after {
+                display: none;
+            }
+        }
+
+        /* 方块切换模块（替换钱包） */
+        @keyframes square-hover-alert {
+
+            0%,
+            100% {
+                box-shadow: 3px 3px 0 0 #000;
+            }
+
+            50% {
+                box-shadow: 0 0 0 4px #000, 0 0 0 8px rgba(255, 214, 10, 0.7);
+            }
+        }
+
+        @keyframes square-content-alert {
+
+            0%,
+            100% {
+                transform: rotate(-45deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(-45deg) scale(1.2);
+            }
+        }
+
+        .welcome-squares {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 290px;
+        }
+
+        .square-switch {
+            --square-size: 42px;
+            --square-gap: 8px;
+            --square-step: calc(var(--square-size) + var(--square-gap));
+            position: relative;
+            width: calc(var(--square-step) * 3 + var(--square-size));
+            height: calc(var(--square-step) * 3 + var(--square-size));
+            transform: rotate(45deg);
+        }
+
+        .square-item {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: var(--square-size);
+            height: var(--square-size);
+            border: 2px solid #000;
+            border-radius: 8px;
+            background: var(--square-bg, #fff);
+            box-shadow: 3px 3px 0 0 #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transform: translate(0, 0);
+            transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
+        }
+
+        .square-item:nth-child(1) {
+            background: #b5deff;
+        }
+
+        .square-item:nth-child(2) {
+            background: #ffb5e8;
+        }
+
+        .square-item:nth-child(3) {
+            background: #fff5b5;
+        }
+
+        .square-item:nth-child(4) {
+            background: #b5ffce;
+        }
+
+        .square-item:nth-child(5) {
+            background: #dacbff;
+        }
+
+        .square-item:nth-child(6) {
+            background: #ffd9f0;
+        }
+
+        .square-item:nth-child(7) {
+            background: #cfe2ff;
+        }
+
+        .square-item:nth-child(8) {
+            background: #ffe9d6;
+        }
+
+        .square-item:nth-child(9) {
+            background: #e3ffd8;
+        }
+
+        .square-item:nth-child(10) {
+            background: #ffd6f8;
+        }
+
+        .square-item:nth-child(11) {
+            background: #d6eeff;
+        }
+
+        .square-item:nth-child(12) {
+            background: #fff1c8;
+        }
+
+        .square-item:nth-child(13) {
+            background: #d9d1ff;
+        }
+
+        .square-item:nth-child(14) {
+            background: #ffd8e3;
+        }
+
+        .square-item:nth-child(15) {
+            background: #daf9ff;
+        }
+
+        .square-item:nth-child(16) {
+            background: #eaffd5;
+        }
+
+        .square-content {
+            transform: rotate(-45deg);
+            font-size: 1.25rem;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .square-content img {
+            width: 28px;
+            height: 28px;
+            object-fit: cover;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .square-switch .square-item:hover {
+            z-index: 20;
+            box-shadow: 0 0 0 4px #000, 0 0 0 8px rgba(255, 214, 10, 0.7);
+        }
+
+        .square-switch .square-item:hover .square-content {
+            animation: square-content-alert 0.75s ease-in-out infinite;
+        }
+
+        @media (max-width: 900px) {
+            .square-switch {
+                transform: rotate(45deg) scale(0.9);
+            }
+
+            .welcome-squares {
+                min-height: 250px;
+            }
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 3rem;
+            margin-top: 6rem;
+        }
+
+        .section-head .section-link {
+            margin-bottom: 0;
+            font-size: 1rem;
+            color: #666;
+            text-decoration: none;
+        }
+
+        .section-head .section-link:hover {
+            text-decoration: underline;
+        }
+
+        .articles-title-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .articles-title-wrap {
+            will-change: transform;
+            transition: transform 0.15s ease;
+        }
+
+        .articles-title-wrap:hover {
+            transform: translateY(-1px);
+        }
+
+        .articles-title-wrap .title-box {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            background: #fff;
+            border: 2px solid #000;
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+            font-size: 3rem;
+            font-weight: 900;
+            color: #000;
+            margin: 0;
+        }
+
+        .articles-title-wrap .title-accent {
+            position: absolute;
+            left: 6px;
+            top: 6px;
+            right: -6px;
+            bottom: -6px;
+            background: #ffb5e8;
+            border-radius: 8px;
+            z-index: 0;
+        }
+
+        /* 胶囊效果 */
+        .capsule-container {
+            position: relative;
+            width: clamp(320px, 42vw, 460px);
+            height: 96px;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-left: auto;
+            overflow: visible;
+        }
+
+        .capsule {
+            position: absolute;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #000;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: center center;
+            user-select: none;
+            white-space: nowrap;
+            border: 2px solid #000;
+        }
+
+        .capsule-container:not(:hover) .capsule {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .capsule-container:not(:hover) .capsule:nth-child(1) {
+            z-index: 5;
+            background: #ffffff;
+        }
+
+        .capsule-container:not(:hover) .capsule:nth-child(2) {
+            z-index: 4;
+            background: #ffe066;
+            transform: translate(-50%, -50%) rotate(-5deg) scale(0.95);
+        }
+
+        .capsule-container:not(:hover) .capsule:nth-child(3) {
+            z-index: 3;
+            background: #c8b8ff;
+            transform: translate(-50%, -50%) rotate(5deg) scale(0.9);
+        }
+
+        .capsule-container:not(:hover) .capsule:nth-child(4) {
+            z-index: 2;
+            background: #a8e6cf;
+            transform: translate(-50%, -50%) rotate(-3deg) scale(0.85);
+        }
+
+        .capsule-container:hover .capsule:nth-child(1) {
+            top: 50%;
+            left: 14%;
+            transform: translate(-50%, -50%) rotate(-5deg);
+            z-index: 5;
+            background: #ffffff;
+        }
+
+        .capsule-container:hover .capsule:nth-child(2) {
+            top: 50%;
+            left: 38%;
+            transform: translate(-50%, -50%) rotate(-3deg);
+            z-index: 4;
+            background: #ffe066;
+        }
+
+        .capsule-container:hover .capsule:nth-child(3) {
+            top: 50%;
+            left: 62%;
+            transform: translate(-50%, -50%) rotate(3deg);
+            z-index: 3;
+            background: #c8b8ff;
+        }
+
+        .capsule-container:hover .capsule:nth-child(4) {
+            top: 50%;
+            left: 86%;
+            transform: translate(-50%, -50%) rotate(-2deg);
+            z-index: 2;
+            background: #a8e6cf;
+        }
+
+        .decoration {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transition-delay: 0.2s;
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .capsule-container:hover .decoration {
+            opacity: 1;
+        }
+
+        .decoration-party {
+            top: 5%;
+            left: 14%;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        .capsule-container:hover .decoration-party {
+            transform: translate(-50%, -50%) scale(1);
+            animation: bounce-party 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce-party {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -80%) scale(1.1);
+            }
+        }
+
+        .decoration-plane {
+            top: 95%;
+            left: 38%;
+            transform: translate(-50%, -50%) rotate(-45deg) scale(0);
+        }
+
+        .capsule-container:hover .decoration-plane {
+            transform: translate(-50%, -50%) rotate(-45deg) scale(1);
+            animation: fly-plane 3s ease-in-out infinite;
+        }
+
+        @keyframes fly-plane {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) rotate(-45deg) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -20%) rotate(-40deg) scale(1.1);
+            }
+        }
+
+        .decoration-ticket {
+            top: 5%;
+            left: 62%;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        .capsule-container:hover .decoration-ticket {
+            transform: translate(-50%, -50%) scale(1);
+            animation: float-ticket 2.5s ease-in-out infinite;
+        }
+
+        @keyframes float-ticket {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(-15deg);
+            }
+
+            50% {
+                transform: translate(-50%, -80%) scale(1.05) rotate(-10deg);
+            }
+        }
+
+        .decoration-bento {
+            top: 95%;
+            left: 86%;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        .capsule-container:hover .decoration-bento {
+            transform: translate(-50%, -50%) scale(1);
+            animation: float-bento 2.5s ease-in-out infinite;
+        }
+
+        @keyframes float-bento {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(-10deg);
+            }
+
+            50% {
+                transform: translate(-50%, -20%) scale(1.05) rotate(-5deg);
+            }
+        }
+
+        .hint {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            color: #666;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+        }
+
+        .capsule-container:hover .hint {
+            opacity: 0;
+        }
+
+        .photo-intro {
+            margin: 0 0 2.5rem;
+            font-size: 1.35rem;
+            color: #000;
+            line-height: 1.75;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.75rem;
+            margin-bottom: 3rem;
+        }
+
+        .photo-card {
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 6px 6px 0 0 #000;
+            transition: transform 0.15s, box-shadow 0.15s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .photo-card:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0 0 #000;
+        }
+
+        .photo-card:nth-child(3n+1) {
+            border-color: #4a90e2;
+            box-shadow: 6px 6px 0 0 #4a90e2;
+        }
+
+        .photo-card:nth-child(3n+2) {
+            border-color: #ff69b4;
+            box-shadow: 6px 6px 0 0 #ff69b4;
+        }
+
+        .photo-card:nth-child(3n+3) {
+            border-color: #43d37d;
+            box-shadow: 6px 6px 0 0 #43d37d;
+        }
+
+        .photo-card:nth-child(3n+1):hover {
+            box-shadow: 4px 4px 0 0 #4a90e2;
+        }
+
+        .photo-card:nth-child(3n+2):hover {
+            box-shadow: 4px 4px 0 0 #ff69b4;
+        }
+
+        .photo-card:nth-child(3n+3):hover {
+            box-shadow: 4px 4px 0 0 #43d37d;
+        }
+
+        .photo-img-wrap {
+            aspect-ratio: 4/3;
+            background: #e8e8e8;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover .photo-img-wrap img {
+            transform: scale(1.05);
+        }
+
+        .photo-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #ffb5e8;
+            color: #000;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 0.3rem 0.65rem;
+            border-radius: 6px;
+            border: 2px solid #000;
+            z-index: 1;
+        }
+
+        .photo-body {
+            padding: 1.4rem 1.4rem 1.6rem;
+            background: #fff;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .photo-date {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .photo-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 0 0.5rem;
+            color: #000;
+            line-height: 1.4;
+        }
+
+        .photo-desc {
+            font-size: 1.2rem;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            flex: 1;
+        }
+
+        .friends-outer {
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+            margin-top: 3rem;
+            background-color: #f5f5f5;
+            background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+            background-size: 20px 20px;
+            border-top: 2px solid #000;
+            border-bottom: 2px solid #000;
+            padding: 24px 0;
+            overflow: hidden;
+        }
+
+        .friend-marquee-track {
+            display: flex;
+            gap: 32px;
+            width: max-content;
+            animation: marquee-scroll 40s linear infinite;
+            padding-left: 32px;
+        }
+
+        .friends-outer:hover .friend-marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee-scroll {
+            0% {
+                transform: translate(0);
+            }
+
+            100% {
+                transform: translate(-50%);
+            }
+        }
+
+        .friend-card {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            border: 2px solid #000;
+            box-shadow: 3px 3px 0 0 #000;
+            border-radius: 4px;
+            text-decoration: none;
+            background-color: #fff;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            flex-shrink: 0;
+            min-width: 140px;
+            cursor: pointer;
+            color: #000;
+        }
+
+        .friend-card.bg-color-1 {
+            background-color: #ffb5e8;
+        }
+
+        .friend-card.bg-color-2 {
+            background-color: #b5deff;
+        }
+
+        .friend-card.bg-color-3 {
+            background-color: #fff5b5;
+        }
+
+        .friend-card.bg-color-4 {
+            background-color: #b5ffce;
+        }
+
+        .friend-card:hover {
+            box-shadow: 0 0 0 #000;
+            transform: translate(3px, 3px);
+        }
+
+        .friend-card.friend-title-card {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 8px 20px;
+            min-width: auto;
+        }
+
+        .friend-title-card .friend-name {
+            color: #000;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+            text-underline-offset: 4px;
+        }
+
+        .friend-title-card:hover {
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: none;
+        }
+
+        .friend-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid #000;
+            margin-right: 12px;
+            object-fit: cover;
+            background-color: #eee;
+            flex-shrink: 0;
+        }
+
+        .friend-name {
+            font-weight: 700;
+            font-size: 1.15rem;
+            white-space: nowrap;
+        }
+
+        .site-footer {
+            background: #000;
+            color: #fff;
+            padding: 3rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.75rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .footer-cta .big {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0 0 0.25rem;
+        }
+
+        .footer-cta .small {
+            margin: 0;
+            opacity: 0.85;
+        }
+
+        .footer-col h4 {
+            margin: 0 0 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 0.55rem;
+        }
+
+        .footer-col a {
+            color: #fff;
+            text-decoration: none;
+            opacity: 0.9;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #333;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-social a:hover {
+            background: #555;
+        }
+
+        @media (max-width: 900px) {
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                gap: 2rem;
+                padding: 0.5rem 1.25rem;
+            }
+
+            .section-head {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .welcome {
+                grid-template-columns: 1fr;
+            }
+
+            .capsule-container {
+                width: min(100%, 420px);
+                height: 90px;
+                margin-left: 0;
+            }
+
+            .capsule {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 3rem;
+            }
+
+            .articles-title-wrap .title-box {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* —— Vibe Workshop 产品页 —— */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .workshop {
+            padding-top: 1rem;
+        }
+
+        .workshop-hero {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .workshop-heading {
+            margin: 0 0 0.65rem;
+            font-size: clamp(2.25rem, 5vw, 3.25rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            color: #000;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.35rem 0.5rem;
+        }
+
+        .workshop-heading-vibe {
+            display: inline-block;
+        }
+
+        .workshop-heading-badge {
+            display: inline-block;
+            padding: 0.12em 0.45em 0.18em;
+            background: #ffeb3b;
+            border: 2px solid #000;
+            border-radius: 6px;
+            box-shadow: 3px 3px 0 0 #000;
+            font-weight: 800;
+        }
+
+        .workshop-tagline {
+            margin: 0;
+            max-width: 36rem;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #6b6b6b;
+            line-height: 1.65;
+        }
+
+        .workshop-search-field {
+            flex-shrink: 0;
+        }
+
+        .workshop-search-inner {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: min(100%, 280px);
+            padding: 0.65rem 1rem 0.65rem 0.85rem;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 999px;
+            box-shadow: 4px 4px 0 0 #000;
+        }
+
+        .workshop-search-inner:focus-within {
+            outline: 2px solid #000;
+            outline-offset: 2px;
+        }
+
+        .workshop-search-icon {
+            flex-shrink: 0;
+            color: #000;
+            opacity: 0.55;
+        }
+
+        .workshop-search-inner input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #000;
+            outline: none;
+        }
+
+        .workshop-search-inner input::placeholder {
+            color: #888;
+            font-weight: 500;
+        }
+
+        .workshop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .workshop-card {
+            position: relative;
+            border: 2px solid #000;
+            border-radius: 18px;
+            box-shadow: 6px 6px 0 0 #000;
+            overflow: hidden;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            background: #f0f0eb;
+        }
+
+        .workshop-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(125deg, rgba(255, 235, 120, 0.4) 0%, transparent 52%),
+                linear-gradient(#d6d6d0 1px, transparent 1px),
+                linear-gradient(90deg, #d6d6d0 1px, transparent 1px);
+            background-size: 100% 100%, 18px 18px, 18px 18px;
+            opacity: 0.65;
+            pointer-events: none;
+            z-index: 0;
+            transition: opacity 0.22s ease;
+        }
+
+        .workshop-card:not(.workshop-card--dual):hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0 0 #000;
+        }
+
+        .workshop-card:not(.workshop-card--dual):hover::before {
+            opacity: 0.72;
+        }
+
+        .workshop-card:not(.workshop-card--dual):active {
+            transform: translate(0, 0);
+            box-shadow: 6px 6px 0 0 #000;
+        }
+
+        /* #001：默认 = 图1（大阴影、白按钮）；悬浮 = 图2（黄条、长文案、黄按钮、更「顶」的阴影） */
+        .workshop-card--dual {
+            border-width: 4px;
+            border-radius: 22px;
+            box-shadow: 10px 10px 0 0 #000;
+        }
+
+        .workshop-card--dual::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(118deg, transparent 35%, rgba(200, 230, 160, 0.12) 55%, rgba(255, 235, 100, 0.22) 78%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .workshop-card--dual:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 14px 14px 0 0 #000;
+        }
+
+        .workshop-card--dual:hover::before {
+            opacity: 0.55;
+        }
+
+        .workshop-card--dual:hover::after {
+            opacity: 1;
+        }
+
+        .workshop-card--dual:active {
+            transform: translate(-2px, -2px);
+            box-shadow: 11px 11px 0 0 #000;
+        }
+
+        .workshop-card-inner {
+            position: relative;
+            z-index: 1;
+            padding: 1.35rem 1.35rem 1.15rem;
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+
+        .workshop-card-inner--dual {
+            padding: clamp(1.75rem, 4vw, 2.5rem);
+        }
+
+        .workshop-card-states {
+            position: relative;
+            display: grid;
+            flex: 1;
+            min-height: 12rem;
+        }
+
+        .workshop-face {
+            grid-area: 1 / 1;
+            display: flex;
+            flex-direction: column;
+            transition: opacity 0.22s ease;
+        }
+
+        .workshop-face--rest {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .workshop-face--hover {
+            opacity: 0;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .workshop-card--dual:hover .workshop-face--rest {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .workshop-card--dual:hover .workshop-face--hover {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .workshop-card-title--rest {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: #000;
+            margin: 0 0 1rem;
+        }
+
+        .workshop-card-desc {
+            margin: 0 0 1.35rem;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: #111;
+            line-height: 1.65;
+            flex: 1;
+        }
+
+        .workshop-desc-bar {
+            flex-shrink: 0;
+            width: 4px;
+            min-height: 2.6em;
+            margin-top: 0.15em;
+            background: #000;
+            border-radius: 2px;
+        }
+
+        .workshop-badge {
+            align-self: flex-start;
+            margin-bottom: 1rem;
+            padding: 0.28rem 0.55rem;
+            background: #000;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            border-radius: 6px;
+        }
+
+        .workshop-title-row {
+            display: flex;
+            gap: 0.75rem;
+            align-items: stretch;
+            margin-bottom: 0.85rem;
+        }
+
+        .workshop-title-accent {
+            flex-shrink: 0;
+            width: 6px;
+            border-radius: 3px;
+            background: #ffeb3b;
+            border: 2px solid #000;
+            box-shadow: 2px 2px 0 0 #000;
+            min-height: 3.2em;
+            align-self: stretch;
+        }
+
+        .workshop-card-title {
+            margin: 0;
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.35;
+            color: #1a1a1a;
+            flex: 1;
+        }
+
+        .workshop-card-lede {
+            margin: 0 0 1.35rem;
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: #5c5c5c;
+            line-height: 1.65;
+            flex: 1;
+        }
+
+        .workshop-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            align-self: center;
+            padding: 0.6rem 1.35rem;
+            background: #ffeb3b;
+            color: #000;
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-decoration: none;
+            border: 2px solid #000;
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 0 #000;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+        }
+
+        .workshop-btn--light {
+            background: #fff;
+            font-weight: 800;
+            border-width: 3px;
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 0 #000;
+        }
+
+        .workshop-btn--light:hover {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0 0 #000;
+            filter: none;
+        }
+
+        .workshop-btn--light:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0 0 0 0 #000;
+        }
+
+        .workshop-btn:hover {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0 0 #000;
+            filter: brightness(1.06);
+        }
+
+        .workshop-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0 0 0 0 #000;
+            filter: brightness(0.98);
+        }
+
+        .workshop-btn--custom {
+            filter: none;
+        }
+
+        .workshop-btn--custom:hover {
+            filter: brightness(1.05);
+        }
+
+        .workshop-released {
+            margin: 1.25rem 0 0;
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #9a9a9a;
+        }
+
+        .workshop-empty {
+            margin: 0 0 1.5rem;
+            padding: 1rem 1.25rem;
+            border: 2px dashed #000;
+            border-radius: 12px;
+            background: #fff;
+            color: #555;
+            font-weight: 600;
+        }
+
+        @media (max-width: 720px) {
+            .workshop-hero {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .workshop-search-field {
+                width: 100%;
+            }
+
+            .workshop-search-inner {
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div id="site-nav" data-active="products"></div>
+        <script src="js/site-nav.js" defer></script>
+
+        <main class="workshop">
+            <header class="workshop-hero" aria-labelledby="workshop-heading">
+                <div class="workshop-hero-text">
+                    <h1 id="workshop-heading" class="workshop-heading">
+                        <span class="workshop-heading-vibe">Vibe</span>
+                        <span class="workshop-heading-badge">Workshop</span>
+                    </h1>
+                    <p class="workshop-tagline">为了让生活和工作简单、有趣一点点，和 AI 大聪明聊出来一些代码边角料。</p>
+                </div>
+                <div class="workshop-search-field">
+                    <label class="visually-hidden" for="workshop-product-search">搜索产品</label>
+                    <div class="workshop-search-inner">
+                        <svg class="workshop-search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.3-4.3" />
+                        </svg>
+                        <input type="search" id="workshop-product-search" autocomplete="off" placeholder="搜索产品..." />
+                    </div>
+                </div>
+            </header>
+
+            <p class="workshop-empty" id="workshop-empty" hidden>没有匹配的产品，换个关键词试试。</p>
+
+            <div class="workshop-grid" id="workshop-grid"></div>
+        </main>
+
+        <div class="friends-outer" id="friends">
+            <div class="friend-marquee-track" aria-hidden="true">
+            <a href="#friends" class="friend-card friend-title-card">
+              <span class="friend-name">设计资源</span>
+            </a>
+            <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+              <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Uiverse</span>
+            </a>
+            <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+              <img src="https://www.google.com/s2/favicons?domain=lucide.dev&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Lucide</span>
+            </a>
+            <a href="https://heroicons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+              <img src="https://www.google.com/s2/favicons?domain=heroicons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Heroicons</span>
+            </a>
+            <a href="https://phosphoricons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+              <img src="https://www.google.com/s2/favicons?domain=phosphoricons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Phosphor</span>
+            </a>
+            <a href="https://iconoir.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+              <img src="https://www.google.com/s2/favicons?domain=iconoir.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Iconoir</span>
+            </a>
+            <a href="https://www.svgrepo.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+              <img src="https://www.google.com/s2/favicons?domain=www.svgrepo.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">SVG Repo</span>
+            </a>
+            <a href="https://undraw.co/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+              <img src="https://www.google.com/s2/favicons?domain=undraw.co&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">unDraw</span>
+            </a>
+            <a href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+              <img src="https://www.google.com/s2/favicons?domain=tabler.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Tabler Icons</span>
+            </a>
+            <!-- 第二组用于无缝滚动 -->
+            <a href="#friends" class="friend-card friend-title-card">
+              <span class="friend-name">设计资源</span>
+            </a>
+            <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+              <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Uiverse</span>
+            </a>
+            <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+              <img src="https://www.google.com/s2/favicons?domain=lucide.dev&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Lucide</span>
+            </a>
+            <a href="https://heroicons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+              <img src="https://www.google.com/s2/favicons?domain=heroicons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Heroicons</span>
+            </a>
+            <a href="https://phosphoricons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+              <img src="https://www.google.com/s2/favicons?domain=phosphoricons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Phosphor</span>
+            </a>
+            <a href="https://iconoir.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+              <img src="https://www.google.com/s2/favicons?domain=iconoir.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Iconoir</span>
+            </a>
+            <a href="https://www.svgrepo.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+              <img src="https://www.google.com/s2/favicons?domain=www.svgrepo.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">SVG Repo</span>
+            </a>
+            <a href="https://undraw.co/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+              <img src="https://www.google.com/s2/favicons?domain=undraw.co&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">unDraw</span>
+            </a>
+            <a href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+              <img src="https://www.google.com/s2/favicons?domain=tabler.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Tabler Icons</span>
+            </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-cta">
+                <p class="big">Let's build something extraordinary together.</p>
+                <p class="small">一起做个与众不同的大人</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="articles.html">Articles</a></li>
+                    <li><a href="index.html#videos">Videos</a></li>
+                    <li><a href="index.html#creations">Products</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                        </svg></a>
+                    <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+                            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+                        </svg></a>
+                    <a href="#" aria-label="Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                        </svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/title-visibility.js"></script>
+    <script>
+        (function () {
+            /**
+             * 产品卡片数据（修改此数组即可增删改卡片）
+             *
+             * 通用字段：
+             * - badge: 角标文案，如 "# 001"
+             * - searchText: 搜索用关键词（空格分隔）
+             * - released: 发布日期，如 "2026.01.17"
+             * - href: 按钮链接
+             * - dual: true 时启用「默认面 / 悬浮面」双面卡片（仅建议首张产品使用）
+             *
+             * 按钮 btn：{ variant, label?, background?, color?, borderColor?, boxShadow?, borderRadius? }
+             * - variant: "yellow" | "light" | "custom"
+             * - 颜色字段可为任意 CSS 颜色字符串：#hex、rgb()、rgba()、hsl()…
+             * - 也可写 RGB 数组 [r,g,b] 或 [r,g,b,a]，或对象 { r,g,b, a? }，脚本会转成 rgb()/rgba()
+             * - 在 yellow / light 上填写 background 等也会以内联样式覆盖默认配色
+             *
+             * 单面卡片：title, titleAccent（是否左侧黄条）, description, btn
+             * 双面卡片：rest / hover 各含 title, description, descBar（仅 rest 左侧黑条）, btn
+             */
+            const WORKSHOP_PRODUCTS = [
+                {
+                    dual: true,
+                    badge: '# 001',
+                    searchText: '001 路径 轨迹 动画路径 移动 移动轨迹 移动路径',
+                    released: '2026.01.17',
+                    href: 'products/path-planner.html',
+                    rest: {
+                        title: '方块移动路径规划',
+                        description: '配合「地球online」里方格走动的动画：在代码里手写坐标路径又慢又容易错，用这个工具把格子点成一条合法路线。',
+                        descBar: true,
+                        btn: {
+                            variant: 'light',
+                            label: 'View Product →'
+                        }
+                    },
+                    hover: {
+                        title: '点格子，比手敲坐标更靠谱。',
+                        description: '先输入数量生成网格，再按行走顺序依次点击相邻格子（仅上下左右），即可导出路径数组；同一格不会重复，也支持多环形等模式，按需复制进项目即可。',
+                        titleAccent: true,
+                        btn: {
+                            variant: 'yellow',
+                            label: 'View Product →'
+                        }
+                    }
+                },
+                {
+                    dual: true,
+                    badge: '# 002',
+                    searchText: '002 剩菜 剩材 食材 菜谱 做饭 料理 冰箱 吃什么',
+                    released: '2026.04.19',
+                    href: 'products/recipe-by-ingredients.html',
+                    rest: {
+                        title: '剩材菜谱',
+                        description: '冰箱里有零散食材却不知道能做什么？输入现有材料，看看还能凑出哪些家常菜。',
+                        descBar: true,
+                        btn: {
+                            variant: 'light',
+                            label: 'View Product →'
+                        }
+                    },
+                    hover: {
+                        title: '与其点外卖猜餐厅，不如先盘一盘自家食材。',
+                        description: '按回车添加食材、支持快速选择与本地示例菜谱匹配，无需联网也能给一波「还能做啥」的灵感。',
+                        titleAccent: true,
+                        btn: {
+                            variant: 'yellow',
+                            label: 'View Product →'
+                        }
+                    }
+                },
+                {
+                    dual: true,
+                    badge: '# 003',
+                    searchText: '003 书签 收藏 网址 网站 链接 资源 tools docs design',
+                    released: '2026.04.20',
+                    href: 'products/bookmarks.html',
+                    rest: {
+                        title: '网址收藏',
+                        description: '把常用/喜欢的站点整理成卡片：图标、链接、一句话介绍，支持搜索与标签筛选。',
+                        descBar: true,
+                        btn: {
+                            variant: 'light',
+                            label: 'View Product →'
+                        }
+                    },
+                    hover: {
+                        title: '把零散的书签变成整齐的卡片墙',
+                        description: '卡片式展示，图标+链接+简介一目了然，专为开发者和设计师打造的网址导航墙',
+                        titleAccent: true,
+                        btn: {
+                            variant: 'yellow',
+                            label: 'View Product →'
+                        }
+                    }
+                },
+                {
+                    dual: true,
+                    badge: '# 004',
+                    searchText: '004 AI 星球 工具 推荐 搜索 全球 产品 选型 agent',
+                    released: '2026.05.03',
+                    href: 'products/ai-planet.html',
+                    rest: {
+                        title: 'AI 星球',
+                        description: '用自然语言找全球 AI 工具：左侧旋转星球作视觉锚点，右侧搜索与结果列表；当前为 Mock 匹配，预留 Agent 接入。',
+                        descBar: true,
+                        btn: {
+                            variant: 'light',
+                            label: 'View Product →'
+                        }
+                    },
+                    hover: {
+                        title: '先搜起来，再把「谁更合适」交给 Agent。',
+                        description: '描述你想做的事（例如做 PPT、写代码、做视频），下面会列出候选工具；后续可替换为智能排序与单点推荐。',
+                        titleAccent: true,
+                        btn: {
+                            variant: 'yellow',
+                            label: 'View Product →'
+                        }
+                    }
+                },
+            ];
+
+            const DEFAULT_BTN_LABEL = 'View Product →';
+
+            function toCssColor(value) {
+                if (value == null || value === '') return '';
+                if (typeof value === 'string') return value;
+                if (Array.isArray(value)) {
+                    var r = value[0];
+                    var g = value[1];
+                    var b = value[2];
+                    if (r === undefined || g === undefined || b === undefined) return '';
+                    var a = value[3];
+                    if (a !== undefined && a !== 1) {
+                        return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + a + ')';
+                    }
+                    return 'rgb(' + r + ', ' + g + ', ' + b + ')';
+                }
+                if (typeof value === 'object' && value !== null && 'r' in value) {
+                    var rr = value.r;
+                    var gg = value.g;
+                    var bb = value.b;
+                    var aa = value.a;
+                    if (rr === undefined || gg === undefined || bb === undefined) return '';
+                    if (aa !== undefined && aa !== 1) {
+                        return 'rgba(' + rr + ', ' + gg + ', ' + bb + ', ' + aa + ')';
+                    }
+                    return 'rgb(' + rr + ', ' + gg + ', ' + bb + ')';
+                }
+                return '';
+            }
+
+            function applyPaint(el, prop, value) {
+                var s = toCssColor(value);
+                if (s) el.style[prop] = s;
+            }
+
+            function applyButton(el, btn, options) {
+                var cfg = btn || {};
+                var variant = cfg.variant || 'yellow';
+                el.className = 'workshop-btn';
+                if (variant === 'light') {
+                    el.classList.add('workshop-btn--light');
+                } else if (variant === 'custom') {
+                    el.classList.add('workshop-btn--custom');
+                }
+                el.textContent = cfg.label || (options && options.defaultLabel) || DEFAULT_BTN_LABEL;
+                el.href = (options && options.href) || '#';
+                el.style.cssText = '';
+                applyPaint(el, 'background', cfg.background);
+                applyPaint(el, 'color', cfg.color);
+                applyPaint(el, 'borderColor', cfg.borderColor);
+                if (cfg.borderWidth) el.style.borderWidth = cfg.borderWidth;
+                if (cfg.borderRadius) el.style.borderRadius = cfg.borderRadius;
+                if (cfg.boxShadow) el.style.boxShadow = cfg.boxShadow;
+                if (options && options.tabIndex !== undefined) {
+                    el.tabIndex = options.tabIndex;
+                } else {
+                    el.removeAttribute('tabindex');
+                }
+            }
+
+            function createDualCardBody(item) {
+                const restCfg = item.rest || {
+                    title: item.title || '',
+                    description: item.description || '',
+                    descBar: item.descBar !== false,
+                    btn: item.btn || {}
+                };
+                const hoverCfg = item.hover || {
+                    title: item.title || '',
+                    description: item.description || '',
+                    titleAccent: !!item.titleAccent,
+                    btn: item.btn || {}
+                };
+
+                const states = document.createElement('div');
+                states.className = 'workshop-card-states';
+
+                const rest = document.createElement('div');
+                rest.className = 'workshop-face workshop-face--rest';
+                const h2Rest = document.createElement('h2');
+                h2Rest.className = 'workshop-card-title--rest';
+                h2Rest.textContent = restCfg.title;
+                rest.appendChild(h2Rest);
+                const pRest = document.createElement('p');
+                pRest.className = 'workshop-card-desc';
+                if (restCfg.descBar) {
+                    const bar = document.createElement('span');
+                    bar.className = 'workshop-desc-bar';
+                    bar.setAttribute('aria-hidden', 'true');
+                    pRest.appendChild(bar);
+                }
+                const spanRest = document.createElement('span');
+                spanRest.textContent = restCfg.description;
+                pRest.appendChild(spanRest);
+                rest.appendChild(pRest);
+                const aRest = document.createElement('a');
+                applyButton(aRest, restCfg.btn, { href: item.href });
+                rest.appendChild(aRest);
+
+                const hover = document.createElement('div');
+                hover.className = 'workshop-face workshop-face--hover';
+                if (hoverCfg.titleAccent) {
+                    const row = document.createElement('div');
+                    row.className = 'workshop-title-row';
+                    const accent = document.createElement('span');
+                    accent.className = 'workshop-title-accent';
+                    accent.setAttribute('aria-hidden', 'true');
+                    const h2H = document.createElement('h2');
+                    h2H.className = 'workshop-card-title';
+                    h2H.textContent = hoverCfg.title;
+                    row.appendChild(accent);
+                    row.appendChild(h2H);
+                    hover.appendChild(row);
+                } else {
+                    const h2H = document.createElement('h2');
+                    h2H.className = 'workshop-card-title--rest';
+                    h2H.textContent = hoverCfg.title;
+                    hover.appendChild(h2H);
+                }
+                const pH = document.createElement('p');
+                pH.className = 'workshop-card-lede';
+                pH.textContent = hoverCfg.description;
+                hover.appendChild(pH);
+                const aH = document.createElement('a');
+                applyButton(aH, hoverCfg.btn, { href: item.href, tabIndex: -1 });
+                hover.appendChild(aH);
+
+                states.appendChild(rest);
+                states.appendChild(hover);
+                return states;
+            }
+
+            function createSingleCardBody(item) {
+                const frag = document.createDocumentFragment();
+                if (item.titleAccent) {
+                    const row = document.createElement('div');
+                    row.className = 'workshop-title-row';
+                    const accent = document.createElement('span');
+                    accent.className = 'workshop-title-accent';
+                    accent.setAttribute('aria-hidden', 'true');
+                    const h2 = document.createElement('h2');
+                    h2.className = 'workshop-card-title';
+                    h2.textContent = item.title;
+                    row.appendChild(accent);
+                    row.appendChild(h2);
+                    frag.appendChild(row);
+                } else {
+                    const h2 = document.createElement('h2');
+                    h2.className = 'workshop-card-title--rest';
+                    h2.textContent = item.title;
+                    frag.appendChild(h2);
+                }
+                const lede = document.createElement('p');
+                lede.className = 'workshop-card-lede';
+                lede.textContent = item.description;
+                frag.appendChild(lede);
+                const a = document.createElement('a');
+                applyButton(a, item.btn, { href: item.href });
+                frag.appendChild(a);
+                return frag;
+            }
+
+            function createWorkshopCard(item) {
+                const article = document.createElement('article');
+                article.className = 'workshop-card' + (item.dual ? ' workshop-card--dual' : '');
+                article.dataset.search = item.searchText || '';
+
+                const inner = document.createElement('div');
+                inner.className = 'workshop-card-inner' + (item.dual ? ' workshop-card-inner--dual' : '');
+
+                const badge = document.createElement('span');
+                badge.className = 'workshop-badge';
+                badge.textContent = item.badge;
+                inner.appendChild(badge);
+
+                if (item.dual) {
+                    inner.appendChild(createDualCardBody(item));
+                } else {
+                    inner.appendChild(createSingleCardBody(item));
+                }
+
+                const released = document.createElement('p');
+                released.className = 'workshop-released';
+                released.textContent = 'Released on ' + item.released;
+                inner.appendChild(released);
+
+                article.appendChild(inner);
+                return article;
+            }
+
+            function renderWorkshopProducts(list, grid) {
+                grid.innerHTML = '';
+                list.forEach(function (item) {
+                    grid.appendChild(createWorkshopCard(item));
+                });
+            }
+
+            const input = document.getElementById('workshop-product-search');
+            const grid = document.getElementById('workshop-grid');
+            const empty = document.getElementById('workshop-empty');
+            if (!grid || !empty) return;
+
+            renderWorkshopProducts(WORKSHOP_PRODUCTS, grid);
+            window.WORKSHOP_PRODUCTS = WORKSHOP_PRODUCTS;
+            window.renderWorkshopProducts = function () {
+                renderWorkshopProducts(WORKSHOP_PRODUCTS, grid);
+                applyFilter();
+            };
+
+            function applyFilter() {
+                if (!input) return;
+                const cards = Array.from(grid.querySelectorAll('.workshop-card'));
+                const q = input.value.trim().toLowerCase();
+                let visible = 0;
+                cards.forEach(function (card) {
+                    const hay = (card.getAttribute('data-search') || '').toLowerCase();
+                    const show = !q || hay.includes(q);
+                    card.hidden = !show;
+                    card.style.display = show ? '' : 'none';
+                    if (show) visible += 1;
+                });
+                empty.hidden = visible !== 0;
+            }
+
+            if (input) {
+                input.addEventListener('input', applyFilter);
+            }
+            applyFilter();
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人主页</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      background-color: #f0f0f0;
+      color: #000;
+      line-height: 1.6;
+      font-size: 1.3125rem;
+    }
+
+    /* 通用动效：克制、偏“手账感” */
+    @keyframes reveal-up {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop-in {
+      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes pop-in-opacity {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes micro-wiggle {
+      0% { transform: rotate(0deg); }
+      35% { transform: rotate(-1.2deg); }
+      70% { transform: rotate(0.8deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem clamp(1rem, 4vw, 1.75rem) 4rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    main > section {
+      animation: reveal-up 0.55s ease both;
+    }
+
+    main > section:nth-of-type(1) { animation-delay: 0.02s; }
+    main > section:nth-of-type(2) { animation-delay: 0.08s; }
+    main > section:nth-of-type(3) { animation-delay: 0.14s; }
+    main > section:nth-of-type(4) { animation-delay: 0.20s; }
+    main > section:nth-of-type(5) { animation-delay: 0.26s; }
+
+    /* 顶部导航：宽度收短，白底胶囊 + 粗黑边 + 凸起阴影 */
+    .nav {
+      position: fixed;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      max-width: calc(100% - 1.5rem);
+      width: max-content;
+      background: #fff;
+      border: 2px solid #000;
+      border-radius: 999px;
+      padding: 0.5rem clamp(0.85rem, 3vw, 3rem);
+      margin-bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: clamp(0.85rem, 4vw, 6rem);
+      flex-wrap: nowrap;
+      box-shadow: 5px 5px 0 0 #000;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav a {
+      color: #333;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .nav a:hover {
+      text-decoration: underline;
+    }
+
+    .nav a.active {
+      color: #000;
+      padding: 0.4rem 0.85rem;
+      background: #fff;
+      border: 2px solid #000;
+      border-radius: 10px;
+      box-shadow: 4px 4px 0 0 #000;
+      text-decoration: none;
+    }
+
+    .nav a.active:hover {
+      text-decoration: none;
+    }
+
+    .nav .mail {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4rem;
+      color: #000;
+      border: 2px solid #000;
+      border-radius: 10px;
+      box-shadow: 4px 4px 0 0 #000;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .nav .mail:hover {
+      text-decoration: none;
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 0 #000;
+    }
+
+    /* Hero：与参考站一致，左右分栏，不破出容器 */
+    .hero {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 280px;
+      text-align: left;
+    }
+
+    .hero-title {
+      margin: 0 0 0.5rem;
+      font-size: clamp(2.35rem, 8vw, 4.8rem);
+      font-weight: 600;
+      line-height: 1.3;
+      color: #000;
+      margin-top: clamp(1.5rem, 5vw, 4.5rem);
+    }
+
+    .hero-name-line {
+      margin: 0 0 0.25rem;
+      font-size: clamp(2.35rem, 8vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #000;
+    }
+
+    .hero-name-pink {
+      display: inline-block;
+      padding: 0.08em 0.15em;
+      background: #ffb5e8;
+      color: #000;
+      border: 2px solid #000;
+      border-radius: 6px;
+      transform: rotate(-2deg);
+      transition: transform 0.25s ease;
+    }
+
+    .hero-name-pink:hover {
+      transform: scale(1.1) rotate(-1deg);
+    }
+
+    .hero-sub {
+      font-size: clamp(2.35rem, 8vw, 4.8rem);
+      font-weight: 700;
+      margin: 0 0 0.25rem;
+      color: #000;
+      line-height: 1.25;
+    }
+
+    .hero-title-lg {
+      font-size: clamp(2.35rem, 8vw, 4.8rem);
+      font-weight: 700;
+      margin: 0 0 0.25rem;
+      color: #000;
+    }
+
+    .hero-highlight-blue {
+      font-size: clamp(2.35rem, 8vw, 4.8rem);
+      font-weight: 700;
+      padding: 0.08em 0.18em;
+      background: #b5deff;
+      color: #000;
+      display: inline-block;
+      border: 2px solid #000;
+      border-radius: 6px;
+      transform: rotate(-3deg);
+      transition: transform 0.25s ease;
+    }
+
+    .hero-highlight-blue:hover {
+      transform: scale(1.1) rotate(-1deg);
+    }
+
+    .hero-name-pink,
+    .hero-highlight-blue {
+      will-change: transform;
+      animation: pop-in-opacity 0.55s ease both;
+    }
+
+    .hero-name-pink { animation-delay: 0.08s; }
+    .hero-highlight-blue { animation-delay: 0.14s; }
+
+    .hero-intro {
+      font-size: clamp(1.05rem, 2.8vw, 1.5rem);
+      font-weight: 400;
+      margin: 1rem 0 1.25rem;
+      line-height: 1.75;
+      color: rgb(75 85 99 / var(--tw-text-opacity, 1));
+      word-break: break-word;
+    }
+
+    .btn-about {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.25rem;
+      background: #000;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 12px;
+      font-size: clamp(1.1rem, 3vw, 1.7rem);
+      box-shadow: 4px 4px 0 0 #000;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-about:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 0 #000;
+    }
+
+    .btn-about svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+    }
+
+    .section-head .section-link {
+      margin-bottom: 0;
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .highlight-pink {
+      padding: 0.08em 0.15em;
+      background: #ffb5e8;
+      border-radius: 4px;
+    }
+
+    /* Articles 标题：白框 + 细黑边，下方粉色偏移块做层次 */
+    .articles-title-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .articles-title-wrap {
+      will-change: transform;
+      transition: transform 0.15s ease;
+    }
+
+    .articles-title-wrap:hover {
+      transform: translateY(-1px);
+    }
+
+    .articles-title-wrap .title-box {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      background: #fff;
+      border: 2px solid #000;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #000;
+    }
+
+    .articles-title-wrap .title-accent {
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      right: -6px;
+      bottom: -6px;
+      background: #ffb5e8;
+      border-radius: 8px;
+      z-index: 0;
+    }
+
+    .card-mini-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #eee;
+      font-size: 1rem;
+    }
+
+    .card-mini-nav a {
+      color: #666;
+      text-decoration: none;
+    }
+
+    .card-mini-nav a:hover { text-decoration: underline; }
+
+    /* Creations 区块：标题与描述居中，标题中粉色倾斜框 */
+    #creations {
+      text-align: center;
+    }
+
+    #creations .creations-header {
+      margin-bottom: 2rem;
+    }
+
+    #creations .creations-title {
+      font-size: clamp(1.75rem, 6vw, 3rem);
+      font-weight: 700;
+      color: #000;
+      margin: 0 0 0.75rem;
+      line-height: 1.4;
+      padding-inline: 0.25rem;
+    }
+
+    #creations .creations-title .pink-box {
+      display: inline-block;
+      background: #ff69b4;
+      color: #000;
+      padding: 0.15em 0.35em;
+      border: 1px solid #000;
+      border-radius: 4px;
+      transform: rotate(-3deg);
+      transition: transform 0.25s ease;
+    }
+
+    #creations .creations-title .pink-box:hover {
+      transform: scale(1.08) rotate(-1deg);
+    }
+
+    #creations .creations-title .pink-box {
+      animation: micro-wiggle 1.4s ease both;
+      animation-delay: 0.18s;
+    }
+
+    #creations .creations-subtitle {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #000;
+      margin: 0 0 0.35rem;
+    }
+
+    #creations .creations-desc {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #000;
+      margin: 0;
+    }
+
+    .creations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .creations-grid > * {
+      min-width: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .creations-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .creations-grid { grid-template-columns: 1fr; }
+    }
+
+    .creation-card {
+      background: #fff;
+      border: 2px solid #000;
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      box-shadow: 4px 4px 0 0 #000;
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-align: left;
+    }
+
+    .creation-card:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 0 #000;
+    }
+
+    .creation-card .card-icon {
+      width: 56px;
+      height: 56px;
+      background: #4a90e2;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .creation-card .card-icon span {
+      color: #fff;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .creation-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #000;
+    }
+
+    .creation-card .card-desc {
+      font-size: 1.25rem;
+      color: #333;
+      line-height: 1.55;
+      margin: 0;
+      flex: 1;
+    }
+
+    .coming-soon-card {
+      background: #fff;
+      border: 2px solid #000;
+      border-radius: 14px;
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      text-align: center;
+      box-shadow: 4px 4px 0 0 #000;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .coming-soon-card:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 0 #000;
+    }
+
+    .coming-soon-card .soon-title {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #000;
+      margin: 0 0 0.35rem;
+    }
+
+    .coming-soon-card .soon-sub {
+      font-size: 1.2rem;
+      color: #888;
+      margin: 0;
+    }
+
+    .articles-grid,
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .articles-grid > *,
+    .videos-grid > * {
+      min-width: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .articles-grid,
+      .videos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .articles-grid,
+      .videos-grid { grid-template-columns: 1fr; }
+    }
+
+    .article-card {
+      background: #fff;
+      border: 2px solid #000;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 4px 4px 0 0 #5a6b7d;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .article-card:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 0 #5a6b7d;
+    }
+
+    .article-card a {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .article-card .card-img-wrap {
+      aspect-ratio: 16/10;
+      background: #e8e8e8;
+      overflow: hidden;
+    }
+
+    .article-card .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .article-card .card-body {
+      padding: 1.4rem 1.4rem 1.6rem;
+      background: #fff;
+    }
+
+    .article-card .card-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .article-card .article-tag {
+      background: #ffb5e8;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .article-card .article-date {
+      font-size: 1.15rem;
+      color: #000;
+    }
+
+    .article-card .article-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 0.4rem;
+      color: #000;
+    }
+
+    .article-card .article-desc {
+      font-size: 1.25rem;
+      color: #333;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .video-card {
+      background: #fff;
+      border: 2px solid #000;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 4px 4px 0 0 #000;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .video-card:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 0 #000;
+    }
+
+    .video-card a {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .video-card .card-img-wrap {
+      aspect-ratio: 16/10;
+      background: #e8e8e8;
+    }
+
+    .video-card .card-img-wrap {
+      position: relative;
+    }
+
+    .video-card .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-card .card-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #ffb5e8;
+      color: #000;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .video-card .card-strip {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 0.9rem 1.15rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .video-card .card-meta {
+      padding: 0.6rem 1.15rem 0;
+      font-size: 1.15rem;
+      color: #666;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .platform-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      background: #f5f5f5;
+      border-radius: 12px;
+    }
+
+    .platform-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .platform-bar .pf-bilibili { background: #fb7299; }
+    .platform-bar .pf-newsletter { background: #52c41a; }
+    .platform-bar .pf-zhihu { background: #0066ff; }
+    .platform-bar .pf-jike { background: #ff6b35; }
+    .platform-bar .pf-xiaohongshu { background: #ff2442; }
+    .platform-bar .pf-linkedin { background: #0a66c2; }
+
+    /* 右侧插画：与参考站一致，neo 边框+阴影 */
+    .hero-figure {
+      flex: 1 1 280px;
+      max-width: min(460px, 100%);
+      background: #fcf8f3;
+      border: 2px solid #000;
+      /* border-radius: 16px; */
+      overflow: hidden;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 4px 4px 0 0 #000;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 下方区块保持圆角 + 黑边 */
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    section h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin: 0 0 0.5rem;
+      color: #000;
+    }
+
+    section .section-desc {
+      margin: 0 0 1.25rem;
+      font-size: 1.25rem;
+      color: #000;
+    }
+
+    .card {
+      background: #fff;
+      border: 2px solid #000;
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1rem;
+      box-shadow: 4px 4px 0 0 #000;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .card:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 0 #000;
+    }
+
+    .card a {
+      color: #000;
+      text-decoration: none;
+    }
+
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin: 0 0 0.35rem;
+    }
+
+    .card .meta {
+      font-size: 1.15rem;
+      margin-bottom: 0.35rem;
+      opacity: 0.85;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 1.25rem;
+      opacity: 0.9;
+    }
+
+    .coming-soon {
+      text-align: center;
+      padding: 2rem;
+      font-size: 1.05rem;
+      border: 2px solid #000;
+      border-radius: 12px;
+      background: #fef08a;
+      box-shadow: 4px 4px 0 0 #000;
+    }
+
+    .section-link {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      color: #000;
+      font-weight: 600;
+      font-size: 1.25rem;
+      text-decoration: underline;
+    }
+
+    .section-link:hover {
+      text-decoration: none;
+    }
+
+    /* 友链区：全宽、点阵背景、与参考站一致 */
+    .friends-outer {
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+      margin-top: 3rem;
+      background-color: #f5f5f5;
+      background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-top: 2px solid #000;
+      border-bottom: 2px solid #000;
+      padding: 24px 0;
+      overflow: hidden;
+    }
+
+    .friend-marquee-track {
+      display: flex;
+      gap: 32px;
+      width: max-content;
+      animation: marquee-scroll 40s linear infinite;
+      padding-left: 32px;
+    }
+
+    .friends-outer:hover .friend-marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee-scroll {
+      0% { transform: translate(0); }
+      100% { transform: translate(-50%); }
+    }
+
+    .friend-card {
+      display: flex;
+      align-items: center;
+      padding: 8px 16px;
+      border: 2px solid #000;
+      box-shadow: 3px 3px 0 0 #000;
+      border-radius: 4px;
+      text-decoration: none;
+      background-color: #fff;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      flex-shrink: 0;
+      min-width: 140px;
+      cursor: pointer;
+      color: #000;
+    }
+
+    .friend-card.bg-color-1 { background-color: #ffb5e8; }
+    .friend-card.bg-color-2 { background-color: #b5deff; }
+    .friend-card.bg-color-3 { background-color: #fff5b5; }
+    .friend-card.bg-color-4 { background-color: #b5ffce; }
+
+    .friend-card:hover {
+      box-shadow: 0 0 0 #000;
+      transform: translate(3px, 3px);
+    }
+
+    .friend-card.friend-title-card {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 8px 20px;
+      min-width: auto;
+    }
+
+    .friend-title-card .friend-name {
+      color: #000;
+      font-size: 1.4rem;
+      font-weight: 800;
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+
+    .friend-title-card:hover {
+      transform: scale(1.1) rotate(-2deg);
+      box-shadow: none;
+    }
+
+    .friend-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #000;
+      margin-right: 12px;
+      object-fit: cover;
+      background-color: #eee;
+      flex-shrink: 0;
+    }
+
+    .friend-name {
+      font-weight: 700;
+      font-size: 1.15rem;
+      white-space: nowrap;
+    }
+
+    .site-footer {
+      width: 100%;
+      margin-left: 0;
+      background: #000;
+      color: #fff;
+      padding: 3rem clamp(1rem, 4vw, 1.5rem);
+      margin-top: 3rem;
+      box-sizing: border-box;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+
+    .footer-cta .big {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 0.35rem;
+    }
+
+    .footer-cta .small {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    .footer-col h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 0.75rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col li { margin-bottom: 0.35rem; }
+
+    .footer-col a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+
+    .footer-col a:hover { text-decoration: underline; }
+
+    .footer-social {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: #333;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-social a:hover { background: #555; }
+
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-text {
+        min-width: 0;
+      }
+
+      .hero-figure {
+        flex: 1 1 auto;
+        max-width: min(360px, 100%);
+        margin-inline: auto;
+      }
+
+      .platform-bar {
+        justify-content: flex-start;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-figure {
+        max-width: min(320px, 100%);
+      }
+
+      .nav a.active {
+        padding: 0.3rem 0.55rem;
+      }
+
+      .articles-title-wrap .title-box {
+        font-size: clamp(1.6rem, 7vw, 2.4rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="site-nav" data-active="home"></div>
+    <script src="js/site-nav.js" defer></script>
+
+    <main>
+      <section class="hero">
+        <div class="hero-text">
+          <p class="hero-title">我是</p>
+          <p class="hero-name-line"><span class="hero-name-pink">岁岁爱吃饭</span>,</p>
+          <p class="hero-sub">A Super Family</p>
+          <p class="hero-title-lg">时长 <span class="hero-highlight-blue">三年半</span></p>
+          <p class="hero-intro">
+            Java Architect | Bug 制造机 | 咖啡因驱动生物<br />
+            写需求 by day，写 Bug by night. [ ⌐■■ ]_<br />
+            一个坚信“重启能解决 99% 问题”的 PASSIONATE FOOL !!!
+          </p>
+          <a href="about.html" class="btn-about">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            More about me
+          </a>
+        </div>
+        <div class="hero-figure">
+          <img src="assets/our/index-1.jpg" alt="西门美月匈XD" />
+        </div>
+      </section>
+
+      <section id="creations">
+        <div class="creations-header">
+          <h2 class="creations-title">Some of My <span class="pink-box">Vibe-coded Creations</span></h2>
+          <p class="creations-subtitle">Code byproducts generated during late-night vibe coding sessions.</p>
+          <p class="creations-desc">Imperfect, functional, and always interesting.</p>
+        </div>
+        <div class="creations-grid">
+          <article class="creation-card">
+            <div class="card-icon" aria-hidden="true">
+              <span>饭</span>
+            </div>
+            <a href="#" style="flex:1;display:block;text-decoration:none;color:inherit;">
+              <h3>等会儿吃啥？</h3>
+              <p class="card-desc">基于 LBS 地理位置自动获取周边餐厅并随机抽取一家「盲盒」餐厅。</p>
+            </a>
+          </article>
+          <div class="coming-soon-card">
+            <p class="soon-title">更多作品开发中…</p>
+            <p class="soon-sub">COMING SOON</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="articles">
+        <div class="section-head">
+          <div class="articles-title-wrap">
+            <span class="title-accent" aria-hidden="true"></span>
+            <h2 class="title-box">Articles</h2>
+          </div>
+          <a href="#" class="section-link">Browse all articles →</a>
+        </div>
+        <div class="articles-grid">
+          <article class="article-card">
+            <a href="#">
+              <div class="card-img-wrap">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect fill='%23b5deff' width='400' height='250'/%3E%3Ccircle cx='200' cy='125' r='50' fill='%23999' opacity='0.5'/%3E%3C/svg%3E" alt="" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta-row">
+                  <span class="article-tag">随笔</span>
+                  <span class="article-date">2021-08-19</span>
+                </div>
+                <h3 class="article-title">我可有可无的网友</h3>
+                <p class="article-desc">关于那些在生命中出现又消失的数字连接。</p>
+              </div>
+            </a>
+          </article>
+          <article class="article-card">
+            <a href="#">
+              <div class="card-img-wrap" style="background:#b5deff;">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect fill='%23b5deff' width='400' height='250'/%3E%3C/svg%3E" alt="" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta-row">
+                  <span class="article-tag">日记</span>
+                  <span class="article-date">2021-05-03</span>
+                </div>
+                <h3 class="article-title">#SJTU游离日记#0004</h3>
+                <p class="article-desc">在交大的日子里，那些琐碎而真实的瞬间。</p>
+              </div>
+            </a>
+          </article>
+          <article class="article-card">
+            <a href="#">
+              <div class="card-img-wrap">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2388ccff'/%3E%3Cstop offset='100%25' style='stop-color:%23cceeff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='400' height='250'/%3E%3Ccircle cx='200' cy='80' r='30' fill='%23fff' opacity='0.8'/%3E%3C/svg%3E" alt="" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta-row">
+                  <span class="article-tag">情感</span>
+                  <span class="article-date">2021-02-28</span>
+                </div>
+                <h3 class="article-title">关于枸杞岛和我的恋爱</h3>
+                <p class="article-desc">海风、岛屿，还有那段关于夏天的记忆。</p>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section id="videos">
+        <div class="section-head">
+          <div class="articles-title-wrap">
+            <span class="title-accent" aria-hidden="true"></span>
+            <h2 class="title-box">Videos</h2>
+          </div>
+          <a href="#" class="section-link">Watch all videos →</a>
+        </div>
+        <div class="videos-grid">
+          <article class="article-card">
+            <a href="#">
+              <div class="card-img-wrap">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect fill='%23e0e0e0' width='400' height='250'/%3E%3Ccircle cx='200' cy='120' r='50' fill='%23999'/%3E%3C/svg%3E" alt="" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta-row">
+                  <span class="article-tag">视频</span>
+                  <span class="article-date">2022-03-12</span>
+                </div>
+                <h3 class="article-title">天啊这个世界真的越来越有趣了！</h3>
+                <p class="article-desc">从小龙虾到三体人 · 100K 播放 · 477 赞</p>
+              </div>
+            </a>
+          </article>
+          <article class="article-card">
+            <a href="#">
+              <div class="card-img-wrap">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect fill='%23e8e8e8' width='400' height='250'/%3E%3Ccircle cx='200' cy='125' r='45' fill='%23aaa'/%3E%3C/svg%3E" alt="" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta-row">
+                  <span class="article-tag">视频</span>
+                  <span class="article-date">2022-01-08</span>
+                </div>
+                <h3 class="article-title">粉丝眼睁睁看着我在过去一年涨了20斤</h3>
+                <p class="article-desc">分手足我减肥的动力 · 1.0M 播放 · 1K 赞</p>
+              </div>
+            </a>
+          </article>
+          <article class="article-card">
+            <a href="#">
+              <div class="card-img-wrap">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect fill='%23d0d0d0' width='400' height='250'/%3E%3Ccircle cx='200' cy='125' r='40' fill='%23888'/%3E%3C/svg%3E" alt="" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta-row">
+                  <span class="article-tag">视频</span>
+                  <span class="article-date">2021-12-24</span>
+                </div>
+                <h3 class="article-title">过年比上班累，梦到哪句说哪句吧</h3>
+                <p class="article-desc">大年初一的迷思 · 10.0K 播放 · 100 赞</p>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="container">
+      <div class="platform-bar">
+        <a href="#" class="pf-bilibili">哔哩哔哩</a>
+        <a href="#" class="pf-newsletter">电子报</a>
+        <a href="#" class="pf-zhihu">知乎</a>
+        <a href="#" class="pf-jike">即刻</a>
+        <a href="#" class="pf-xiaohongshu">小红书</a>
+        <a href="#" class="pf-linkedin">领英</a>
+      </div>
+    </div>
+
+    <div class="friends-outer">
+      <div class="friend-marquee-track" aria-hidden="true">
+      <a href="#" class="friend-card friend-title-card">
+        <span class="friend-name">设计资源</span>
+      </a>
+      <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+        <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">Uiverse</span>
+      </a>
+      <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+        <img src="https://www.google.com/s2/favicons?domain=lucide.dev&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">Lucide</span>
+      </a>
+      <a href="https://heroicons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+        <img src="https://www.google.com/s2/favicons?domain=heroicons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">Heroicons</span>
+      </a>
+      <a href="https://phosphoricons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+        <img src="https://www.google.com/s2/favicons?domain=phosphoricons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">Phosphor</span>
+      </a>
+      <a href="https://iconoir.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+        <img src="https://www.google.com/s2/favicons?domain=iconoir.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">Iconoir</span>
+      </a>
+      <a href="https://www.svgrepo.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+        <img src="https://www.google.com/s2/favicons?domain=www.svgrepo.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">SVG Repo</span>
+      </a>
+      <a href="https://undraw.co/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+        <img src="https://www.google.com/s2/favicons?domain=undraw.co&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">unDraw</span>
+      </a>
+      <a href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+        <img src="https://www.google.com/s2/favicons?domain=tabler.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">Tabler Icons</span>
+      </a>
+      <!-- 第二组用于无缝滚动 -->
+      <a href="#" class="friend-card friend-title-card">
+        <span class="friend-name">设计资源</span>
+      </a>
+      <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+        <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">Uiverse</span>
+      </a>
+      <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+        <img src="https://www.google.com/s2/favicons?domain=lucide.dev&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">Lucide</span>
+      </a>
+      <a href="https://heroicons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+        <img src="https://www.google.com/s2/favicons?domain=heroicons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">Heroicons</span>
+      </a>
+      <a href="https://phosphoricons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+        <img src="https://www.google.com/s2/favicons?domain=phosphoricons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">Phosphor</span>
+      </a>
+      <a href="https://iconoir.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+        <img src="https://www.google.com/s2/favicons?domain=iconoir.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">Iconoir</span>
+      </a>
+      <a href="https://www.svgrepo.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+        <img src="https://www.google.com/s2/favicons?domain=www.svgrepo.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">SVG Repo</span>
+      </a>
+      <a href="https://undraw.co/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+        <img src="https://www.google.com/s2/favicons?domain=undraw.co&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">unDraw</span>
+      </a>
+      <a href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+        <img src="https://www.google.com/s2/favicons?domain=tabler.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+        <span class="friend-name">Tabler Icons</span>
+      </a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-cta">
+        <p class="big">Let's build something extraordinary together.</p>
+        <p class="small">一起做个与众不同的大人</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="#articles">Articles</a></li>
+          <li><a href="#videos">Videos</a></li>
+          <li><a href="#creations">Products</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a>
+          <a href="#" aria-label="Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/title-visibility.js"></script>
+</body>
+</html>

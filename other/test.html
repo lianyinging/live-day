@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>胶囊堆叠效果</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to bottom, #87CEEB 0%, #B0E0E6 50%, #E0F7FA 100%);
+      overflow: hidden;
+      position: relative;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* 云朵背景 */
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 100px;
+      opacity: 0.8;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+    }
+
+    .cloud-1 {
+      width: 200px;
+      height: 60px;
+      top: 10%;
+      left: 20%;
+      animation: float-cloud 20s ease-in-out infinite;
+    }
+
+    .cloud-1::before {
+      width: 100px;
+      height: 100px;
+      top: -50px;
+      left: 30px;
+    }
+
+    .cloud-1::after {
+      width: 80px;
+      height: 80px;
+      top: -30px;
+      right: 30px;
+    }
+
+    .cloud-2 {
+      width: 150px;
+      height: 50px;
+      top: 30%;
+      right: 15%;
+      animation: float-cloud 25s ease-in-out infinite reverse;
+    }
+
+    .cloud-2::before {
+      width: 80px;
+      height: 80px;
+      top: -40px;
+      left: 20px;
+    }
+
+    .cloud-2::after {
+      width: 60px;
+      height: 60px;
+      top: -25px;
+      right: 20px;
+    }
+
+    .cloud-3 {
+      width: 180px;
+      height: 55px;
+      bottom: 20%;
+      left: 10%;
+      animation: float-cloud 22s ease-in-out infinite;
+    }
+
+    .cloud-3::before {
+      width: 90px;
+      height: 90px;
+      top: -45px;
+      left: 25px;
+    }
+
+    .cloud-3::after {
+      width: 70px;
+      height: 70px;
+      top: -30px;
+      right: 25px;
+    }
+
+    @keyframes float-cloud {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(30px); }
+    }
+
+    /* 胶囊容器 */
+    .capsule-container {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      cursor: pointer;
+    }
+
+    /* 单个胶囊 */
+    .capsule {
+      position: absolute;
+      padding: 20px 40px;
+      border-radius: 50px;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #333;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      transform-origin: center center;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    /* 初始堆叠状态 */
+    .capsule-container:not(:hover) .capsule {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .capsule-container:not(:hover) .capsule:nth-child(1) {
+      z-index: 5;
+      background: #ffffff;
+    }
+
+    .capsule-container:not(:hover) .capsule:nth-child(2) {
+      z-index: 4;
+      background: #ffe066;
+      transform: translate(-50%, -50%) rotate(-5deg) scale(0.95);
+    }
+
+    .capsule-container:not(:hover) .capsule:nth-child(3) {
+      z-index: 3;
+      background: #c8b8ff;
+      transform: translate(-50%, -50%) rotate(5deg) scale(0.9);
+    }
+
+    .capsule-container:not(:hover) .capsule:nth-child(4) {
+      z-index: 2;
+      background: #a8e6cf;
+      transform: translate(-50%, -50%) rotate(-3deg) scale(0.85);
+    }
+
+    /* 悬停散开状态 */
+    .capsule-container:hover .capsule:nth-child(1) {
+      top: 15%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-5deg);
+      z-index: 5;
+      background: #ffffff;
+    }
+
+    .capsule-container:hover .capsule:nth-child(2) {
+      top: 35%;
+      left: 20%;
+      transform: translate(-50%, -50%) rotate(-8deg);
+      z-index: 4;
+      background: #ffe066;
+    }
+
+    .capsule-container:hover .capsule:nth-child(3) {
+      top: 50%;
+      right: 15%;
+      left: auto;
+      transform: translate(50%, -50%) rotate(5deg);
+      z-index: 3;
+      background: #c8b8ff;
+    }
+
+    .capsule-container:hover .capsule:nth-child(4) {
+      top: 75%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-3deg);
+      z-index: 2;
+      background: #a8e6cf;
+    }
+
+    /* 装饰元素 */
+    .decoration {
+      position: absolute;
+      font-size: 3rem;
+      opacity: 0;
+      transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      transition-delay: 0.2s;
+      pointer-events: none;
+    }
+
+    .capsule-container:hover .decoration {
+      opacity: 1;
+    }
+
+    .decoration-plane {
+      top: 20%;
+      left: 10%;
+      transform: translate(-50%, -50%) rotate(-45deg) scale(0);
+    }
+
+    .capsule-container:hover .decoration-plane {
+      transform: translate(-50%, -50%) rotate(-45deg) scale(1);
+      animation: fly-plane 3s ease-in-out infinite;
+    }
+
+    @keyframes fly-plane {
+      0%, 100% { transform: translate(-50%, -50%) rotate(-45deg) scale(1); }
+      50% { transform: translate(-40%, -60%) rotate(-40deg) scale(1.1); }
+    }
+
+    .decoration-party {
+      top: 35%;
+      right: 10%;
+      transform: translate(50%, -50%) scale(0);
+    }
+
+    .capsule-container:hover .decoration-party {
+      transform: translate(50%, -50%) scale(1);
+      animation: bounce-party 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce-party {
+      0%, 100% { transform: translate(50%, -50%) scale(1); }
+      50% { transform: translate(50%, -60%) scale(1.1); }
+    }
+
+    .decoration-ticket {
+      bottom: 10%;
+      left: 50%;
+      transform: translate(-50%, 50%) scale(0);
+    }
+
+    .capsule-container:hover .decoration-ticket {
+      transform: translate(-50%, 50%) scale(1);
+      animation: float-ticket 2.5s ease-in-out infinite;
+    }
+
+    @keyframes float-ticket {
+      0%, 100% { transform: translate(-50%, 50%) scale(1) rotate(-15deg); }
+      50% { transform: translate(-50%, 40%) scale(1.05) rotate(-10deg); }
+    }
+
+    /* 提示文字 */
+    .hint {
+      position: absolute;
+      bottom: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1rem;
+      color: #666;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+
+    .capsule-container:hover .hint {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- 云朵背景 -->
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+
+  <!-- 胶囊容器 -->
+  <div class="capsule-container">
+    <div class="capsule">Hey.</div>
+    <div class="capsule">Let's</div>
+    <div class="capsule">get</div>
+    <div class="capsule">started!</div>
+
+    <!-- 装饰元素 -->
+    <div class="decoration decoration-plane">✈️</div>
+    <div class="decoration decoration-party">🥳</div>
+    <div class="decoration decoration-ticket">🎫</div>
+
+    <div class="hint">悬停查看效果</div>
+  </div>
+    <script src="js/title-visibility.js"></script>
+</body>
+</html>

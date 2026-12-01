@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我们的世界 · lyssworld</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            background-color: #f0f0f0;
+            color: #000;
+            line-height: 1.6;
+            font-size: 1.3125rem;
+        }
+
+        @keyframes reveal-up {
+            0% {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pop-in {
+            0% {
+                opacity: 0;
+                transform: translateY(10px) scale(0.98);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes stamp-breathe {
+
+            0%,
+            100% {
+                transform: rotate(8deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(6deg) scale(1.03);
+            }
+        }
+
+        @keyframes shine-sweep {
+            0% {
+                transform: translateX(-120%) skewX(-20deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.7;
+            }
+
+            55% {
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(220%) skewX(-20deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floaty {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-2px);
+            }
+        }
+
+        @keyframes micro-wiggle {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            35% {
+                transform: rotate(-1.2deg);
+            }
+
+            70% {
+                transform: rotate(0.8deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            /* padding: 1.75rem 1.75rem 4rem; */
+            padding-top: 6rem;
+        }
+
+        main>section {
+            animation: reveal-up 0.55s ease both;
+        }
+
+        main>section:nth-of-type(1) {
+            animation-delay: 0.02s;
+        }
+
+        main>section:nth-of-type(2) {
+            animation-delay: 0.08s;
+        }
+
+        .nav {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            max-width: calc(100vw - 2rem);
+            width: max-content;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 999px;
+            padding: 0.5rem 3rem;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 6rem;
+            flex-wrap: nowrap;
+            box-shadow: 5px 5px 0 0 #000;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        .nav a.active {
+            color: #000;
+            padding: 0.4rem 0.85rem;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 10px;
+            box-shadow: 4px 4px 0 0 #000;
+            text-decoration: none;
+        }
+
+        .nav a.active:hover {
+            text-decoration: none;
+        }
+
+        .nav .mail {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.4rem;
+            color: #000;
+            border: 2px solid #000;
+            border-radius: 10px;
+            box-shadow: 4px 4px 0 0 #000;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .nav .mail:hover {
+            text-decoration: none;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 0 #000;
+        }
+
+        .page-title {
+            margin: 0 0 1.5rem;
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-top: 4.5rem;
+        }
+
+        .welcome {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 1.5rem;
+            align-items: start;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-left {
+            padding: 0.5rem 0.25rem;
+        }
+
+        .welcome-kicker {
+            margin: 0 0 0.75rem;
+            font-size: 3.9rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+            color: #000;
+        }
+
+        .welcome-title-blue {
+            display: inline-block;
+            margin: 0 0 1.1rem;
+            padding: 0.28rem 1.05rem 0.32rem;
+            background: #2f6dff;
+            color: #fff;
+            border: 3px solid #000;
+            box-shadow: 6px 6px 0 0 #000;
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: -0.01em;
+            line-height: 1.1;
+            transform: rotate(-3deg);
+            transform-origin: left center;
+            will-change: transform;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            animation: pop-in 0.6s ease both, floaty 2.8s ease-in-out infinite;
+            animation-delay: 0.12s;
+        }
+
+        .welcome-title-blue:hover {
+            transform: rotate(-2deg) scale(1.03);
+            box-shadow: 8px 8px 0 0 #000;
+        }
+
+        .welcome-title-blue::after {
+            content: "";
+            position: absolute;
+            inset: -20% -30%;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.65) 35%, transparent 70%);
+            mix-blend-mode: screen;
+            z-index: 0;
+            transform: translateX(-120%) skewX(-20deg);
+            animation: shine-sweep 2.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .welcome-title-blue span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-body p {
+            margin: 0 0 1rem;
+            font-size: 1.22rem;
+            color: #111;
+            line-height: 1.75;
+        }
+
+        .welcome-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .tag-chip {
+            display: inline-block;
+            padding: 0.08em 0.55em;
+            border-radius: 999px;
+            border: 2px solid #000;
+            background: #b5deff;
+            font-weight: 900;
+            font-size: 1.05rem;
+            vertical-align: baseline;
+            transform: rotate(-2deg);
+            transition: transform 0.25s ease;
+        }
+
+        .tag-chip:hover {
+            transform: scale(1.06) rotate(-1deg);
+        }
+
+        .idcard {
+            position: relative;
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 18px;
+            box-shadow: 8px 8px 0 0 #000;
+            overflow: hidden;
+            min-height: 440px;
+        }
+
+        .idcard-top {
+            padding: 1.1rem 1.15rem 1rem;
+            background: #43d37d;
+            border-bottom: 3px solid #000;
+            color: #000;
+        }
+
+        .idcard-top .label {
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            font-size: 1.1rem;
+            line-height: 1.1;
+        }
+
+        .idcard-top .school {
+            margin-top: 0.3rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+        }
+
+        .idcard-stamp {
+            position: absolute;
+            right: 14px;
+            top: 10px;
+            width: 86px;
+            height: 86px;
+            border-radius: 999px;
+            background: #ff8bd6;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0 0 #000;
+            display: grid;
+            place-items: center;
+            transform: rotate(8deg);
+            will-change: transform;
+            animation: stamp-breathe 2.6s ease-in-out infinite;
+        }
+
+        .idcard-stamp .inner {
+            width: 54px;
+            height: 54px;
+            border-radius: 999px;
+            background: #ffd9f0;
+            border: 3px solid #000;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 0.8rem;
+            line-height: 1.05;
+            text-align: center;
+        }
+
+        .idcard-body {
+            padding: 1rem 1.15rem 1.15rem;
+            display: grid;
+            grid-template-columns: 0.95fr 1.25fr;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        .id-left {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .avatar-box {
+            border: 3px solid #000;
+            border-radius: 14px;
+            background: #ffe9d6;
+            aspect-ratio: 1 / 1;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            box-shadow: 4px 4px 0 0 #000;
+        }
+
+        .avatar {
+            width: 78%;
+            height: 78%;
+            border-radius: 999px;
+            background: radial-gradient(circle at 35% 30%, #fff 0 30%, #ffd1dc 31% 100%);
+            border: 3px solid #000;
+            position: relative;
+        }
+
+        .avatar:before {
+            content: "";
+            position: absolute;
+            inset: 18% 18% 46% 18%;
+            border-radius: 999px;
+            background: #000;
+            opacity: 0.08;
+        }
+
+        .pill-row {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.25rem 0.6rem;
+            border: 3px solid #000;
+            border-radius: 999px;
+            background: #b5deff;
+            font-weight: 900;
+            font-size: 0.95rem;
+            line-height: 1;
+        }
+
+        .pill.pink {
+            background: #ffb5e8;
+        }
+
+        .id-right {
+            display: grid;
+            gap: 0.7rem;
+            padding-top: 0.15rem;
+        }
+
+        .field {
+            border: 3px solid #000;
+            border-radius: 14px;
+            padding: 0.65rem 0.75rem;
+            box-shadow: 4px 4px 0 0 #000;
+            background: #f7f7f7;
+        }
+
+        .field.yellow {
+            background: #fff2a8;
+        }
+
+        .field.blue {
+            background: #cfe2ff;
+        }
+
+        .field.purple {
+            background: #dacbff;
+        }
+
+        .field .k {
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .field .v {
+            margin-top: 0.25rem;
+            font-size: 1.1rem;
+            font-weight: 900;
+            line-height: 1.15;
+        }
+
+        .id-bottom {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0.9rem;
+            align-items: end;
+            margin-top: 0.15rem;
+        }
+
+        .idno {
+            font-weight: 900;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+            margin: 0;
+            color: #000;
+        }
+
+        .barcode {
+            margin-top: 0.45rem;
+            height: 70px;
+            border: 3px solid #000;
+            border-radius: 14px;
+            background:
+                repeating-linear-gradient(90deg,
+                    #000 0 3px,
+                    transparent 3px 8px,
+                    #000 8px 9px,
+                    transparent 9px 14px);
+            box-shadow: 4px 4px 0 0 #000;
+        }
+
+        .official {
+            width: 100px;
+            height: 100px;
+            border-radius: 999px;
+            border: 3px solid #000;
+            background: #43d37d;
+            box-shadow: 4px 4px 0 0 #000;
+            display: grid;
+            place-items: center;
+            transform: rotate(-10deg);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: background 300ms, transform 200ms, box-shadow 200ms;
+            will-change: transform;
+            animation: micro-wiggle 1.6s ease both;
+            animation-delay: 0.35s;
+        }
+
+        .official:hover {
+            background: #000;
+            transform: rotate(-10deg) scale(1.05);
+            box-shadow: 6px 6px 0 0 #43d37d;
+        }
+
+        .official:hover .official__text span {
+            color: #43d37d;
+        }
+
+        .official:hover .official__icon {
+            color: #fff;
+        }
+
+        .official:active {
+            transform: rotate(-10deg) scale(0.95);
+        }
+
+        .official__text {
+            position: absolute;
+            inset: 0;
+            animation: official-text-rotation 8s linear infinite;
+        }
+
+        .official__text span {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 1em;
+            margin-left: -0.5em;
+            margin-top: -0.5em;
+            transform: rotate(calc(30deg * var(--index))) translateY(-36px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.65rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        @keyframes official-text-rotation {
+            to {
+                rotate: 360deg;
+            }
+        }
+
+        .official__inner {
+            position: relative;
+            z-index: 1;
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            background: #212121;
+            border: 2px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .official__icon {
+            font-weight: 900;
+            font-size: 0.65rem;
+            line-height: 1;
+            color: #43d37d;
+            transition: color 300ms;
+        }
+
+        /* Wallet 模块（替换原 IDCard：来自 test2.html 的钱包效果） */
+        .welcome-wallet {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .welcome-wallet .wallet-scale {
+            transform: scale(0.95);
+            transform-origin: bottom center;
+            width: 280px;
+            /* 保证缩放后仍有合适的布局宽度 */
+            height: 230px;
+        }
+
+        .welcome-wallet .wallet {
+            position: relative;
+            width: 280px;
+            height: 230px;
+            cursor: pointer;
+            perspective: 1000px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            transition: transform 0.4s ease;
+        }
+
+        .welcome-wallet .wallet::after {
+            content: "Hover to see Balance";
+            position: absolute;
+            bottom: -30px;
+            font-style: italic;
+            color: #003087;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        @keyframes slideIntoPocket {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .welcome-wallet .wallet-back {
+            position: absolute;
+            bottom: 0;
+            width: 280px;
+            height: 200px;
+            background: #1e341e;
+            border-radius: 22px 22px 60px 60px;
+            z-index: 5;
+            box-shadow:
+                inset 0 25px 35px rgba(0, 0, 0, 0.4),
+                inset 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .welcome-wallet .card {
+            position: absolute;
+            width: 260px;
+            height: 140px;
+            left: 10px;
+            border-radius: 16px;
+            padding: 18px;
+            color: white;
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.3),
+                0 -4px 15px rgba(0, 0, 0, 0.1);
+            transition:
+                transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                z-index 0s;
+            animation: slideIntoPocket 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+        }
+
+        .welcome-wallet .card-inner {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .welcome-wallet .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .welcome-wallet .chip {
+            width: 32px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .welcome-wallet .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .welcome-wallet .label {
+            font-size: 8px;
+            opacity: 0.7;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        .welcome-wallet .value {
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .welcome-wallet .card-number-wrapper {
+            text-align: right;
+        }
+
+        .welcome-wallet .hidden-stars {
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .welcome-wallet .card-number {
+            display: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            font-family: monospace;
+        }
+
+        /* 动态卡片（JS 生成）：用 CSS 变量控制位置/颜色/层级/hover 弹出 */
+        .welcome-wallet .card.dynamic {
+            background: var(--bg, #635bff);
+            bottom: var(--bottom, 55px);
+            z-index: var(--z, 15);
+            animation-delay: var(--delay, 0.15s);
+        }
+
+        .welcome-wallet .wallet:hover .card.dynamic {
+            transform: translateY(var(--lift, -55px)) rotate(var(--rotate, 0deg));
+        }
+
+        /* card variants */
+        .welcome-wallet .stripe {
+            background: #635bff;
+            bottom: 90px;
+            z-index: 10;
+            animation-delay: 0.1s;
+        }
+
+        .welcome-wallet .wise {
+            background: #9bd86a;
+            bottom: 65px;
+            z-index: 20;
+            animation-delay: 0.2s;
+        }
+
+        .welcome-wallet .paypal {
+            background: #ffffff;
+            color: #003087;
+            bottom: 40px;
+            z-index: 30;
+            animation-delay: 0.3s;
+        }
+
+        .welcome-wallet .paypal .chip {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .welcome-wallet .paypal .label {
+            color: #8c979d;
+        }
+
+        /* Pocket */
+        .welcome-wallet .pocket {
+            position: absolute;
+            bottom: 0;
+            width: 280px;
+            height: 160px;
+            z-index: 40;
+            filter: drop-shadow(0 15px 25px rgba(20, 40, 20, 0.4));
+        }
+
+        .welcome-wallet .pocket-content {
+            position: absolute;
+            top: 45px;
+            width: 100%;
+            text-align: center;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .welcome-wallet .balance-stars {
+            color: #839e7b;
+            font-size: 24px;
+            letter-spacing: 4px;
+            transition: 0.3s;
+        }
+
+        .welcome-wallet .balance-real {
+            color: #a7c59e;
+            font-size: 22px;
+            font-weight: 600;
+            opacity: 0;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, 10px);
+            transition: 0.3s;
+        }
+
+        /* eye Logic */
+        .welcome-wallet .eye-icon-wrapper {
+            margin-top: 8px;
+            height: 20px;
+            width: 20px;
+            position: relative;
+            opacity: 0.3;
+            transition: 0.3s;
+        }
+
+        .welcome-wallet .eye-icon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            stroke: #3be60b;
+            transition: 0.3s;
+        }
+
+        /* hover effects on wallet/cards */
+        .welcome-wallet .wallet:hover {
+            transform: translateY(-5px);
+        }
+
+        .welcome-wallet .wallet:hover .eye-icon-wrapper {
+            opacity: 1;
+        }
+
+        .welcome-wallet .wallet:hover .card {
+            z-index: 60;
+        }
+
+        .welcome-wallet .wallet:hover .stripe {
+            transform: translateY(-105px) rotate(-3deg);
+        }
+
+        .welcome-wallet .wallet:hover .wise {
+            transform: translateY(-78px) rotate(2deg);
+        }
+
+        .welcome-wallet .wallet:hover .paypal {
+            transform: translateY(-48px);
+        }
+
+        .welcome-wallet .card:hover {
+            z-index: 100 !important;
+            transition-delay: 0s !important;
+        }
+
+        .welcome-wallet .wallet:hover .stripe:hover {
+            transform: translateY(-118px) scale(1.05) rotate(0);
+        }
+
+        .welcome-wallet .wallet:hover .wise:hover {
+            transform: translateY(-96px) scale(1.05) rotate(0);
+        }
+
+        .welcome-wallet .wallet:hover .paypal:hover {
+            transform: translateY(-78px) scale(1.05) rotate(0);
+        }
+
+        .welcome-wallet .card:hover .hidden-stars {
+            display: none;
+        }
+
+        .welcome-wallet .card:hover .card-number {
+            display: block;
+        }
+
+        .welcome-wallet .wallet:hover .balance-stars {
+            opacity: 0;
+        }
+
+        .welcome-wallet .wallet:hover .balance-real {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .welcome-wallet .wallet:hover .eye-slash {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        .welcome-wallet .wallet:hover .eye-open {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 900px) {
+            .welcome-wallet .wallet-scale {
+                transform: scale(0.88);
+            }
+
+            .welcome-wallet .wallet::after {
+                display: none;
+            }
+        }
+
+        /* 方块切换模块（替换钱包） */
+        @keyframes square-hover-alert {
+
+            0%,
+            100% {
+                box-shadow: 3px 3px 0 0 #000;
+            }
+
+            50% {
+                box-shadow: 0 0 0 4px #000, 0 0 0 8px rgba(255, 214, 10, 0.7);
+            }
+        }
+
+        @keyframes square-content-alert {
+
+            0%,
+            100% {
+                transform: rotate(-45deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(-45deg) scale(1.2);
+            }
+        }
+
+        .welcome-squares {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 290px;
+        }
+
+        .square-switch {
+            --square-size: 42px;
+            --square-gap: 8px;
+            --square-step: calc(var(--square-size) + var(--square-gap));
+            position: relative;
+            width: calc(var(--square-step) * 3 + var(--square-size));
+            height: calc(var(--square-step) * 3 + var(--square-size));
+            transform: rotate(45deg);
+        }
+
+        .square-item {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: var(--square-size);
+            height: var(--square-size);
+            border: 2px solid #000;
+            border-radius: 8px;
+            background: var(--square-bg, #fff);
+            box-shadow: 3px 3px 0 0 #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transform: translate(0, 0);
+            transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
+        }
+
+        .square-item:nth-child(1) {
+            background: #b5deff;
+        }
+
+        .square-item:nth-child(2) {
+            background: #ffb5e8;
+        }
+
+        .square-item:nth-child(3) {
+            background: #fff5b5;
+        }
+
+        .square-item:nth-child(4) {
+            background: #b5ffce;
+        }
+
+        .square-item:nth-child(5) {
+            background: #dacbff;
+        }
+
+        .square-item:nth-child(6) {
+            background: #ffd9f0;
+        }
+
+        .square-item:nth-child(7) {
+            background: #cfe2ff;
+        }
+
+        .square-item:nth-child(8) {
+            background: #ffe9d6;
+        }
+
+        .square-item:nth-child(9) {
+            background: #e3ffd8;
+        }
+
+        .square-item:nth-child(10) {
+            background: #ffd6f8;
+        }
+
+        .square-item:nth-child(11) {
+            background: #d6eeff;
+        }
+
+        .square-item:nth-child(12) {
+            background: #fff1c8;
+        }
+
+        .square-item:nth-child(13) {
+            background: #d9d1ff;
+        }
+
+        .square-item:nth-child(14) {
+            background: #ffd8e3;
+        }
+
+        .square-item:nth-child(15) {
+            background: #daf9ff;
+        }
+
+        .square-item:nth-child(16) {
+            background: #eaffd5;
+        }
+
+        .square-content {
+            transform: rotate(-45deg);
+            font-size: 1.25rem;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .square-content img {
+            width: 28px;
+            height: 28px;
+            object-fit: cover;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .square-switch .square-item:hover {
+            z-index: 20;
+            box-shadow: 0 0 0 4px #000, 0 0 0 8px rgba(255, 214, 10, 0.7);
+        }
+
+        .square-switch .square-item:hover .square-content {
+            animation: square-content-alert 0.75s ease-in-out infinite;
+        }
+
+        @media (max-width: 900px) {
+            .square-switch {
+                transform: rotate(45deg) scale(0.9);
+            }
+
+            .welcome-squares {
+                min-height: 250px;
+            }
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 3rem;
+            margin-top: 6rem;
+        }
+
+        .section-head .section-link {
+            margin-bottom: 0;
+            font-size: 1rem;
+            color: #666;
+            text-decoration: none;
+        }
+
+        .section-head .section-link:hover {
+            text-decoration: underline;
+        }
+
+        .articles-title-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .articles-title-wrap {
+            will-change: transform;
+            transition: transform 0.15s ease;
+        }
+
+        .articles-title-wrap:hover {
+            transform: translateY(-1px);
+        }
+
+        .articles-title-wrap .title-box {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            background: #fff;
+            border: 2px solid #000;
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+            font-size: 3rem;
+            font-weight: 900;
+            color: #000;
+            margin: 0;
+        }
+
+        .articles-title-wrap .title-accent {
+            position: absolute;
+            left: 6px;
+            top: 6px;
+            right: -6px;
+            bottom: -6px;
+            background: #ffb5e8;
+            border-radius: 8px;
+            z-index: 0;
+        }
+
+        /* 胶囊效果 */
+        .capsule-container {
+            position: relative;
+            width: clamp(320px, 42vw, 460px);
+            height: 96px;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-left: auto;
+            overflow: visible;
+        }
+
+        .capsule {
+            position: absolute;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #000;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: center center;
+            user-select: none;
+            white-space: nowrap;
+            border: 2px solid #000;
+        }
+
+        .capsule-container:not(:hover) .capsule {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .capsule-container:not(:hover) .capsule:nth-child(1) {
+            z-index: 5;
+            background: #ffffff;
+        }
+
+        .capsule-container:not(:hover) .capsule:nth-child(2) {
+            z-index: 4;
+            background: #ffe066;
+            transform: translate(-50%, -50%) rotate(-5deg) scale(0.95);
+        }
+
+        .capsule-container:not(:hover) .capsule:nth-child(3) {
+            z-index: 3;
+            background: #c8b8ff;
+            transform: translate(-50%, -50%) rotate(5deg) scale(0.9);
+        }
+
+        .capsule-container:not(:hover) .capsule:nth-child(4) {
+            z-index: 2;
+            background: #a8e6cf;
+            transform: translate(-50%, -50%) rotate(-3deg) scale(0.85);
+        }
+
+        .capsule-container:hover .capsule:nth-child(1) {
+            top: 50%;
+            left: 14%;
+            transform: translate(-50%, -50%) rotate(-5deg);
+            z-index: 5;
+            background: #ffffff;
+        }
+
+        .capsule-container:hover .capsule:nth-child(2) {
+            top: 50%;
+            left: 38%;
+            transform: translate(-50%, -50%) rotate(-3deg);
+            z-index: 4;
+            background: #ffe066;
+        }
+
+        .capsule-container:hover .capsule:nth-child(3) {
+            top: 50%;
+            left: 62%;
+            transform: translate(-50%, -50%) rotate(3deg);
+            z-index: 3;
+            background: #c8b8ff;
+        }
+
+        .capsule-container:hover .capsule:nth-child(4) {
+            top: 50%;
+            left: 86%;
+            transform: translate(-50%, -50%) rotate(-2deg);
+            z-index: 2;
+            background: #a8e6cf;
+        }
+
+        .decoration {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transition-delay: 0.2s;
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .capsule-container:hover .decoration {
+            opacity: 1;
+        }
+
+        .decoration-party {
+            top: 5%;
+            left: 14%;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        .capsule-container:hover .decoration-party {
+            transform: translate(-50%, -50%) scale(1);
+            animation: bounce-party 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce-party {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -80%) scale(1.1);
+            }
+        }
+
+        .decoration-plane {
+            top: 95%;
+            left: 38%;
+            transform: translate(-50%, -50%) rotate(-45deg) scale(0);
+        }
+
+        .capsule-container:hover .decoration-plane {
+            transform: translate(-50%, -50%) rotate(-45deg) scale(1);
+            animation: fly-plane 3s ease-in-out infinite;
+        }
+
+        @keyframes fly-plane {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) rotate(-45deg) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -20%) rotate(-40deg) scale(1.1);
+            }
+        }
+
+        .decoration-ticket {
+            top: 5%;
+            left: 62%;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        .capsule-container:hover .decoration-ticket {
+            transform: translate(-50%, -50%) scale(1);
+            animation: float-ticket 2.5s ease-in-out infinite;
+        }
+
+        @keyframes float-ticket {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(-15deg);
+            }
+
+            50% {
+                transform: translate(-50%, -80%) scale(1.05) rotate(-10deg);
+            }
+        }
+
+        .decoration-bento {
+            top: 95%;
+            left: 86%;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        .capsule-container:hover .decoration-bento {
+            transform: translate(-50%, -50%) scale(1);
+            animation: float-bento 2.5s ease-in-out infinite;
+        }
+
+        @keyframes float-bento {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(-10deg);
+            }
+
+            50% {
+                transform: translate(-50%, -20%) scale(1.05) rotate(-5deg);
+            }
+        }
+
+        .hint {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            color: #666;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+        }
+
+        .capsule-container:hover .hint {
+            opacity: 0;
+        }
+
+        .photo-intro {
+            margin: 0 0 2.5rem;
+            font-size: 1.35rem;
+            color: #000;
+            line-height: 1.75;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.75rem;
+            margin-bottom: 3rem;
+        }
+
+        .photo-card {
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 6px 6px 0 0 #000;
+            transition: transform 0.15s, box-shadow 0.15s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .photo-card:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0 0 #000;
+        }
+
+        .photo-card:nth-child(3n+1) {
+            border-color: #4a90e2;
+            box-shadow: 6px 6px 0 0 #4a90e2;
+        }
+
+        .photo-card:nth-child(3n+2) {
+            border-color: #ff69b4;
+            box-shadow: 6px 6px 0 0 #ff69b4;
+        }
+
+        .photo-card:nth-child(3n+3) {
+            border-color: #43d37d;
+            box-shadow: 6px 6px 0 0 #43d37d;
+        }
+
+        .photo-card:nth-child(3n+1):hover {
+            box-shadow: 4px 4px 0 0 #4a90e2;
+        }
+
+        .photo-card:nth-child(3n+2):hover {
+            box-shadow: 4px 4px 0 0 #ff69b4;
+        }
+
+        .photo-card:nth-child(3n+3):hover {
+            box-shadow: 4px 4px 0 0 #43d37d;
+        }
+
+        .photo-img-wrap {
+            aspect-ratio: 4/3;
+            background: #e8e8e8;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover .photo-img-wrap img {
+            transform: scale(1.05);
+        }
+
+        .photo-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #ffb5e8;
+            color: #000;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 0.3rem 0.65rem;
+            border-radius: 6px;
+            border: 2px solid #000;
+            z-index: 1;
+        }
+
+        .photo-body {
+            padding: 1.4rem 1.4rem 1.6rem;
+            background: #fff;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .photo-date {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .photo-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 0 0.5rem;
+            color: #000;
+            line-height: 1.4;
+        }
+
+        .photo-desc {
+            font-size: 1.2rem;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            flex: 1;
+        }
+
+        .friends-outer {
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+            margin-top: 3rem;
+            background-color: #f5f5f5;
+            background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+            background-size: 20px 20px;
+            border-top: 2px solid #000;
+            border-bottom: 2px solid #000;
+            padding: 24px 0;
+            overflow: hidden;
+        }
+
+        .friend-marquee-track {
+            display: flex;
+            gap: 32px;
+            width: max-content;
+            animation: marquee-scroll 40s linear infinite;
+            padding-left: 32px;
+        }
+
+        .friends-outer:hover .friend-marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee-scroll {
+            0% {
+                transform: translate(0);
+            }
+
+            100% {
+                transform: translate(-50%);
+            }
+        }
+
+        .friend-card {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            border: 2px solid #000;
+            box-shadow: 3px 3px 0 0 #000;
+            border-radius: 4px;
+            text-decoration: none;
+            background-color: #fff;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            flex-shrink: 0;
+            min-width: 140px;
+            cursor: pointer;
+            color: #000;
+        }
+
+        .friend-card.bg-color-1 {
+            background-color: #ffb5e8;
+        }
+
+        .friend-card.bg-color-2 {
+            background-color: #b5deff;
+        }
+
+        .friend-card.bg-color-3 {
+            background-color: #fff5b5;
+        }
+
+        .friend-card.bg-color-4 {
+            background-color: #b5ffce;
+        }
+
+        .friend-card:hover {
+            box-shadow: 0 0 0 #000;
+            transform: translate(3px, 3px);
+        }
+
+        .friend-card.friend-title-card {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 8px 20px;
+            min-width: auto;
+        }
+
+        .friend-title-card .friend-name {
+            color: #000;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+            text-underline-offset: 4px;
+        }
+
+        .friend-title-card:hover {
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: none;
+        }
+
+        .friend-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid #000;
+            margin-right: 12px;
+            object-fit: cover;
+            background-color: #eee;
+            flex-shrink: 0;
+        }
+
+        .friend-name {
+            font-weight: 700;
+            font-size: 1.15rem;
+            white-space: nowrap;
+        }
+
+        .site-footer {
+            background: #000;
+            color: #fff;
+            padding: 3rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.75rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .footer-cta .big {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0 0 0.25rem;
+        }
+
+        .footer-cta .small {
+            margin: 0;
+            opacity: 0.85;
+        }
+
+        .footer-col h4 {
+            margin: 0 0 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 0.55rem;
+        }
+
+        .footer-col a {
+            color: #fff;
+            text-decoration: none;
+            opacity: 0.9;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #333;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-social a:hover {
+            background: #555;
+        }
+
+        @media (max-width: 900px) {
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                gap: 2rem;
+                padding: 0.5rem 1.25rem;
+            }
+
+            .section-head {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .welcome {
+                grid-template-columns: 1fr;
+            }
+
+            .capsule-container {
+                width: min(100%, 420px);
+                height: 90px;
+                margin-left: 0;
+            }
+
+            .capsule {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 3rem;
+            }
+
+            .articles-title-wrap .title-box {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div id="site-nav" data-active="articles"></div>
+        <script src="js/site-nav.js" defer></script>
+
+        <main>
+            <h1 class="page-title">岁岁爱吃饭</h1>
+
+            <section>
+                <div class="welcome">
+                    <div class="welcome-left">
+                        <p class="welcome-kicker">Welcome to</p>
+                        <p class="welcome-title-blue"><span>我们的世界！</span></p>
+                        <div class="welcome-body">
+                            <p>我出生于 2000 年 5
+                                月，在浙江的一个小村镇长大。家庭环境比较自由，家人都不会对我的选择做过多干涉。这导致我在肆意生长的过程中，拥有了很多复杂的成分。Anyway，欢迎来到西门的世界！</p>
+                            <p>我是一只 <span class="tag-chip">高精力死宅</span> 对出去游山玩水无感，但精力异常旺盛，脑子里 idea
+                                疯狂溢出。现实中轻微社恐，但在网络上结交了一群素未谋面的电子好友！</p>
+                            <p>目前在一家 995 的 toB 软件公司做产品经理，同时也是一名 B 站小 up 主；还佛系经营了一家女生情趣用品小店（尽管我观念还是比较传统，咳咳）。</p>
+                        </div>
+                    </div>
+
+                    <aside class="welcome-squares" aria-label="方块切换">
+                        <div class="square-switch"></div>
+                    </aside>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-head">
+                    <div class="articles-title-wrap">
+                        <span class="title-accent" aria-hidden="true"></span>
+                        <h2 class="title-box">生活碎片</h2>
+                    </div>
+
+                    <!-- 胶囊效果 -->
+                    <div class="capsule-container">
+                        <div class="capsule">Hey.</div>
+                        <div class="capsule">Let's</div>
+                        <div class="capsule">get</div>
+                        <div class="capsule">started!</div>
+
+                        <div class="decoration decoration-party">🥳</div>
+                        <div class="decoration decoration-plane">✈️</div>
+                        <div class="decoration decoration-ticket">📸</div>
+                        <div class="decoration decoration-bento">🍱</div>
+                    </div>
+                </div>
+
+                <p class="photo-intro">
+                    这里记录着我生活中的点点滴滴，从日常琐事到特别时刻。<br />
+                    每一张照片都是一个故事，一段回忆。
+                </p>
+
+                <div class="photo-grid">
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">📸 日常</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23ffe9d6' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%23ffb5e8' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="日常照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-04-15</div>
+                            <h3 class="photo-title">午后的咖啡时光</h3>
+                            <p class="photo-desc">在街角的小咖啡馆，享受片刻宁静。</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">🌸 旅行</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23b5deff' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%234a90e2' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="旅行照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-04-10</div>
+                            <h3 class="photo-title">周末郊游</h3>
+                            <p class="photo-desc">和朋友们一起去郊外踏青，呼吸新鲜空气。</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">🍜 美食</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23fff5b5' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%23ffd93d' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="美食照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-04-05</div>
+                            <h3 class="photo-title">探店新发现</h3>
+                            <p class="photo-desc">发现了一家超棒的拉面店，汤头浓郁！</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">💻 工作</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23dacbff' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%239b7dff' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="工作照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-03-28</div>
+                            <h3 class="photo-title">深夜 coding</h3>
+                            <p class="photo-desc">又是一个 vibe coding 的夜晚，灵感爆棚。</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">🎮 娱乐</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23b5ffce' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%2343d37d' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="娱乐照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-03-20</div>
+                            <h3 class="photo-title">游戏之夜</h3>
+                            <p class="photo-desc">和电子好友们一起开黑，快乐加倍。</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">📚 阅读</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23ffd9f0' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%23ff8bd6' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="阅读照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-03-15</div>
+                            <h3 class="photo-title">读书角</h3>
+                            <p class="photo-desc">最近在读《纳瓦尔宝典》，收获满满。</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">🌅 风景</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffecd2'/%3E%3Cstop offset='100%25' style='stop-color:%23fcb69f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='400' height='300'/%3E%3C/svg%3E"
+                                alt="风景照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-03-08</div>
+                            <h3 class="photo-title">日落时分</h3>
+                            <p class="photo-desc">下班路上偶遇绝美晚霞，随手拍下。</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">🐱 萌宠</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23e8f5e9' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%2381c784' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="萌宠照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-03-01</div>
+                            <h3 class="photo-title">小区里的猫</h3>
+                            <p class="photo-desc">遇到一只超可爱的橘猫，主动求摸摸。</p>
+                        </div>
+                    </article>
+
+                    <article class="photo-card">
+                        <div class="photo-img-wrap">
+                            <span class="photo-tag">🎨 创作</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23fce4ec' width='400' height='300'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%23f06292' opacity='0.6'/%3E%3C/svg%3E"
+                                alt="创作照片" />
+                        </div>
+                        <div class="photo-body">
+                            <div class="photo-date">2026-02-20</div>
+                            <h3 class="photo-title">个人网站上线</h3>
+                            <p class="photo-desc">用 AI 编程完成了我的第一个个人网站！</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <div class="friends-outer" id="friends">
+            <div class="friend-marquee-track" aria-hidden="true">
+            <a href="#friends" class="friend-card friend-title-card">
+              <span class="friend-name">设计资源</span>
+            </a>
+            <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+              <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Uiverse</span>
+            </a>
+            <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+              <img src="https://www.google.com/s2/favicons?domain=lucide.dev&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Lucide</span>
+            </a>
+            <a href="https://heroicons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+              <img src="https://www.google.com/s2/favicons?domain=heroicons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Heroicons</span>
+            </a>
+            <a href="https://phosphoricons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+              <img src="https://www.google.com/s2/favicons?domain=phosphoricons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Phosphor</span>
+            </a>
+            <a href="https://iconoir.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+              <img src="https://www.google.com/s2/favicons?domain=iconoir.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Iconoir</span>
+            </a>
+            <a href="https://www.svgrepo.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+              <img src="https://www.google.com/s2/favicons?domain=www.svgrepo.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">SVG Repo</span>
+            </a>
+            <a href="https://undraw.co/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+              <img src="https://www.google.com/s2/favicons?domain=undraw.co&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">unDraw</span>
+            </a>
+            <a href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+              <img src="https://www.google.com/s2/favicons?domain=tabler.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Tabler Icons</span>
+            </a>
+            <!-- 第二组用于无缝滚动 -->
+            <a href="#friends" class="friend-card friend-title-card">
+              <span class="friend-name">设计资源</span>
+            </a>
+            <a href="https://uiverse.io/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+              <img src="https://www.google.com/s2/favicons?domain=uiverse.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Uiverse</span>
+            </a>
+            <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+              <img src="https://www.google.com/s2/favicons?domain=lucide.dev&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Lucide</span>
+            </a>
+            <a href="https://heroicons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+              <img src="https://www.google.com/s2/favicons?domain=heroicons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Heroicons</span>
+            </a>
+            <a href="https://phosphoricons.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+              <img src="https://www.google.com/s2/favicons?domain=phosphoricons.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Phosphor</span>
+            </a>
+            <a href="https://iconoir.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-1">
+              <img src="https://www.google.com/s2/favicons?domain=iconoir.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Iconoir</span>
+            </a>
+            <a href="https://www.svgrepo.com/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-2">
+              <img src="https://www.google.com/s2/favicons?domain=www.svgrepo.com&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">SVG Repo</span>
+            </a>
+            <a href="https://undraw.co/" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-3">
+              <img src="https://www.google.com/s2/favicons?domain=undraw.co&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">unDraw</span>
+            </a>
+            <a href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer" class="friend-card bg-color-4">
+              <img src="https://www.google.com/s2/favicons?domain=tabler.io&sz=64" alt="" class="friend-avatar" width="32" height="32" />
+              <span class="friend-name">Tabler Icons</span>
+            </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-cta">
+                <p class="big">Let's build something extraordinary together.</p>
+                <p class="small">一起做个与众不同的大人</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="articles.html">Articles</a></li>
+                    <li><a href="index.html#videos">Videos</a></li>
+                    <li><a href="index.html#creations">Products</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                        </svg></a>
+                    <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+                            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+                        </svg></a>
+                    <a href="#" aria-label="Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                        </svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/title-visibility.js"></script>
+    <script>
+        (function () {
+            const switchBox = document.querySelector('.square-switch');
+            if (!switchBox) return;
+
+            const DEFAULT_COLORS = [
+                '#b5deff', '#ffb5e8', '#fff5b5', '#b5ffce',
+                '#dacbff', '#ffd9f0', '#cfe2ff', '#ffe9d6',
+                '#e3ffd8', '#ffd6f8', '#d6eeff', '#fff1c8',
+                '#d9d1ff', '#ffd8e3', '#daf9ff', '#eaffd5'
+            ];
+
+            const DEFAULT_ITEMS = [
+                '🥳',
+                { type: 'image', alt: '旅行', src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234a90e2'/%3E%3Cpath d='M12 40l14-14 8 8 18-18' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" },
+                '🍜', '🐱', '✈️',
+                { type: 'image', alt: '相机', src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect x='6' y='16' width='52' height='36' rx='8' fill='%23222'/%3E%3Ccircle cx='32' cy='34' r='11' fill='%23fff'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23000'/%3E%3Crect x='14' y='12' width='10' height='6' rx='2' fill='%23999'/%3E%3C/svg%3E" },
+                '🎮', '🌸',
+                { type: 'image', alt: '星星', src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232a2f4f'/%3E%3Cpath d='M32 10l5.8 11.8L51 23.7l-9.5 9.2 2.2 13-11.7-6.2-11.7 6.2 2.2-13L13 23.7l13.2-1.9z' fill='%23ffd93d'/%3E%3C/svg%3E" },
+                '🎧', '☕',
+                { type: 'image', alt: '书本', src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f5f1e8'/%3E%3Cpath d='M14 18h18c4 0 6 2 6 6v24H20c-4 0-6-2-6-6z' fill='%234a90e2'/%3E%3Cpath d='M50 18H32c-4 0-6 2-6 6v24h18c4 0 6-2 6-6z' fill='%23ff8bd6'/%3E%3C/svg%3E" },
+                '🍰', '🚴',
+                { type: 'image', alt: '日落', src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23ffe2c7'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23ff9f43'/%3E%3Cpath d='M8 42h48' stroke='%23f97316' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" },
+                '🧩',
+                '🎯', '🪴',
+                { type: 'image', alt: '音符', src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23263238'/%3E%3Cpath d='M26 14v24.5a6.5 6.5 0 1 1-3-5.5V20l20-4v18.5a6.5 6.5 0 1 1-3-5.5V14z' fill='%23a5ff6e'/%3E%3C/svg%3E" },
+                '🛫', '📚', '🎨', '🌙', '✨',
+                { type: 'image', alt: '云朵', src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23e3f2ff'/%3E%3Cpath d='M18 40h28a8 8 0 0 0 0-16 12 12 0 0 0-23-2A9 9 0 0 0 18 40z' fill='%23ffffff'/%3E%3C/svg%3E" },
+                '🛫', '📚', '🎨', '🌙', '✨', '🛫', '📚', '🎨', '🌙', '✨', '🚝'
+            ];
+
+            function createSnakePath(cols, rows) {
+                const result = [];
+                for (let row = 0; row < rows; row += 1) {
+                    if (row % 2 === 0) {
+                        for (let col = 0; col < cols; col += 1) result.push({ col, row });
+                    } else {
+                        for (let col = cols - 1; col >= 0; col -= 1) result.push({ col, row });
+                    }
+                }
+                return result;
+            }
+
+            function createSquareElement(content, bgColor) {
+                const square = document.createElement('div');
+                square.className = 'square-item';
+                square.style.setProperty('--square-bg', bgColor);
+
+                const inner = document.createElement('span');
+                inner.className = 'square-content';
+
+                if (typeof content === 'object' && content && content.type === 'image') {
+                    const img = document.createElement('img');
+                    img.src = content.src;
+                    img.alt = content.alt || '';
+                    inner.appendChild(img);
+                } else {
+                    inner.textContent = typeof content === 'string' ? content : '✨';
+                }
+
+                square.appendChild(inner);
+                return square;
+            }
+
+            function initSquareSwitch(config) {
+                const rootStyle = getComputedStyle(switchBox);
+                const stepValue = parseFloat(rootStyle.getPropertyValue('--square-step'));
+                const sizeValue = parseFloat(rootStyle.getPropertyValue('--square-size'));
+                const step = Number.isFinite(stepValue) ? stepValue : 50;
+                const size = Number.isFinite(sizeValue) ? sizeValue : 42;
+
+                const cfg = Object.assign({
+                    count: 16,
+                    tickMs: 1000,
+                    path: createSnakePath(4, 4),
+                    items: DEFAULT_ITEMS,
+                    colors: DEFAULT_COLORS
+                }, config || {});
+
+                /**
+                 * 一维 path：整条点列轮播（相邻索引沿路径可走，含首尾相接若你数据如此）。
+                 * 二维 path：每个子数组是一条独立环，动画只在各自环上走，不会在子环之间沿拼接顺序跳跃。
+                 */
+                function parsePathForSwitch(pathInput) {
+                    if (!Array.isArray(pathInput) || pathInput.length === 0) return null;
+                    const first = pathInput[0];
+                    if (Array.isArray(first)) {
+                        const rings = pathInput
+                            .map((g) => (Array.isArray(g)
+                                ? g.filter((p) => p && Number.isFinite(p.col) && Number.isFinite(p.row))
+                                : []))
+                            .filter((g) => g.length > 0);
+                        if (rings.length === 0) return null;
+                        return { kind: "rings", rings };
+                    }
+                    const points = pathInput.filter((p) => p && Number.isFinite(p.col) && Number.isFinite(p.row));
+                    if (points.length === 0) return null;
+                    return { kind: "single", points };
+                }
+
+                const pathConf = parsePathForSwitch(cfg.path);
+                if (!pathConf) return;
+                const count = Math.max(1, cfg.count);
+
+                /** 多环时：每个环的每个顶点各对应一个「槽位」，任意时刻一格一个标，才能盖满整条环；否则会少 (环长 − 该环上的方块数) 个空位。 */
+                let ringSlots = null;
+                if (pathConf.kind === "rings") {
+                    ringSlots = [];
+                    pathConf.rings.forEach((ring, ri) => {
+                        for (let j = 0; j < ring.length; j += 1) {
+                            ringSlots.push({ ri, j });
+                        }
+                    });
+                }
+                const ringSlotCount = ringSlots ? ringSlots.length : 0;
+
+                switchBox.innerHTML = '';
+                const squares = [];
+                for (let i = 0; i < count; i += 1) {
+                    const content = cfg.items[i % cfg.items.length];
+                    const color = cfg.colors[i % cfg.colors.length];
+                    const square = createSquareElement(content, color);
+                    squares.push(square);
+                    switchBox.appendChild(square);
+                }
+
+                const allPoints = pathConf.kind === "single"
+                    ? pathConf.points
+                    : pathConf.rings.flat();
+                const maxCol = allPoints.reduce((m, p) => Math.max(m, p.col), 0);
+                const maxRow = allPoints.reduce((m, p) => Math.max(m, p.row), 0);
+                switchBox.style.width = `${maxCol * step + size}px`;
+                switchBox.style.height = `${maxRow * step + size}px`;
+
+                let tick = 0;
+                let paused = false;
+                let timer = null;
+
+                function render() {
+                    if (pathConf.kind === "single") {
+                        const pts = pathConf.points;
+                        const total = pts.length;
+                        squares.forEach((square, index) => {
+                            const pos = pts[(tick + index) % total];
+                            square.style.transform = `translate(${pos.col * step}px, ${pos.row * step}px)`;
+                        });
+                        return;
+                    }
+                    const rings = pathConf.rings;
+                    squares.forEach((square, index) => {
+                        const layer = Math.floor(index / ringSlotCount);
+                        const slot = ringSlots[index % ringSlotCount];
+                        const ring = rings[slot.ri];
+                        const pos = ring[(tick + slot.j + layer) % ring.length];
+                        square.style.transform = `translate(${pos.col * step}px, ${pos.row * step}px)`;
+                    });
+                }
+
+                function run() {
+                    if (!paused) {
+                        if (pathConf.kind === "single") {
+                            tick = (tick + 1) % pathConf.points.length;
+                        } else {
+                            tick += 1;
+                        }
+                        render();
+                    }
+                }
+
+                switchBox.onmouseenter = () => { paused = true; };
+                switchBox.onmouseleave = () => { paused = false; };
+
+                render();
+                if (timer) window.clearInterval(timer);
+                timer = window.setInterval(run, cfg.tickMs);
+            }
+
+            // 手写自定义路径（效果模仿当前 4x4 蛇形路径）
+            const customSnakeLikePath = [
+                { col: 0, row: 0 }, { col: 1, row: 0 }, { col: 2, row: 0 }, { col: 3, row: 0 },
+                { col: 3, row: 1 }, { col: 2, row: 1 }, { col: 1, row: 1 }, { col: 0, row: 1 },
+                { col: 0, row: 2 }, { col: 1, row: 2 }, { col: 2, row: 2 }, { col: 3, row: 2 },
+                { col: 3, row: 3 }, { col: 2, row: 3 }, { col: 1, row: 3 }, { col: 0, row: 3 }
+            ];
+
+            // 6×6 网格外圈一环：共 20 个点（2×(6+6)−4=20），无重复；首尾与 (0,0) 相邻闭合。内圈小环 4 个点。
+            const myLikePath = [
+                [
+                    { col: 0, row: 0 },
+                    { col: 1, row: 0 },
+                    { col: 2, row: 0 },
+                    { col: 3, row: 0 },
+                    { col: 4, row: 0 },
+                    { col: 5, row: 0 },
+                    { col: 5, row: 1 },
+                    { col: 5, row: 2 },
+                    { col: 5, row: 3 },
+                    { col: 5, row: 4 },
+                    { col: 5, row: 5 },
+                    { col: 4, row: 5 },
+                    { col: 3, row: 5 },
+                    { col: 2, row: 5 },
+                    { col: 1, row: 5 },
+                    { col: 0, row: 5 },
+                    { col: 0, row: 4 },
+                    { col: 0, row: 3 },
+                    { col: 0, row: 2 },
+                    { col: 0, row: 1 }
+                ],
+                [
+                    { col: 1, row: 1 },
+                    { col: 2, row: 1 },
+                    { col: 3, row: 1 },
+                    { col: 4, row: 1 },
+                    { col: 4, row: 2 },
+                    { col: 4, row: 3 },
+                    { col: 4, row: 4 },
+                    { col: 3, row: 4 },
+                    { col: 2, row: 4 },
+                    { col: 1, row: 4 },
+                    { col: 1, row: 3 },
+                    { col: 1, row: 2 }
+                ],
+                [
+                    { col: 3, row: 2 },
+                    { col: 2, row: 2 },
+                    { col: 2, row: 3 },
+                    { col: 3, row: 3 }
+                ]
+            ];
+            const myLikePath2 = [
+                [
+                    { col: 0, row: 0 },
+                    { col: 1, row: 0 },
+                    { col: 2, row: 0 },
+                    { col: 3, row: 0 },
+                    { col: 4, row: 0 },
+                    { col: 5, row: 0 },
+                    { col: 5, row: 1 },
+                    { col: 5, row: 2 },
+                    { col: 5, row: 3 },
+                    { col: 5, row: 4 },
+                    { col: 5, row: 5 },
+                    { col: 4, row: 5 },
+                    { col: 3, row: 5 },
+                    { col: 2, row: 5 },
+                    { col: 1, row: 5 },
+                    { col: 0, row: 5 },
+                    { col: 0, row: 4 },
+                    { col: 0, row: 3 },
+                    { col: 0, row: 2 },
+                    { col: 0, row: 1 }
+                ],
+                [
+                    { col: 4, row: 1 },
+                    { col: 3, row: 1 },
+                    { col: 2, row: 1 },
+                    { col: 1, row: 1 },
+                    { col: 1, row: 2 },
+                    { col: 1, row: 3 },
+                    { col: 1, row: 4 },
+                    { col: 2, row: 4 },
+                    { col: 3, row: 4 },
+                    { col: 4, row: 4 },
+                    { col: 4, row: 3 },
+                    { col: 4, row: 2 }
+                ],
+                [
+                    { col: 2, row: 2 },
+                    { col: 3, row: 2 },
+                    { col: 3, row: 3 },
+                    { col: 2, row: 3 }
+                ]
+            ];
+            const myLikePath3 = [
+                { col: 1, row: 0 },
+                { col: 2, row: 0 },
+                { col: 3, row: 0 },
+                { col: 4, row: 0 },
+                { col: 5, row: 0 },
+                { col: 5, row: 1 },
+                { col: 4, row: 1 },
+                { col: 3, row: 1 },
+                { col: 2, row: 1 },
+                { col: 1, row: 1 },
+                { col: 1, row: 2 },
+                { col: 2, row: 2 },
+                { col: 3, row: 2 },
+                { col: 4, row: 2 },
+                { col: 5, row: 2 },
+                { col: 5, row: 3 },
+                { col: 4, row: 3 },
+                { col: 3, row: 3 },
+                { col: 2, row: 3 },
+                { col: 1, row: 3 },
+                { col: 1, row: 4 },
+                { col: 2, row: 4 },
+                { col: 3, row: 4 },
+                { col: 4, row: 4 },
+                { col: 5, row: 4 },
+                { col: 5, row: 5 },
+                { col: 4, row: 5 },
+                { col: 3, row: 5 },
+                { col: 2, row: 5 },
+                { col: 1, row: 5 },
+                { col: 0, row: 5 },
+                { col: 0, row: 4 },
+                { col: 0, row: 3 },
+                { col: 0, row: 2 },
+                { col: 0, row: 1 },
+                { col: 0, row: 0 }
+            ];
+            const myLikePath4 = [
+                [
+                    { col: 0, row: 0 },
+                    { col: 1, row: 0 },
+                    { col: 1, row: 1 },
+                    { col: 0, row: 1 }
+                ],
+                [
+                    { col: 3, row: 0 },
+                    { col: 2, row: 0 },
+                    { col: 2, row: 1 },
+                    { col: 3, row: 1 }
+                ],
+                [
+                    { col: 4, row: 0 },
+                    { col: 5, row: 0 },
+                    { col: 5, row: 1 },
+                    { col: 4, row: 1 }
+                ],
+                [
+                    { col: 0, row: 2 },
+                    { col: 1, row: 2 },
+                    { col: 1, row: 3 },
+                    { col: 0, row: 3 }
+                ],
+                [
+                    { col: 3, row: 2 },
+                    { col: 2, row: 2 },
+                    { col: 2, row: 3 },
+                    { col: 3, row: 3 }
+                ],
+                [
+                    { col: 4, row: 2 },
+                    { col: 5, row: 2 },
+                    { col: 5, row: 3 },
+                    { col: 4, row: 3 }
+                ],
+                [
+                    { col: 1, row: 4 },
+                    { col: 0, row: 4 },
+                    { col: 0, row: 5 },
+                    { col: 1, row: 5 }
+                ],
+                [
+                    { col: 2, row: 4 },
+                    { col: 3, row: 4 },
+                    { col: 3, row: 5 },
+                    { col: 2, row: 5 }
+                ],
+                [
+                    { col: 4, row: 4 },
+                    { col: 5, row: 4 },
+                    { col: 5, row: 5 },
+                    { col: 4, row: 5 }
+                ]
+            ];
+
+            /** 页面加载时从中随机一条用于方块动画（支持一维或二维 path） */
+            const myLikePathPool = [myLikePath, myLikePath2, myLikePath3, myLikePath4];
+            const randomLikePath = myLikePathPool[Math.floor(Math.random() * myLikePathPool.length)];
+
+            initSquareSwitch({
+                count: 36,
+                tickMs: 1000,
+                path: randomLikePath
+            });
+
+            // 暴露给你自定义调用
+            window.createSnakePath = createSnakePath;
+            window.customSnakeLikePath = customSnakeLikePath;
+            window.myLikePath = myLikePath;
+            window.myLikePath2 = myLikePath2;
+            window.myLikePath3 = myLikePath3;
+            window.myLikePathPool = myLikePathPool;
+            window.initSquareSwitch = initSquareSwitch;
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1512 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>剩材菜谱 · 根据食材找菜</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --line: #000000;
+            --text: #111111;
+            --muted: #666666;
+            --panel: #ffffff;
+            --tag-bg: #ffeb3b;
+            --tab-pink: #ff69b4;
+            --page-yellow: #ffe082;
+            --shadow: 5px 5px 0 0 #000;
+            --shadow-soft: 3px 3px 0 0 #000;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--page-yellow);
+            color: var(--text);
+            padding: 24px;
+            padding-top: 6rem;
+        }
+
+        .nav {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            max-width: calc(100vw - 2rem);
+            width: max-content;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 999px;
+            padding: 0.5rem 3rem;
+            display: flex;
+            align-items: center;
+            gap: 6rem;
+            flex-wrap: nowrap;
+            box-shadow: 5px 5px 0 0 #000;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        .nav a.active {
+            color: #000;
+            padding: 0.4rem 0.85rem;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 10px;
+            box-shadow: 4px 4px 0 0 #000;
+            text-decoration: none;
+        }
+
+        .nav a.active:hover {
+            text-decoration: none;
+        }
+
+        .nav .mail {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.4rem;
+            color: #000;
+            border: 2px solid #000;
+            border-radius: 10px;
+            box-shadow: 4px 4px 0 0 #000;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .nav .mail:hover {
+            text-decoration: none;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 0 #000;
+        }
+
+        @media (max-width: 900px) {
+            .nav {
+                gap: 2rem;
+                padding: 0.5rem 1.25rem;
+            }
+        }
+
+        .shell {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .shell-row2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            align-items: stretch;
+        }
+
+        @media (max-width: 840px) {
+            .shell-row2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            position: relative;
+            background: var(--panel);
+            border: 3px solid var(--line);
+            border-radius: 20px;
+            padding: 2rem 1.75rem 1.75rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 0;
+        }
+
+        .card--stretch {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .card--stretch .card__body {
+            flex: 1;
+            min-height: 0;
+        }
+
+        .card--stretch .card__foot {
+            margin-top: auto;
+            padding-top: 0.75rem;
+        }
+
+        .match-panel {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 2px dashed #ccc;
+        }
+
+        .match-panel__title {
+            margin: 0 0 0.35rem;
+            font-size: 1.05rem;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .match-panel__hint {
+            margin: 0 0 0.75rem;
+        }
+
+        .result-list--compact {
+            max-height: min(240px, 38vh);
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .result-list--compact .recipe-item {
+            padding: 0.65rem 0.75rem;
+        }
+
+        .result-list--compact .recipe-item h3 {
+            font-size: 1rem;
+        }
+
+        .step-tab {
+            position: absolute;
+            top: -14px;
+            left: 1.25rem;
+            background: var(--tab-pink);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 0.35rem 0.85rem;
+            border: 2px solid var(--line);
+            border-radius: 10px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0.5rem auto 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            border: 2px solid #000;
+            border-radius: 14px;
+            font-size: 1.75rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .card h1 {
+            margin: 0 0 0.5rem;
+            font-size: 1.65rem;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: -0.02em;
+        }
+
+        .lead {
+            margin: 0;
+            text-align: center;
+            font-size: 1rem;
+            line-height: 1.55;
+            font-weight: 500;
+        }
+
+        .hint {
+            margin: 0.35rem 0 1.25rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+            min-height: 8px;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.35rem 0.65rem 0.35rem 0.85rem;
+            background: var(--tag-bg);
+            border: 2px solid var(--line);
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 2px 2px 0 0 #000;
+        }
+
+        .tag button {
+            appearance: none;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1.1rem;
+            line-height: 1;
+            padding: 0 0 0 2px;
+            font-weight: 800;
+            color: #000;
+        }
+
+        .tag button:hover {
+            opacity: 0.7;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+            margin-bottom: 12px;
+        }
+
+        #ingredientInput {
+            flex: 1;
+            min-width: 0;
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            padding: 0.65rem 0.85rem;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-soft);
+        }
+
+        #ingredientInput:focus {
+            outline: 2px solid var(--line);
+            outline-offset: 2px;
+        }
+
+        .cam-wrap {
+            flex-shrink: 0;
+        }
+
+        .cam-wrap input {
+            position: absolute;
+            width: 0.01px;
+            height: 0.01px;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        .cam-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 100%;
+            min-height: 48px;
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.12s, box-shadow 0.12s;
+        }
+
+        .cam-btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 0 #000;
+        }
+
+        .cam-btn svg {
+            display: block;
+        }
+
+        details.quick {
+            border: 2px solid #ccc;
+            border-radius: 12px;
+            background: #fafafa;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        details.quick summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.65rem 0.85rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            user-select: none;
+        }
+
+        details.quick summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .quick-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .chev {
+            transition: transform 0.2s;
+        }
+
+        details.quick[open] .chev {
+            transform: rotate(180deg);
+        }
+
+        .quick-chips {
+            padding: 0 0.85rem 0.85rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            border: 2px solid var(--line);
+            border-radius: 999px;
+            padding: 0.3rem 0.75rem;
+            background: #fff;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 0 #000;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .chip:hover {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 0 #000;
+        }
+
+        .chip:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            flex: 1;
+            min-width: 160px;
+            border: 2px solid var(--line);
+            background: var(--tag-bg);
+            color: #000;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.12s, box-shadow 0.12s;
+        }
+
+        .btn-primary:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 0 #000;
+        }
+
+        .btn-ghost {
+            border: 2px solid var(--line);
+            background: #fff;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.12s, box-shadow 0.12s;
+        }
+
+        .btn-ghost:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 0 #000;
+        }
+
+        /* 结果区 */
+        .result-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .recipe-item {
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 0.85rem 1rem;
+            background: #fffef5;
+            box-shadow: 3px 3px 0 0 #000;
+        }
+
+        .recipe-item h3 {
+            margin: 0 0 0.35rem;
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .recipe-item .meta {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .empty-hint {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.95rem;
+            padding: 1rem 0;
+        }
+
+        /* —— 3. 交给大师 —— */
+        .step-tab--orange {
+            background: linear-gradient(180deg, #ff9f4a 0%, #ff6b35 100%);
+        }
+
+        .step-tab--black {
+            background: #000;
+        }
+
+        .step-tab--green {
+            background: linear-gradient(180deg, #66bb6a 0%, #2e7d32 100%);
+        }
+
+        .step-tab--navy {
+            background: linear-gradient(180deg, #3949ab 0%, #1a237e 100%);
+        }
+
+        .hero-icon--chef {
+            background: linear-gradient(180deg, #ff8c42 0%, #ff4b2b 100%);
+            border-color: #000;
+            font-size: 2rem;
+        }
+
+        .title-navy {
+            color: #1a2b4a;
+        }
+
+        .subtitle-soft {
+            color: #5c6470;
+            font-weight: 500;
+        }
+
+        .config-box {
+            margin: 1.25rem 0 1rem;
+            padding: 1rem 1.1rem;
+            background: #f0f0f0;
+            border: 2px solid #ccc;
+            border-radius: 14px;
+        }
+
+        .config-box--cool {
+            background: #e3f2fd;
+            border-color: #90caf9;
+        }
+
+        .config-title {
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .config-row {
+            font-size: 0.9rem;
+            margin-bottom: 0.65rem;
+            line-height: 1.5;
+        }
+
+        .config-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .config-row--muted {
+            color: #666;
+            font-size: 0.88rem;
+        }
+
+        .tags-config {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+            vertical-align: middle;
+        }
+
+        .tag-soft {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            background: #ffeb99;
+            border: 2px solid var(--line);
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .cuisine-section-title {
+            margin: 1rem 0 0.5rem;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #444;
+            letter-spacing: 0.02em;
+        }
+
+        .cuisine-section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .cuisine-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        @media (max-width: 520px) {
+            .cuisine-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .cuisine-btn {
+            appearance: none;
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            padding: 0.45rem 0.35rem;
+            background: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 0 #000;
+            transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            line-height: 1.2;
+            font-family: inherit;
+        }
+
+        .cuisine-btn .ico {
+            font-size: 1.15rem;
+            line-height: 1;
+        }
+
+        .cuisine-btn:hover {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 0 #000;
+        }
+
+        .cuisine-btn.is-active {
+            background: #c8e6c9;
+            box-shadow: 3px 3px 0 0 #1b5e20;
+        }
+
+        .custom-req {
+            margin-top: 1rem;
+        }
+
+        .custom-req label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin-bottom: 0.35rem;
+        }
+
+        #customReqSelect {
+            width: 100%;
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            padding: 0.55rem 0.75rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+            background: #fafafa;
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        #customReqSelect:focus {
+            outline: 2px solid var(--line);
+            outline-offset: 2px;
+        }
+
+        .btn-master {
+            width: 100%;
+            margin-top: 0.25rem;
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 0.85rem 1rem;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+            background: linear-gradient(90deg, #ff8c42 0%, #ff4b2b 100%);
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+        }
+
+        .btn-master:hover:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 0 #000;
+            filter: brightness(1.03);
+        }
+
+        .btn-master:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .master-footnote {
+            text-align: center;
+            font-size: 0.82rem;
+            color: #888;
+            margin: 0.85rem 0 0;
+        }
+
+        /* —— 4. 菜谱结果 —— */
+        .result-head-bar {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 1rem 1.1rem;
+            margin: -0.25rem -0.5rem 1rem;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #4a4a4a 0%, #9e9e9e 100%);
+            border: 2px solid #000;
+            color: #fff;
+        }
+
+        .result-head-bar h2 {
+            margin: 0 0 0.5rem;
+            font-size: 1.05rem;
+            font-weight: 800;
+            line-height: 1.35;
+        }
+
+        .result-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            font-size: 0.78rem;
+            opacity: 0.95;
+        }
+
+        .badge-pill {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 0.2rem 0.5rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .result-head-bar .hourglass {
+            font-size: 1.75rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .block-title {
+            font-weight: 800;
+            font-size: 1rem;
+            margin: 0 0 0.5rem;
+        }
+
+        .tags-result {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1.25rem;
+        }
+
+        .tag-result {
+            padding: 0.35rem 0.75rem;
+            background: #fff3cd;
+            border: 2px solid #c4a35a;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #6d4c1a;
+        }
+
+        .steps-block {
+            margin-bottom: 1rem;
+        }
+
+        .skeleton-row {
+            display: flex;
+            gap: 10px;
+            padding: 0.65rem;
+            margin-bottom: 8px;
+            border: 2px solid #cfe8ff;
+            border-radius: 12px;
+            background: #fafcff;
+        }
+
+        .skeleton-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .sk-square {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: #e0e0e0;
+            flex-shrink: 0;
+        }
+
+        .sk-lines {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .sk-line {
+            height: 10px;
+            border-radius: 6px;
+            background: #e0e0e0;
+        }
+
+        .sk-line--short {
+            width: 55%;
+        }
+
+        .step-done-row {
+            display: flex;
+            gap: 10px;
+            padding: 0.65rem;
+            margin-bottom: 8px;
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            background: #fffef8;
+        }
+
+        .step-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--tag-bg);
+            border: 2px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            flex: 1;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            padding-top: 0.15rem;
+        }
+
+        .progress-panel {
+            margin-top: 1rem;
+            padding: 1rem;
+            border: 2px dashed #ff9f4a;
+            border-radius: 16px;
+            background: #fffbeb;
+            text-align: center;
+        }
+
+        .progress-panel[hidden] {
+            display: none !important;
+        }
+
+        .ring-wrap {
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 0.75rem;
+        }
+
+        .ring-wrap svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+            display: block;
+        }
+
+        .ring-bg {
+            fill: none;
+            stroke: #e8e8e8;
+            stroke-width: 8;
+        }
+
+        .ring-fg {
+            fill: none;
+            stroke: #ff8c42;
+            stroke-width: 8;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.2s linear;
+        }
+
+        .progress-title {
+            font-weight: 800;
+            color: #1a2b4a;
+            margin: 0 0 0.25rem;
+            font-size: 0.98rem;
+        }
+
+        .progress-sub {
+            font-size: 0.82rem;
+            color: #666;
+            margin: 0 0 0.75rem;
+        }
+
+        .progress-bar-wrap {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 2px solid #000;
+            margin-bottom: 0.35rem;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ffb347, #ff8c42);
+            border-radius: inherit;
+            transition: width 0.15s linear;
+        }
+
+        .progress-pct {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .progress-dots span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #bbb;
+        }
+
+        .progress-dots span.on {
+            background: #ff8c42;
+        }
+
+        #stepsContainer[data-loading="1"] .step-done-row {
+            display: none;
+        }
+
+        #stepsContainer[data-loading="0"] .skeleton-row {
+            display: none !important;
+        }
+
+        #stepsContainer[data-loading="1"] .skeleton-row {
+            display: flex;
+        }
+
+        #stepsPlaceholder {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="site-nav" data-active="recipes"></div>
+    <script src="site-nav.js" defer></script>
+
+    <div class="shell">
+        <section class="card" aria-labelledby="title-ingredients">
+            <div class="step-tab">1. 输入食材</div>
+            <div class="hero-icon" aria-hidden="true">🥬</div>
+            <h1 id="title-ingredients">添加食材</h1>
+            <p class="lead">输入你现有的食材，按回车添加</p>
+            <p class="hint">支持蔬菜、肉类、调料等（最多 10 种）</p>
+
+            <div id="tagList" class="tags"></div>
+
+            <div class="input-row">
+                <input
+                    type="text"
+                    id="ingredientInput"
+                    maxlength="20"
+                    placeholder="输入食材名称，按回车添加..."
+                    autocomplete="off"
+                    aria-label="食材名称"
+                />
+                <div class="cam-wrap">
+                    <label class="cam-btn" title="拍照/选图（识别功能开发中）">
+                        <input type="file" id="camInput" accept="image/*" />
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                            <circle cx="12" cy="13" r="4" />
+                        </svg>
+                    </label>
+                </div>
+            </div>
+
+            <details class="quick">
+                <summary>
+                    <span class="quick-left"><span aria-hidden="true">🌿</span> 快速选择食材</span>
+                    <span class="chev" aria-hidden="true">▼</span>
+                </summary>
+                <div class="quick-chips" id="quickChips"></div>
+            </details>
+
+            <div class="actions">
+                <button type="button" class="btn-primary" id="btnMatch">看看能做什么菜</button>
+                <button type="button" class="btn-ghost" id="btnClear">清空食材</button>
+            </div>
+
+            <div class="match-panel">
+                <h2 class="match-panel__title" id="title-results">可做菜谱（本地匹配）</h2>
+                <p class="hint match-panel__hint">仅使用你已添加的食材即可完成的菜（内置示例库，可离线使用）</p>
+                <div id="resultBox" class="result-list result-list--compact"></div>
+            </div>
+        </section>
+
+        <div class="shell-row2">
+            <section class="card card--stretch" aria-labelledby="title-cuisine" id="stepCuisine">
+                <div class="step-tab step-tab--green">2. 选择菜系</div>
+                <div class="card__body">
+                    <div class="hero-icon" aria-hidden="true" style="font-size: 1.5rem">🍜</div>
+                    <h1 id="title-cuisine" style="font-size: 1.35rem; margin-bottom: 0.35rem">选择菜系</h1>
+                    <p class="hint" style="margin-bottom: 0.75rem">点选一位菜系大师；国际风味与八大菜系均可。</p>
+
+                    <p class="cuisine-section-title">中华八大菜系</p>
+                    <div class="cuisine-grid" id="cuisineGridCN" role="group" aria-label="中华八大菜系"></div>
+
+                    <p class="cuisine-section-title">国际风味</p>
+                    <div class="cuisine-grid" id="cuisineGridIntl" role="group" aria-label="国际风味"></div>
+
+                    <div class="custom-req">
+                        <label for="customReqSelect">或自定义要求</label>
+                        <select id="customReqSelect" aria-label="自定义要求">
+                            <option value="">无额外要求</option>
+                            <option value="低脂健康">低脂健康</option>
+                            <option value="10分钟快手">10 分钟快手</option>
+                            <option value="清淡少油">清淡少油</option>
+                            <option value="不重口味">不重口味</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card card--stretch" aria-labelledby="title-master" id="stepMaster">
+                <div class="step-tab step-tab--orange">3. 交给大师</div>
+                <div class="card__body">
+                    <div class="hero-icon hero-icon--chef" aria-hidden="true">👨‍🍳</div>
+                    <h1 id="title-master" class="title-navy" style="font-size: 1.35rem">准备开始烹饪</h1>
+                    <p class="lead subtitle-soft">大师已准备就绪，点击按钮开始创作美味佳肴</p>
+
+                    <div class="config-box config-box--cool">
+                        <div class="config-title">📋 当前配置</div>
+                        <div class="config-row">
+                            <div>食材 (<span id="cfgIngCount">0</span>):</div>
+                            <div id="cfgIngTags" class="tags-config" aria-live="polite"></div>
+                        </div>
+                        <div class="config-row config-row--muted">
+                            菜系大师 (<span id="cfgMasterCount">0</span>): <span id="cfgMasterLabel">未选择大师</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card__foot">
+                    <button type="button" class="btn-master" id="btnHandToMaster" disabled>✨ 交给大师</button>
+                    <p class="master-footnote">大师将为您精心设计菜谱流程</p>
+                </div>
+            </section>
+        </div>
+
+        <section class="card" aria-labelledby="title-recipe-out" id="stepRecipeOut">
+            <div class="step-tab step-tab--navy">4. 菜谱结果</div>
+
+            <div class="result-head-bar" id="resultHeadBar">
+                <div>
+                    <h2 id="resultHeadTitle">👨‍🍳 完成步骤 2、3 后展示菜谱</h2>
+                    <div class="result-badges" id="resultBadges">
+                        <span class="badge-pill" id="badgeMaster">未开始</span>
+                        <span class="badge-pill">⏱️ 预计 10–20 秒</span>
+                        <span class="badge-pill">📊 精心制作</span>
+                    </div>
+                </div>
+                <span class="hourglass" id="resultHourglass" aria-hidden="true">⌛</span>
+            </div>
+
+            <h3 class="block-title">🥬 使用食材</h3>
+            <div id="resultIngTags" class="tags-result"></div>
+
+            <div class="steps-block">
+                <h3 class="block-title">📝 制作步骤</h3>
+                <div id="stepsContainer" data-loading="0">
+                    <div class="skeleton-row" aria-hidden="true">
+                        <div class="sk-square"></div>
+                        <div class="sk-lines">
+                            <div class="sk-line"></div>
+                            <div class="sk-line sk-line--short"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-row" aria-hidden="true">
+                        <div class="sk-square"></div>
+                        <div class="sk-lines">
+                            <div class="sk-line"></div>
+                            <div class="sk-line sk-line--short"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-row" aria-hidden="true">
+                        <div class="sk-square"></div>
+                        <div class="sk-lines">
+                            <div class="sk-line"></div>
+                            <div class="sk-line sk-line--short"></div>
+                        </div>
+                    </div>
+                    <div id="stepsFilled">
+                        <p class="empty-hint" id="stepsPlaceholder">先在步骤 1 匹配菜谱，再在步骤 2 选菜系并「交给大师」，这里会生成制作步骤。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-panel" id="progressPanel" hidden>
+                <div class="ring-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="ring-bg" cx="50" cy="50" r="38" />
+                        <circle class="ring-fg" id="ringFg" cx="50" cy="50" r="38" />
+                    </svg>
+                </div>
+                <p class="progress-title" id="progressTitle">家常菜大师正在创作中…</p>
+                <p class="progress-sub" id="progressSub">正在阅读你的食材清单…</p>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                </div>
+                <p class="progress-pct" id="progressPct">0% 完成</p>
+                <div class="progress-dots" id="progressDots">
+                    <span class="on"></span><span></span><span></span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        (function () {
+            var MAX = 10;
+            var ingredients = [];
+            var lastHits = [];
+
+            var RECIPES = [
+                { name: "番茄炒蛋", need: ["西红柿", "鸡蛋"], tip: "经典家常菜，酸甜开胃。" },
+                { name: "黄瓜炒蛋", need: ["黄瓜", "鸡蛋"], tip: "清爽快手。" },
+                { name: "青椒土豆丝", need: ["土豆", "青椒"], tip: "脆爽下饭。" },
+                { name: "蒜蓉西兰花", need: ["西兰花", "大蒜"], tip: "少油健康。" },
+                { name: "醋溜白菜", need: ["白菜"], tip: "可加干辣椒提味。" },
+                { name: "洋葱炒肉", need: ["洋葱", "肉"], tip: "肉切丝或片均可。" },
+                { name: "番茄鸡蛋汤", need: ["西红柿", "鸡蛋"], tip: "可加葱花点缀。" },
+                { name: "土豆炖牛肉", need: ["土豆", "牛肉"], tip: "小火慢炖更入味。" },
+                { name: "麻婆豆腐", need: ["豆腐", "肉"], tip: "豆瓣酱与花椒是灵魂。" },
+                { name: "香菇青菜", need: ["香菇", "青菜"], tip: "清淡鲜美。" },
+                { name: "紫菜蛋花汤", need: ["紫菜", "鸡蛋"], tip: "起锅前淋蛋液。" },
+                { name: "蛋炒饭", need: ["鸡蛋", "米饭"], tip: "隔夜饭更佳。" },
+                { name: "葱油拌面", need: ["面条", "葱"], tip: "热油激香。" },
+                { name: "拍黄瓜", need: ["黄瓜", "大蒜"], tip: "凉拌爽口。" },
+                { name: "红烧肉", need: ["肉", "酱油", "糖"], tip: "炒糖色后下肉。" }
+            ];
+
+            var QUICK = [
+                "西红柿", "鸡蛋", "黄瓜", "土豆", "青椒", "白菜", "洋葱", "肉",
+                "西兰花", "大蒜", "豆腐", "牛肉", "香菇", "青菜", "紫菜", "米饭",
+                "面条", "葱", "酱油", "糖"
+            ];
+
+            var tagList = document.getElementById("tagList");
+            var input = document.getElementById("ingredientInput");
+            var resultBox = document.getElementById("resultBox");
+            var quickChips = document.getElementById("quickChips");
+            var camInput = document.getElementById("camInput");
+
+            var cfgIngCount = document.getElementById("cfgIngCount");
+            var cfgIngTags = document.getElementById("cfgIngTags");
+            var cfgMasterCount = document.getElementById("cfgMasterCount");
+            var cfgMasterLabel = document.getElementById("cfgMasterLabel");
+            var btnHandToMaster = document.getElementById("btnHandToMaster");
+            var cuisineGridCN = document.getElementById("cuisineGridCN");
+            var cuisineGridIntl = document.getElementById("cuisineGridIntl");
+            var customReqSelect = document.getElementById("customReqSelect");
+
+            var selectedMaster = "";
+
+            var CN_CUISINES = [
+                { label: "川菜", master: "川菜大师", icon: "🌶️" },
+                { label: "鲁菜", master: "鲁菜大师", icon: "🥟" },
+                { label: "粤菜", master: "粤菜大师", icon: "🦐" },
+                { label: "苏菜", master: "苏菜大师", icon: "🍲" },
+                { label: "闽菜", master: "闽菜大师", icon: "🦪" },
+                { label: "浙菜", master: "浙菜大师", icon: "🐟" },
+                { label: "徽菜", master: "徽菜大师", icon: "🏔️" },
+                { label: "湘菜", master: "湘菜大师", icon: "🔥" }
+            ];
+
+            var INT_CUISINES = [
+                { label: "日式", master: "日式料理大师", icon: "🍣" },
+                { label: "韩式", master: "韩式料理大师", icon: "🥘" },
+                { label: "意式", master: "意式料理大师", icon: "🍝" },
+                { label: "法式", master: "法式料理大师", icon: "🥐" },
+                { label: "印度", master: "印度风味大师", icon: "🍛" },
+                { label: "泰式", master: "泰式料理大师", icon: "🌿" },
+                { label: "墨西哥", master: "墨西哥风味大师", icon: "🌮" }
+            ];
+
+            var stepRecipeOut = document.getElementById("stepRecipeOut");
+            var badgeMaster = document.getElementById("badgeMaster");
+            var resultHeadTitle = document.getElementById("resultHeadTitle");
+            var resultHourglass = document.getElementById("resultHourglass");
+            var resultIngTags = document.getElementById("resultIngTags");
+            var stepsContainer = document.getElementById("stepsContainer");
+            var stepsFilled = document.getElementById("stepsFilled");
+            var progressPanel = document.getElementById("progressPanel");
+            var ringFg = document.getElementById("ringFg");
+            var progressTitle = document.getElementById("progressTitle");
+            var progressSub = document.getElementById("progressSub");
+            var progressBarFill = document.getElementById("progressBarFill");
+            var progressPct = document.getElementById("progressPct");
+            var progressDots = document.getElementById("progressDots");
+
+            var RING_R = 38;
+            var RING_LEN = 2 * Math.PI * RING_R;
+            if (ringFg) {
+                ringFg.style.strokeDasharray = String(RING_LEN);
+                ringFg.style.strokeDashoffset = String(RING_LEN);
+            }
+
+            function progressSubAt(pct, masterName) {
+                var idx = pct < 26 ? 0 : pct < 52 ? 1 : pct < 78 ? 2 : 3;
+                var lines = [
+                    "正在阅读你的食材清单…",
+                    masterName + "正在调配秘制酱料…",
+                    masterName + "正在组合火候与调味…",
+                    "即将完成…"
+                ];
+                return lines[idx];
+            }
+
+            function syncCuisineActive() {
+                var all = document.querySelectorAll(".cuisine-btn");
+                all.forEach(function (b) {
+                    b.classList.toggle("is-active", b.getAttribute("data-master") === selectedMaster);
+                });
+            }
+
+            function syncConfigPanel() {
+                cfgIngCount.textContent = String(ingredients.length);
+                cfgIngTags.innerHTML = "";
+                ingredients.forEach(function (name) {
+                    var t = document.createElement("span");
+                    t.className = "tag-soft";
+                    t.textContent = name;
+                    cfgIngTags.appendChild(t);
+                });
+                cfgMasterCount.textContent = selectedMaster ? "1" : "0";
+                cfgMasterLabel.textContent = selectedMaster || "未选择大师";
+                btnHandToMaster.disabled = ingredients.length === 0 || !selectedMaster;
+            }
+
+            function mountCuisineGrid(container, list) {
+                list.forEach(function (item) {
+                    var b = document.createElement("button");
+                    b.type = "button";
+                    b.className = "cuisine-btn";
+                    b.setAttribute("data-master", item.master);
+                    b.setAttribute("title", item.master);
+                    b.innerHTML =
+                        '<span class="ico" aria-hidden="true">' +
+                        item.icon +
+                        "</span><span>" +
+                        item.label +
+                        "</span>";
+                    b.addEventListener("click", function () {
+                        selectedMaster = item.master;
+                        syncCuisineActive();
+                        syncConfigPanel();
+                    });
+                    container.appendChild(b);
+                });
+            }
+
+            function fillResultIngredients() {
+                resultIngTags.innerHTML = "";
+                ingredients.forEach(function (name) {
+                    var s = document.createElement("span");
+                    s.className = "tag-result";
+                    s.textContent = name;
+                    resultIngTags.appendChild(s);
+                });
+            }
+
+            function buildSteps(rec) {
+                var extra = customReqSelect && customReqSelect.value ? customReqSelect.value : "";
+                var lines;
+                if (rec) {
+                    lines = [
+                        "备料：将「" + rec.need.join("、") + "」洗净切配，按家常习惯改刀。",
+                        "热油起锅，先下耐炒食材煸香，再下易熟食材翻炒均匀。",
+                        "结合「" + rec.name + "」：" + rec.tip,
+                        "试味后收汁装盘，稍作点缀即可上桌。"
+                    ];
+                } else {
+                    lines = [
+                        "将你已有的食材清洗、沥干，按口味切片或切段。",
+                        "中火起锅少油，先下耐炒食材，再下易熟食材。",
+                        "盐、酱油等调味分次加入，边炒边试味。",
+                        "断生后即可出锅装盘。"
+                    ];
+                }
+                if (extra) {
+                    lines = lines.concat([
+                        "本次偏好：「" + extra + "」，请在做菜时酌情调整油盐与火候。"
+                    ]);
+                }
+                return lines;
+            }
+
+            function renderStepRows(lines) {
+                stepsFilled.innerHTML = "";
+                lines.forEach(function (line, i) {
+                    var row = document.createElement("div");
+                    row.className = "step-done-row";
+                    var num = document.createElement("div");
+                    num.className = "step-num";
+                    num.textContent = String(i + 1);
+                    var tx = document.createElement("div");
+                    tx.className = "step-text";
+                    tx.textContent = line;
+                    row.appendChild(num);
+                    row.appendChild(tx);
+                    stepsFilled.appendChild(row);
+                });
+            }
+
+            function setProgressUI(pct, masterName) {
+                pct = Math.min(100, Math.max(0, pct));
+                if (ringFg) {
+                    ringFg.style.strokeDashoffset = String(RING_LEN * (1 - pct / 100));
+                }
+                progressBarFill.style.width = pct + "%";
+                progressPct.textContent = Math.round(pct) + "% 完成";
+                progressSub.textContent = progressSubAt(pct, masterName);
+                progressTitle.textContent = masterName + "正在创作中…";
+                var dots = progressDots.querySelectorAll("span");
+                var onIdx = pct < 34 ? 0 : pct < 67 ? 1 : 2;
+                dots.forEach(function (d, j) {
+                    d.classList.toggle("on", j <= onIdx);
+                });
+            }
+
+            function runHandToMaster() {
+                var masterName = selectedMaster;
+                if (!masterName || ingredients.length === 0) return;
+
+                if (lastHits.length === 0) {
+                    runMatch();
+                }
+
+                stepRecipeOut.scrollIntoView({ behavior: "smooth", block: "start" });
+
+                resultHeadTitle.innerHTML =
+                    "👨‍🍳 <span id=\"resultMasterLine\">" + masterName + "</span>创作中…";
+                badgeMaster.textContent = masterName;
+                resultHourglass.textContent = "⌛";
+                fillResultIngredients();
+
+                stepsFilled.innerHTML = "";
+                stepsContainer.setAttribute("data-loading", "1");
+                progressPanel.hidden = false;
+                setProgressUI(0, masterName);
+
+                var t0 = Date.now();
+                var duration = 2800;
+
+                function tick() {
+                    var elapsed = Date.now() - t0;
+                    var p = Math.min(100, (elapsed / duration) * 100);
+                    setProgressUI(p, masterName);
+                    if (p < 100) {
+                        requestAnimationFrame(tick);
+                    } else {
+                        finishHandToMaster(masterName);
+                    }
+                }
+                requestAnimationFrame(tick);
+            }
+
+            function finishHandToMaster(masterName) {
+                progressPanel.hidden = true;
+                stepsContainer.setAttribute("data-loading", "0");
+                var rec = lastHits.length ? lastHits[0] : null;
+                renderStepRows(buildSteps(rec));
+                resultHourglass.textContent = "✓";
+                resultHeadTitle.innerHTML =
+                    "✅ <span id=\"resultMasterLine\">" + masterName + "</span>已为你整理好步骤";
+            }
+
+            mountCuisineGrid(cuisineGridCN, CN_CUISINES);
+            mountCuisineGrid(cuisineGridIntl, INT_CUISINES);
+            btnHandToMaster.addEventListener("click", runHandToMaster);
+
+            function normalize(s) {
+                return String(s || "").trim();
+            }
+
+            function hasIngredient(name) {
+                return ingredients.indexOf(name) >= 0;
+            }
+
+            function renderTags() {
+                lastHits = [];
+                tagList.innerHTML = "";
+                ingredients.forEach(function (name) {
+                    var span = document.createElement("span");
+                    span.className = "tag";
+                    span.appendChild(document.createTextNode(name + " "));
+                    var x = document.createElement("button");
+                    x.type = "button";
+                    x.setAttribute("aria-label", "移除 " + name);
+                    x.appendChild(document.createTextNode("×"));
+                    x.addEventListener("click", function () {
+                        ingredients = ingredients.filter(function (n) {
+                            return n !== name;
+                        });
+                        renderTags();
+                        refreshQuickDisabled();
+                    });
+                    span.appendChild(x);
+                    tagList.appendChild(span);
+                });
+                refreshQuickDisabled();
+                syncConfigPanel();
+            }
+
+            function refreshQuickDisabled() {
+                var chips = quickChips.querySelectorAll(".chip");
+                chips.forEach(function (btn) {
+                    var n = btn.getAttribute("data-name");
+                    btn.disabled = hasIngredient(n) || ingredients.length >= MAX;
+                });
+            }
+
+            function addIngredient(raw) {
+                var name = normalize(raw);
+                if (!name) return;
+                if (ingredients.length >= MAX) return;
+                if (hasIngredient(name)) return;
+                ingredients.push(name);
+                renderTags();
+                input.value = "";
+            }
+
+            function recipeOk(need) {
+                for (var i = 0; i < need.length; i++) {
+                    if (!hasIngredient(need[i])) return false;
+                }
+                return true;
+            }
+
+            function runMatch() {
+                resultBox.innerHTML = "";
+                lastHits = [];
+                if (ingredients.length === 0) {
+                    resultBox.innerHTML = '<p class="empty-hint">请先添加至少一种食材。</p>';
+                    return;
+                }
+                var hits = [];
+                for (var r = 0; r < RECIPES.length; r++) {
+                    if (recipeOk(RECIPES[r].need)) hits.push(RECIPES[r]);
+                }
+                lastHits = hits;
+                if (hits.length === 0) {
+                    resultBox.innerHTML =
+                        '<p class="empty-hint">当前食材组合下没有匹配到内置菜谱。试试增加常见主料（如鸡蛋、西红柿），或点击「快速选择」补充。</p>';
+                    return;
+                }
+                hits.forEach(function (rec) {
+                    var div = document.createElement("div");
+                    div.className = "recipe-item";
+                    var h = document.createElement("h3");
+                    h.textContent = rec.name;
+                    div.appendChild(h);
+                    var p = document.createElement("p");
+                    p.className = "meta";
+                    p.innerHTML =
+                        "需要：" +
+                        rec.need.join("、") +
+                        "<br />" +
+                        (rec.tip ? "小贴士：" + rec.tip : "");
+                    div.appendChild(p);
+                    resultBox.appendChild(div);
+                });
+            }
+
+            QUICK.forEach(function (name) {
+                var b = document.createElement("button");
+                b.type = "button";
+                b.className = "chip";
+                b.setAttribute("data-name", name);
+                b.textContent = name;
+                b.addEventListener("click", function () {
+                    addIngredient(name);
+                });
+                quickChips.appendChild(b);
+            });
+            refreshQuickDisabled();
+
+            input.addEventListener("keydown", function (e) {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    addIngredient(input.value);
+                }
+            });
+
+            document.getElementById("btnMatch").addEventListener("click", runMatch);
+            document.getElementById("btnClear").addEventListener("click", function () {
+                ingredients = [];
+                lastHits = [];
+                selectedMaster = "";
+                syncCuisineActive();
+                renderTags();
+                resultBox.innerHTML = '<p class="empty-hint">已清空。添加食材后点击「看看能做什么菜」。</p>';
+            });
+
+            camInput.addEventListener("change", function () {
+                if (camInput.files && camInput.files.length) {
+                    alert("图片识别食材功能开发中，请先用输入框或快速选择添加。");
+                }
+                camInput.value = "";
+            });
+
+            resultBox.innerHTML = '<p class="empty-hint">添加食材后点击「看看能做什么菜」。</p>';
+            syncConfigPanel();
+        })();
+    </script>
+    <script src="../js/title-visibility.js"></script>
+</body>
+</html>

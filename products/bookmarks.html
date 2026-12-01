@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>网址收藏 · lyssworld</title>
+    <link rel="preconnect" href="fonts.googleapis.com" />
+    <link rel="preconnect" href="fonts.gstatic.com" crossorigin />
+    <link href="fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            padding-top: 6rem;
+            min-height: 100vh;
+            font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f2f2ed;
+            color: #000;
+            overflow-x: hidden;
+        }
+
+        /* 与全站导航一致（products.html 同款） */
+        .nav {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            max-width: calc(100vw - 2rem);
+            width: max-content;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 999px;
+            padding: 0.5rem 3rem;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 6rem;
+            flex-wrap: nowrap;
+            box-shadow: 5px 5px 0 0 #000;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        .nav a.active {
+            color: #000;
+            padding: 0.4rem 0.85rem;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 10px;
+            box-shadow: 4px 4px 0 0 #000;
+            text-decoration: none;
+        }
+
+        .nav a.active:hover {
+            text-decoration: none;
+        }
+
+        .nav .mail {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.4rem;
+            color: #000;
+            border: 2px solid #000;
+            border-radius: 10px;
+            box-shadow: 4px 4px 0 0 #000;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .nav .mail:hover {
+            text-decoration: none;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 0 #000;
+        }
+
+        @media (max-width: 900px) {
+            .nav {
+                gap: 2rem;
+                padding: 0.5rem 1.25rem;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.25rem 2rem;
+            margin: 1.25rem 0 2rem;
+        }
+
+        .hero-copy {
+            flex: 1 1 320px;
+            min-width: 0;
+        }
+
+        .heading {
+            margin: 0;
+            font-size: clamp(2.1rem, 5vw, 3.25rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.12;
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem 0.45rem;
+        }
+
+        .heading-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.08em 0.38em 0.12em;
+            background: #ffeb3b;
+            border: 3px solid #000;
+            border-radius: 14px;
+            box-shadow: 6px 6px 0 0 #000;
+        }
+
+        .tagline {
+            margin: 0.85rem 0 0;
+            max-width: 46rem;
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: #2a2a2a;
+            line-height: 1.65;
+        }
+
+        .search {
+            flex-shrink: 0;
+            width: min(440px, 100%);
+        }
+
+        .search-inner {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.65rem 1rem 0.65rem 0.85rem;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 999px;
+            box-shadow: 4px 4px 0 0 #000;
+        }
+
+        .search-inner:focus-within {
+            outline: 2px solid #000;
+            outline-offset: 2px;
+        }
+
+        .search-inner input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #000;
+            outline: none;
+        }
+
+        .search-inner input::placeholder {
+            color: #888;
+            font-weight: 500;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0 0 1.25rem;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .chip {
+            appearance: none;
+            border: 2px solid #000;
+            border-radius: 999px;
+            padding: 0.35rem 0.75rem;
+            background: #fff;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 0 #000;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .chip:hover {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 0 #000;
+        }
+
+        .chip.is-active {
+            background: #ffeb3b;
+        }
+
+        .meta {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #5f5f5f;
+            white-space: nowrap;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            position: relative;
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 18px;
+            box-shadow: 6px 6px 0 0 #000;
+            overflow: hidden;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            min-height: 128px;
+        }
+
+        .card:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0 0 #000;
+        }
+
+        .card:nth-child(3n+1) {
+            border-color: #4a90e2;
+            box-shadow: 6px 6px 0 0 #4a90e2;
+        }
+
+        .card:nth-child(3n+2) {
+            border-color: #ff69b4;
+            box-shadow: 6px 6px 0 0 #ff69b4;
+        }
+
+        .card:nth-child(3n+3) {
+            border-color: #43d37d;
+            box-shadow: 6px 6px 0 0 #43d37d;
+        }
+
+        .card:nth-child(3n+1):hover {
+            box-shadow: 4px 4px 0 0 #4a90e2;
+        }
+
+        .card:nth-child(3n+2):hover {
+            box-shadow: 4px 4px 0 0 #ff69b4;
+        }
+
+        .card:nth-child(3n+3):hover {
+            box-shadow: 4px 4px 0 0 #43d37d;
+        }
+
+        .card-inner {
+            padding: 0.95rem 0.95rem 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            position: relative;
+            min-height: 168px;
+        }
+
+        .card-layer {
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+
+        .card-layer-default {
+            opacity: 1;
+            transform: translateY(0);
+            display: flex;
+            flex-direction: column;
+            gap: 0.60rem;
+        }
+
+        .card-layer-hover {
+            position: absolute;
+            inset: 0;
+            padding: 0.95rem 0.95rem 0.9rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.75rem;
+            opacity: 0;
+            transform: translateY(6px);
+            pointer-events: none;
+        }
+
+        .card:is(:hover, :focus-within) .card-layer-default {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+
+        .card:is(:hover, :focus-within) .card-layer-hover {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .card-top {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 0.8rem;
+            align-items: start;
+        }
+
+        .card-info {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .url {
+            display: inline-block;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #666;
+            text-decoration: none;
+        }
+
+        .url:hover {
+            text-decoration: underline;
+        }
+
+        .icon {
+            width: 48px;
+            height: 48px;
+            border: 3px solid #000;
+            border-radius: 12px;
+            background: #f2f2ed;
+            box-shadow: 3px 3px 0 0 #000;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        .icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .icon .emoji {
+            font-size: 1.45rem;
+            line-height: 1;
+            font-weight: 900;
+        }
+
+        .icon .letter {
+            font-size: 1.18rem;
+            line-height: 1;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        .title {
+            margin: 0;
+            font-size: 1.12rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            color: #000;
+        }
+
+        .desc {
+            margin: 0.45rem 0 0.8rem;
+            color: #222;
+            font-size: 0.92rem;
+            line-height: 1.65;
+            font-weight: 600;
+        }
+
+        .desc.is-hover {
+            margin: 0;
+            flex: 1;
+        }
+
+        .desc.is-preview {
+            margin: 0;
+            color: #333;
+            font-size: 0.86rem;
+            line-height: 1.55;
+        }
+
+        .hover-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            align-items: center;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.08rem 0.4rem;
+            border: 1.25px solid #000;
+            border-radius: 999px;
+            background: #cfe2ff;
+            font-size: 0.64rem;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.42rem 0.78rem;
+            background: #ffeb3b;
+            color: #000;
+            border: 2px solid #000;
+            border-radius: 11px;
+            box-shadow: 3px 3px 0 0 #000;
+            font-weight: 900;
+            text-decoration: none;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+            white-space: nowrap;
+        }
+
+        .btn.btn-sm {
+            padding: 0.32rem 0.6rem;
+            border-radius: 10px;
+            box-shadow: 2px 2px 0 0 #000;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 0 #000;
+            filter: brightness(1.04);
+        }
+
+        .btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0 0 0 0 #000;
+        }
+
+        .empty {
+            margin: 0 0 1.5rem;
+            padding: 1rem 1.15rem;
+            border: 2px dashed #000;
+            border-radius: 12px;
+            background: #fff;
+            color: #555;
+            font-weight: 700;
+        }
+
+        @media (max-width: 720px) {
+            .hero {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search {
+                width: 100%;
+            }
+
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 0.9rem;
+            }
+
+            .card-inner {
+                padding: 0.85rem 0.85rem 0.8rem;
+                gap: 0.65rem;
+                min-height: 158px;
+            }
+
+            .card-top {
+                grid-template-columns: 44px 1fr;
+                gap: 0.7rem;
+            }
+
+            .icon {
+                width: 44px;
+                height: 44px;
+                border-radius: 11px;
+            }
+
+            .title {
+                font-size: 1.06rem;
+            }
+
+            .desc {
+                font-size: 0.9rem;
+            }
+
+            .card-layer-hover {
+                padding: 0.85rem 0.85rem 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="site-nav" data-active="products"></div>
+    <script src="site-nav.js" defer></script>
+
+    <main class="container">
+        <header class="hero">
+            <div class="hero-copy">
+                <h1 class="heading">
+                    <span class="heading-plain">网址</span>
+                    <span class="heading-pill">收藏</span>
+                </h1>
+                <p class="tagline">欢迎来到“快乐星球”！这里不是普通的网址收藏
+                    <br />而是专门搜罗的“全宇宙最好用、最有趣的空间站”。
+                    不管是想找 AI 帮你写文档，还是想找个好看的调色盘画画，或者是单纯想点开“地球 Online”去冒险，都按颜色分好类啦！</p>
+            </div>
+            <div class="search" role="search">
+                <div class="search-inner">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <input id="q" type="search" autocomplete="off" placeholder="搜索：名称 / 域名 / 标签 / 描述…" />
+                </div>
+            </div>
+        </header>
+
+        <section class="toolbar" aria-label="筛选与统计">
+            <div class="chips" id="chips"></div>
+            <div class="meta" id="meta"></div>
+        </section>
+
+        <p class="empty" id="empty" hidden>没有匹配到结果，换个关键词或切换标签试试。</p>
+        <section class="grid" id="grid" aria-label="收藏网址列表"></section>
+    </main>
+
+    <script src="bookmarks-data.js"></script>
+    <script>
+        // Tab 标题动态切换：切走显示“快回来呀~”，切回显示“捕捉到一只小可爱！”
+        (function () {
+            var leaveTitle = "快回来呀~";
+            var backTitle = "捕捉到一只小可爱！";
+            var emojiPool = [
+                "🦊", "🐱", "🐶", "🐼", "🐵", "🐸", "🐰", "🦁", "🐯", "🦄",
+                "🐙", "🦋", "🦖", "🐝", "🐞", "🦉", "🦜", "🐧", "🐷", "🐣",
+                "🐤", "🦩", "🦚", "🐬", "🐳", "🦕", "🧸", "🧠",
+                "✨", "🎈", "🌙", "⭐", "🌟", "⚡", "🔥", "❄️", "🌼", "🍀",
+                "🎀", "🪄", "🧩", "🎮", "📌", "🧡", "💛", "💜", "💙", "❤️"
+            ];
+
+            function pickEmoji() {
+                return emojiPool[Math.floor(Math.random() * emojiPool.length)] || "";
+            }
+
+            function sync() {
+                var emoji = pickEmoji();
+                document.title = (emoji ? (emoji + " ") : "") + (document.hidden ? leaveTitle : backTitle);
+            }
+
+            // Visibility API：切换到别的 Tab/最小化通常会触发
+            document.addEventListener("visibilitychange", sync);
+
+            // Focus/Blur：部分场景可作为兜底
+            window.addEventListener("blur", function () {
+                var emoji = pickEmoji();
+                document.title = (emoji ? (emoji + " ") : "") + leaveTitle;
+            });
+            window.addEventListener("focus", function () {
+                var emoji = pickEmoji();
+                document.title = (emoji ? (emoji + " ") : "") + backTitle;
+            });
+
+            // 初始化一次
+            sync();
+        })();
+
+        (function () {
+            /**
+             * 网址数据：维护 products/bookmarks-data.js（window.BOOKMARKS_DATA）
+             * icon 支持：
+             * - emoji：{ emoji: "🧠" }
+             * - 图片：{ img: "assets/xxx.png" }（也可以是 https 图片链接）
+             * - 省略 icon：自动用标题首字母做方块图标
+             */
+            var BOOKMARKS = Array.isArray(window.BOOKMARKS_DATA) ? window.BOOKMARKS_DATA : [];
+
+            var grid = document.getElementById("grid");
+            var q = document.getElementById("q");
+            var empty = document.getElementById("empty");
+            var meta = document.getElementById("meta");
+            var chips = document.getElementById("chips");
+
+            if (!grid || !empty || !meta || !chips) return;
+
+            function safeText(s) {
+                return String(s == null ? "" : s);
+            }
+
+            function clipText(s, maxChars) {
+                var text = safeText(s);
+                var max = Number(maxChars) || 0;
+                if (max <= 0) return "";
+                var chars = Array.from(text);
+                if (chars.length <= max) return text;
+                return chars.slice(0, max).join("") + "…";
+            }
+
+            function normalizeUrl(u) {
+                var raw = safeText(u).trim();
+                if (!raw) return "";
+                if (/^https?:\/\//i.test(raw)) return raw;
+                return "https://" + raw.replace(/^\/+/, "");
+            }
+
+            function getDomain(u) {
+                try {
+                    return new URL(normalizeUrl(u)).hostname.replace(/^www\./, "");
+                } catch (e) {
+                    return "";
+                }
+            }
+
+            function normalizeTags(tags) {
+                if (!Array.isArray(tags)) return [];
+                return tags
+                    .map(function (t) { return safeText(t).trim(); })
+                    .filter(Boolean);
+            }
+
+            function buildHay(item) {
+                var parts = [
+                    safeText(item.title),
+                    safeText(item.desc),
+                    safeText(item.url),
+                    getDomain(item.url),
+                    normalizeTags(item.tags).join(" ")
+                ];
+                return parts.join(" ").toLowerCase();
+            }
+
+            function iconNode(item) {
+                var box = document.createElement("div");
+                box.className = "icon";
+
+                var ic = item.icon || {};
+                if (ic && ic.img) {
+                    var img = document.createElement("img");
+                    img.loading = "lazy";
+                    img.decoding = "async";
+                    img.src = ic.img;
+                    img.alt = "";
+                    box.appendChild(img);
+                    return box;
+                }
+
+                if (ic && ic.emoji) {
+                    var e = document.createElement("span");
+                    e.className = "emoji";
+                    e.textContent = ic.emoji;
+                    box.appendChild(e);
+                    return box;
+                }
+
+                var letter = document.createElement("span");
+                letter.className = "letter";
+                var t = safeText(item.title).trim();
+                letter.textContent = (t ? t[0] : "•").toUpperCase();
+                box.appendChild(letter);
+                return box;
+            }
+
+            function cardNode(item) {
+                var article = document.createElement("article");
+                article.className = "card";
+                article.dataset.hay = buildHay(item);
+                article.dataset.tags = normalizeTags(item.tags).join("|");
+
+                var inner = document.createElement("div");
+                inner.className = "card-inner";
+
+                var layerDefault = document.createElement("div");
+                layerDefault.className = "card-layer card-layer-default";
+
+                var top = document.createElement("div");
+                top.className = "card-top";
+                top.appendChild(iconNode(item));
+
+                var info = document.createElement("div");
+                info.className = "card-info";
+                var h2 = document.createElement("h2");
+                h2.className = "title";
+                h2.textContent = safeText(item.title);
+
+                var url = document.createElement("a");
+                url.className = "url";
+                url.href = normalizeUrl(item.url);
+                url.target = "_blank";
+                url.rel = "noreferrer";
+                url.textContent = safeText(item.url);
+
+                info.appendChild(h2);
+                info.appendChild(url);
+                top.appendChild(info);
+
+                var tagWrap = document.createElement("div");
+                tagWrap.className = "tags";
+                normalizeTags(item.tags).forEach(function (t) {
+                    var s = document.createElement("span");
+                    s.className = "tag";
+                    s.textContent = t;
+                    tagWrap.appendChild(s);
+                });
+
+                layerDefault.appendChild(top);
+
+                var preview = document.createElement("p");
+                preview.className = "desc is-preview";
+                preview.textContent = clipText(item.desc, 35);
+                layerDefault.appendChild(preview);
+
+                layerDefault.appendChild(tagWrap);
+
+                var layerHover = document.createElement("div");
+                layerHover.className = "card-layer card-layer-hover";
+
+                var p = document.createElement("p");
+                p.className = "desc is-hover";
+                p.textContent = clipText(item.desc, 70);
+
+                var hoverActions = document.createElement("div");
+                hoverActions.className = "hover-actions";
+
+                var a = document.createElement("a");
+                a.className = "btn btn-sm";
+                a.href = normalizeUrl(item.url);
+                a.target = "_blank";
+                a.rel = "noreferrer";
+                a.textContent = "Open →";
+
+                hoverActions.appendChild(a);
+                layerHover.appendChild(p);
+                layerHover.appendChild(hoverActions);
+
+                inner.appendChild(layerDefault);
+                inner.appendChild(layerHover);
+                article.appendChild(inner);
+                return article;
+            }
+
+            // 标签筛选按钮：在这里写死（不从 BOOKMARKS 动态汇总）
+            var TAG_FILTERS = ["全部", "AI工具", "画图与调色板", "前端设计", "后端程序员", "常用工具", "好东西", "访问前5名"];
+
+            var activeTag = TAG_FILTERS[0] || "全部";
+
+            function allTags() {
+                return TAG_FILTERS.slice();
+            }
+
+            function renderChips() {
+                chips.innerHTML = "";
+                allTags().forEach(function (t) {
+                    var b = document.createElement("button");
+                    b.type = "button";
+                    b.className = "chip" + (t === activeTag ? " is-active" : "");
+                    b.textContent = t;
+                    b.addEventListener("click", function () {
+                        activeTag = t;
+                        renderChips();
+                        applyFilter();
+                    });
+                    chips.appendChild(b);
+                });
+            }
+
+            function render() {
+                grid.innerHTML = "";
+                BOOKMARKS
+                    .slice()
+                    .sort(function (a, b) {
+                        var ao = Number(a && a.order);
+                        var bo = Number(b && b.order);
+                        if (!Number.isFinite(ao)) ao = 999999;
+                        if (!Number.isFinite(bo)) bo = 999999;
+                        if (ao !== bo) return ao - bo;
+                        return safeText(a && a.title).localeCompare(safeText(b && b.title), "zh-Hans-CN-u-co-pinyin");
+                    })
+                    .forEach(function (item) {
+                        grid.appendChild(cardNode(item));
+                    });
+            }
+
+            function matchesTag(card) {
+                if (activeTag === "全部") return true;
+                var tags = (card.getAttribute("data-tags") || "").split("|").filter(Boolean);
+                return tags.indexOf(activeTag) >= 0;
+            }
+
+            function applyFilter() {
+                var query = (q && q.value ? q.value : "").trim().toLowerCase();
+                var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+                var visible = 0;
+                cards.forEach(function (card) {
+                    var hay = (card.getAttribute("data-hay") || "");
+                    var ok = (!query || hay.indexOf(query) >= 0) && matchesTag(card);
+                    card.hidden = !ok;
+                    card.style.display = ok ? "" : "none";
+                    if (ok) visible += 1;
+                });
+                empty.hidden = visible !== 0;
+                meta.textContent = visible + " / " + cards.length;
+            }
+
+            renderChips();
+            render();
+            applyFilter();
+            if (q) q.addEventListener("input", applyFilter);
+
+            window.BOOKMARKS = BOOKMARKS;
+        })();
+    </script>
+</body>
+
+</html>
